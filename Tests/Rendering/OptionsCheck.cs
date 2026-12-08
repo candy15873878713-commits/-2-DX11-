@@ -27,11 +27,13 @@ internal static class OptionsCheck
             Row(6).SelectedIndex=1;
             Row(7).SelectedIndex=3;
             ((NumericUpDown)table.GetControlFromPosition(1,8)).Value=0;
+            ((NumericUpDown)table.GetControlFromPosition(1,9)).Value=80;
+            ((NumericUpDown)table.GetControlFromPosition(1,10)).Value=20;
             typeof(Button).GetMethod("OnClick",BindingFlags.Instance|BindingFlags.NonPublic)
                 .Invoke(dialog.AcceptButton,[EventArgs.Empty]);
             if((string)Get("Renderer")!="DX11" || (string)Get("Filter")!="CAS" || (int)Get("Resolution")!=3840 ||
                 (string)Get("Language")!=(mode%2==0 ? "Chinese" : "English") || (string)Get("AdapterName")!=(string)Row(2).SelectedItem ||
-                !(bool)Get("HdParticles") || (int)Get("XianWeather")!=3 || (int)Get("SharpenStrength")!=0 || (bool)Get("FullScreen")!=(mode==0) || (bool)Get("Borderless")!=(mode==1))
+                !(bool)Get("HdParticles") || (int)Get("XianWeather")!=3 || (int)Get("SharpenStrength")!=0 || (int)Get("WeatherIntensity")!=80 || (int)Get("WeatherWind")!=20 || (bool)Get("FullScreen")!=(mode==0) || (bool)Get("Borderless")!=(mode==1))
                 throw new InvalidOperationException("设置窗口保存结果不符");
             bounds.Invoke(game,null);
             if(mode==0 && game.Bounds!=Screen.FromControl(game).Bounds) throw new InvalidOperationException("全屏范围错误");

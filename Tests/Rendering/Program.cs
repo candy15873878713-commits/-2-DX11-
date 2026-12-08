@@ -73,6 +73,8 @@ internal static class Program
             }
             times.Sort();
             Console.WriteLine($"PASS {actual}, {form.ClientSize.Width}x{form.ClientSize.Height}, 60 帧, p50={times[29]:F3} ms, p95={times[56]:F3} ms");
+            if(frame!=null && Environment.GetEnvironmentVariable("CRYSTAL_WEATHER_CHECK")=="1")
+                WeatherCheck.Run(assembly,begin,end,present,clear,args[1]);
             if(args.Length>5 && args[5]=="map") SceneCheck.Run(assembly,begin,end,present,clear,args[1]+"-"+args[2],language,args.Length>6 ? int.Parse(args[6]) : 1024);
             // 长路线单独测量，不在相邻样本之间切换桌面显示模式。
             if(frame!=null && args[2]=="Linear" && Environment.GetEnvironmentVariable("CRYSTAL_ROUTE_FRAMES")==null)

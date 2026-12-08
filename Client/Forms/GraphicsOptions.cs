@@ -72,6 +72,23 @@ internal sealed class GraphicsOptions : Form
         renderer.SelectedIndexChanged += (_,_) => RefreshFilter();
         filter.SelectedIndexChanged += (_,_) => RefreshFilter();
         RefreshFilter();
+        NumericUpDown Percent(string title,int value)
+        {
+            int row=layout.RowCount++;
+            layout.Controls.Add(new Label { Text=title, AutoSize=true, Anchor=AnchorStyles.Left },0,row);
+            var box=new NumericUpDown { Minimum=0, Maximum=100, Value=Math.Clamp(value,0,100), Width=100 };
+            layout.Controls.Add(box,1,row);
+            return box;
+        }
+        var intensity=Percent(T("仙侠天气强度（0为关闭）","Weather intensity (0 = off)"),Settings.WeatherIntensity);
+        var wind=Percent(T("仙侠天气风力","Weather wind"),Settings.WeatherWind);
+        var reset=new Button { Text=T("恢复原版图形","Restore classic graphics"), AutoSize=true };
+        layout.Controls.Add(reset,1,layout.RowCount++);
+        reset.Click += (_,_) => {
+            renderer.SelectedIndex=0; filter.SelectedIndex=0; strength.Value=0;
+            particles.SelectedIndex=0; weather.SelectedIndex=0;
+            intensity.Value=65; wind.Value=30;
+        };
         // 更新与当前启动目录共享配置，用户可直接指定自己的整合版补丁服务器。
         int patchRow = layout.RowCount++;
         layout.Controls.Add(new Label { Text = T("更新地址", "Patch URL"), AutoSize = true, Anchor = AnchorStyles.Left }, 0, patchRow);
@@ -96,6 +113,8 @@ internal sealed class GraphicsOptions : Form
             Settings.Filter = renderer.SelectedIndex==1 ? filters[filter.SelectedIndex] : "Linear";
             Settings.SharpenStrength = (int)strength.Value;
             Settings.XianWeather = weather.SelectedIndex;
+            Settings.WeatherIntensity = (int)intensity.Value;
+            Settings.WeatherWind = (int)wind.Value;
             Settings.Resolution = widths[resolution.SelectedIndex];
             Settings.FullScreen = mode.SelectedIndex==0;
             Settings.Borderless = mode.SelectedIndex==1;

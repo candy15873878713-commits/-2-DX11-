@@ -7,11 +7,25 @@ namespace Client.MirGraphics;
 // 原创程序化天气纹理：无需下载图集。仅作客户端视觉预览，不更改地图战斗逻辑。
 internal static class XianWeatherEffects
 {
-    private static SceneTexture glow, rain, mist, petal, snow, ray;
+    private static SceneTexture glow, rain, mist, petal, snow, ray, ripple;
+
+    // 沿用服务端已有地图天气标志，不修改协议；明确的本地预览优先。
+    internal static int Resolve(WeatherSetting weather)
+    {
+        if (Settings.XianWeather != 0) return Settings.XianWeather;
+        if (!Settings.HdParticles) return 0;
+        if (weather.HasFlag(WeatherSetting.Rain)) return 3;
+        if (weather.HasFlag(WeatherSetting.Snow)) return 4;
+        if (weather.HasFlag(WeatherSetting.Fog)) return 5;
+        if (weather.HasFlag(WeatherSetting.Leaves) || weather.HasFlag(WeatherSetting.PurpleLeaves)) return 8;
+        if (weather.HasFlag(WeatherSetting.WhiteEmber)) return 7;
+        if (weather.HasFlag(WeatherSetting.YellowEmber)) return 9;
+        return 0;
+    }
     internal static void Reset()
     {
-        foreach (var t in new[] { glow, rain, mist, petal, snow, ray }) t?.Dispose();
-        glow = rain = mist = petal = snow = ray = null;
+        foreach (var t in new[] { glow, rain, mist, petal, snow, ray, ripple }) t?.Dispose();
+        glow = rain = mist = petal = snow = ray = ripple = null;
     }
 
     private static SceneTexture Make(int w, int h, Func<double,double,double> alpha)
@@ -49,21 +63,24 @@ internal static class XianWeatherEffects
         snow ??= Make(8,8,(x,y)=>Math.Max(Soft(x,y),.3*Math.Max(0,1-Math.Abs(x*y)*20)*Soft(x,y)));
         petal ??= Make(13,9,(x,y)=>Soft(x+y*.25,y)*(.65+.35*(1-y)/2));
         mist ??= Make(320,92,(x,y)=>Soft(x,y)*(.7+.3*Math.Cos(x*8+y*3)));
+        ripple ??= Make(28,10,(x,y)=>Math.Max(0,1-Math.Abs(Math.Sqrt(x*x+y*y)-.65)*8)*Soft(x*.8,y*.8));
         ray ??= Make(72,280,(x,y)=>Math.Max(0,1-Math.Abs(x)*2)*Math.Pow(Math.Max(0,1-Math.Abs(y)),2));
     }
 
     private static double Fraction(double value) => value-Math.Floor(value);
     private static double Seed(int i,int channel) => Fraction(Math.Sin(i*12.9898+channel*78.233)*43758.5453);
     private static void Sprite(SceneTexture t,double x,double y,Color color)
-        => DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),color);
+        => DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),Color.FromArgb((int)(color.A*Math.Clamp(Settings.WeatherIntensity,0,100)/100f),color));
 
     internal static void Draw(int mode)
     {
-        if (mode<2 || mode>9 || Settings.ScreenWidth<=0 || Settings.ScreenHeight<=0) return;
+        if (mode<2 || mode>9 || Settings.WeatherIntensity<=0 || Settings.ScreenWidth<=0 || Settings.ScreenHeight<=0) return;
         Ensure();
         int w=Settings.ScreenWidth,h=Settings.ScreenHeight;
         double time=CMain.Time/1000.0;
         int count=Math.Clamp(w*h/12000,40,480);
+        count=Math.Max(1,count*Math.Clamp(Settings.WeatherIntensity,0,100)/100);
+        double wind=Math.Clamp(Settings.WeatherWind,0,100)/30.0;
         bool wasBlend=DXManager.Blending;
         float wasRate=DXManager.BlendingRate, wasOpacity=DXManager.Opacity;
         var wasMode=DXManager.BlendingMode;
@@ -79,7 +96,7 @@ internal static class XianWeatherEffects
                 {
                     bool sun=mode==2;
                     var t=sun ? ray : mist;
-                    double x=Fraction(Seed(i,3)+time*(sun?.004:.012))*(w+t.Width)-t.Width;
+                    double x=Fraction(Seed(i,3)+time*(sun ? .004 : .012)*wind)*(w+t.Width)-t.Width;
                     double y=Seed(i,4)*(h+t.Height)-t.Height;
                     Color tint=mode switch
                     {
@@ -109,10 +126,17 @@ internal static class XianWeatherEffects
                     case 8: t=petal;dx=26;dy=18+speed*20;c=Color.FromArgb(190,255,172,202);break;
                     default: dx=14;dy=-21;c=i%2==0?Color.FromArgb(110,255,216,124):Color.FromArgb(110,133,234,211);break;
                 }
-                double x=Fraction(a+time*dx/(w+t.Width))*(w+t.Width)-t.Width;
+                double x=Fraction(a+time*dx*wind/(w+t.Width))*(w+t.Width)-t.Width;
                 if(mode is 4 or 8 or 9) x+=Math.Sin(time*.7+a*6.28)*12;
                 double y=Fraction(b+time*dy/(h+t.Height))*(h+t.Height)-t.Height;
                 Sprite(t,x,y,c);
+                // 雨滴下落的同时以柔和短周期显示水纹，不依赖原始天气图集。
+                if ((mode==3 || mode==6) && i%4==0)
+                {
+                    double phase=Fraction(time*.8+a);
+                    int alpha=(int)(70*Math.Sin(Math.PI*phase));
+                    Sprite(ripple,a*w,b*h,Color.FromArgb(alpha,176,214,238));
+                }
             }
         }
         finally

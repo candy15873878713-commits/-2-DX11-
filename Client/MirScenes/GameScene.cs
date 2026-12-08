@@ -10479,6 +10479,9 @@ namespace Client.MirScenes
         public void Process()
         {
             MapTexturePrefetch.Expire();
+            // 天象随时间变化，即使人物静止也须更新地图纹理。
+            if (XianWeatherEffects.Resolve(Weather) > 1 && Settings.WeatherIntensity > 0)
+                TextureValid = false;
             Processdoors();
             User.Process();
             for (int i = ObjectsList.Count - 1; i >= 0; i--)
@@ -10622,13 +10625,14 @@ namespace Client.MirScenes
             DrawObjects();
 
             //render weather
-            if (Settings.XianWeather == 0)
+            int sky = XianWeatherEffects.Resolve(Weather);
+            if (sky == 0)
             {
                 foreach (ParticleEngine engine in GameScene.Scene.ParticleEngines)
                     engine.Draw();
             }
-            else if (Settings.XianWeather > 1)
-                XianWeatherEffects.Draw(Settings.XianWeather);
+            else if (sky > 1)
+                XianWeatherEffects.Draw(sky);
 
             //Render Death, 
 
@@ -10801,11 +10805,10 @@ namespace Client.MirScenes
                 }
             }
 
-            if (!direct)
-            {
-                DXManager.SetSurface(oldSurface);
-                FloorValid = true;
-            }
+            if (!direct) DXManager.SetSurface(oldSurface);
+            // 直绘也标记本次地表绘制完成；下一帧仍会直绘而不读取缓存。
+            floorOrigin = FloorOrigin;
+            FloorValid = true;
         }
         private void DrawBackground()
         {

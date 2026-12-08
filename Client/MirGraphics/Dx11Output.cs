@@ -37,7 +37,7 @@ internal sealed class Dx11Output : IFrameOutput
             });
             factory.MakeWindowAssociation(Program.Form.Handle, WindowAssociationFlags.IgnoreAltEnter);
             Sprites = new SpriteBatch11(device,context);
-            string algorithm = Settings.Filter;
+            string algorithm = Settings.SharpenStrength == 0 ? "Linear" : Settings.Filter;
             filters = new Dx11Filters(device,context,algorithm);
             Name = $"DX11 {adapter.Description1.Description.Trim()} / {algorithm}";
         }

@@ -164,6 +164,7 @@ namespace Client
         // 0 随地图，1 关闭，2–9 本地仙侠天象预览（不改变服务端规则）。
         internal static int XianWeather;
         internal static int SharpenStrength = 50;
+        internal static int WeatherIntensity = 65, WeatherWind = 30;
         // 新安装默认中文；已有配置中的语言选择优先。
         public static string Language = "Chinese";
         internal static bool IsChinese => string.Equals(Language, "Chinese", StringComparison.OrdinalIgnoreCase);
@@ -220,6 +221,8 @@ namespace Client
             HdParticles = Reader.ReadBoolean("Graphics", "HdParticles", false);
             XianWeather = Math.Clamp(Reader.ReadInt32("Graphics", "XianWeather", 0), 0, 9);
             SharpenStrength = Math.Clamp(Reader.ReadInt32("Graphics", "SharpenStrength", 50), 0, 100);
+            WeatherIntensity = Math.Clamp(Reader.ReadInt32("Graphics", "WeatherIntensity", 65), 0, 100);
+            WeatherWind = Math.Clamp(Reader.ReadInt32("Graphics", "WeatherWind", 30), 0, 100);
             Renderer = Reader.ReadString("Graphics", "Renderer", Renderer);
             Filter = Reader.ReadString("Graphics", "Filter", Filter);
             AdapterName = Reader.ReadString("Graphics", "Adapter", AdapterName);
@@ -353,6 +356,8 @@ namespace Client
             Reader.Write("Graphics", "HdParticles", HdParticles);
             Reader.Write("Graphics", "XianWeather", XianWeather);
             Reader.Write("Graphics", "SharpenStrength", SharpenStrength);
+            Reader.Write("Graphics", "WeatherIntensity", WeatherIntensity);
+            Reader.Write("Graphics", "WeatherWind", WeatherWind);
             Reader.Write("Graphics", "Renderer", Renderer);
             Reader.Write("Graphics", "Filter", Filter);
             Reader.Write("Graphics", "Adapter", AdapterName);

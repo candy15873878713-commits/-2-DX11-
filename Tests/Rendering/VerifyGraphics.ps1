@@ -1,0 +1,27 @@
+param([string]$GameDirectory = "")
+$ErrorActionPreference = "Stop"
+$Root = (Resolve-Path (Join-Path $PSScriptRoot "../..")).Path
+function Invoke-Dotnet {
+    & dotnet @args
+    if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $LASTEXITCODE" }
+}
+Invoke-Dotnet build (Join-Path $Root "Client/Client.csproj") -c Release
+Invoke-Dotnet build (Join-Path $Root "Tests/Rendering/Rendering.csproj") -c Release
+$Client = Join-Path $Root "Build/Client/Release/Client.dll"
+$Test = Join-Path $Root "Tests/Rendering/bin/Release/net8.0-windows7.0/Rendering.dll"
+if (!(Test-Path $Client) -or !(Test-Path $Test)) { throw "Build outputs not found" }
+Push-Location (Split-Path $Client)
+try {
+    $env:CRYSTAL_WEATHER_CHECK="1"
+    Invoke-Dotnet $Test $Client DX9 Linear 1024 768
+    Invoke-Dotnet $Test $Client DX11 Linear 1024 768
+    Invoke-Dotnet $Test $Client --offscreen Warp
+    if ($GameDirectory) {
+        $GameDirectory=(Resolve-Path $GameDirectory).Path
+        Push-Location $GameDirectory
+        try {
+            Invoke-Dotnet $Test $Client DX9 Linear 1024 768 map 1024
+            Invoke-Dotnet $Test $Client DX11 Linear 1024 768 map 1024
+        } finally { Pop-Location }
+    }
+} finally { Remove-Item Env:CRYSTAL_WEATHER_CHECK -ErrorAction SilentlyContinue; Pop-Location }
