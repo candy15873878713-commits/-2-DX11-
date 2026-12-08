@@ -39,7 +39,7 @@ internal sealed class Dx11Filters : IDisposable
                 prefix += Read(algorithm == "FSR" ? "FSR.ffx_fsr1.h" : "CAS.ffx_cas.h") + "\n";
             }
             string shader = prefix + body;
-            string entry = algorithm == "FSR" ? "Upscale" : "Linear";
+            string entry = algorithm switch { "FSR" => "Upscale", "Soft" => "Soft", _ => "Linear" };
             filter = device.CreatePixelShader(Compile(shader,entry,"ps_5_0").Span);
             if (algorithm == "FSR") sharpen = device.CreatePixelShader(Compile(shader,"Sharpen","ps_5_0").Span);
             if (algorithm == "CAS") sharpen = device.CreatePixelShader(Compile(shader,"Adaptive","ps_5_0").Span);

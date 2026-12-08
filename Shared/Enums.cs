@@ -10,7 +10,8 @@
     Upgrade
 }
 //[Flags]
-public enum WeatherSetting : ushort
+[System.Flags]
+public enum WeatherSetting : uint
 {
     None = 0,
     Fog = 1,
@@ -23,6 +24,20 @@ public enum WeatherSetting : ushort
     Leaves = 128,
     FireyLeaves = 256,
     PurpleLeaves = 512,
+    // 沿用原协议的十六位天气字段，新效果只占用空闲位。
+    Sandstorm = 1024,
+    Blizzard = 2048,
+    SeaMist = 4096,
+    // 仙侠天气使用原十六位天气字段的最后三个独立标志。
+    PeachBlossoms = 8192,
+    SpiritFireflies = 16384,
+    SwordMeteors = 32768,
+    // 高位独立保存，旧地图和旧客户端仍使用低十六位。
+    RosyClouds = 1u << 16,
+    GoldenLotus = 1u << 17,
+    JadeFeathers = 1u << 18,
+    MoonHalos = 1u << 19,
+    StarWheels = 1u << 20,
 }
 public enum PanelType : byte
 {

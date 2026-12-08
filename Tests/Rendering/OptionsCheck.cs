@@ -21,13 +21,13 @@ internal static class OptionsCheck
             Row(1).SelectedIndex=1;
             if(Row(2).Items.Count<2) throw new InvalidOperationException("没有可选择的显卡");
             Row(2).SelectedIndex=1;
-            Row(3).SelectedIndex=2;
+            Row(3).SelectedIndex=mode==1 ? 3 : 2;
             Row(4).SelectedIndex=5;
             Row(5).SelectedIndex=mode;
             Row(6).SelectedIndex=1;
             typeof(Button).GetMethod("OnClick",BindingFlags.Instance|BindingFlags.NonPublic)
                 .Invoke(dialog.AcceptButton,[EventArgs.Empty]);
-            if((string)Get("Renderer")!="DX11" || (string)Get("Filter")!="CAS" || (int)Get("Resolution")!=3840 ||
+            if((string)Get("Renderer")!="DX11" || (string)Get("Filter")!=(mode==1 ? "Soft" : "CAS") || (int)Get("Resolution")!=3840 ||
                 (string)Get("Language")!=(mode%2==0 ? "Chinese" : "English") || (string)Get("AdapterName")!=(string)Row(2).SelectedItem ||
                 !(bool)Get("HdParticles") || (bool)Get("FullScreen")!=(mode==0) || (bool)Get("Borderless")!=(mode==1))
                 throw new InvalidOperationException("设置窗口保存结果不符");

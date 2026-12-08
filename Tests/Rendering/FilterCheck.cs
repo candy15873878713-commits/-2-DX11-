@@ -25,7 +25,8 @@ internal static class FilterCheck
         using var staging = device.CreateTexture2D(new Texture2DDescription(Format.B8G8R8A8_UNorm,outputW,outputH,1,1,BindFlags.None,ResourceUsage.Staging,CpuAccessFlags.Read));
         var type = client.GetType("Client.MirGraphics.Dx11Filters",true);
         var seen = new HashSet<string>();
-        foreach (string mode in new[]{"Linear","FSR","CAS"})
+        long linearVariation = 0;
+        foreach (string mode in new[]{"Linear","FSR","CAS","Soft"})
         {
             using var filters = (IDisposable)Activator.CreateInstance(type,BindingFlags.Instance|BindingFlags.NonPublic,null,[device,context,mode],null);
             var render = type.GetMethod("Render",BindingFlags.Instance|BindingFlags.NonPublic).CreateDelegate<Action<ID3D11ShaderResourceView,ID3D11RenderTargetView,Size>>(filters);
@@ -49,6 +50,13 @@ internal static class FilterCheck
                 finally {context.Unmap(staging,0);}
                 if(i>=0) times[i]=Stopwatch.GetElapsedTime(start).TotalMilliseconds;
             }
+            // 用同一输入检查柔和模式是否确实降低局部明暗变化。
+            long variation = 0;
+            for (int y=0;y<outputH;y++)
+                for (int x=1;x<outputW;x++)
+                    variation += Math.Abs(((pixels[y*outputW+x]>>8)&255)-((pixels[y*outputW+x-1]>>8)&255));
+            if (mode=="Linear") linearVariation=variation;
+            if (mode=="Soft" && variation>=linearVariation) throw new InvalidOperationException("柔和输出未降低局部变化");
             var flat = Color.FromArgb(pixels[0]);
             if(Math.Abs(flat.R-32)>2 || Math.Abs(flat.G-48)>2 || Math.Abs(flat.B-64)>2 || pixels.Distinct().Count()<100)
                 throw new InvalidOperationException($"滤镜像素回读不符 {mode} {flat}");

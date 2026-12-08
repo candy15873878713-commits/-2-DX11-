@@ -189,6 +189,11 @@ namespace Client.MirGraphics
             }
             #endregion
 
+            // 只在地图和有实体轮廓的图集上还原旧式网点阴影。
+            foreach (var group in new[] { MapLibs, CArmours, AArmours, ARArmours, Monsters, NPCs, Mounts, Pets, Transform })
+                foreach (var library in group)
+                    if (library != null) library.FilterShadowDots = true;
+
             LoadLibraries();
 
             Thread thread = new Thread(LoadGameLibraries) { IsBackground = true };
@@ -486,6 +491,7 @@ namespace Client.MirGraphics
         private FrameSet _frames;
         private int[] _indexList;
         private int _count;
+        internal bool FilterShadowDots;
         private bool _initialized;
 
         private BinaryReader _reader;
@@ -584,7 +590,7 @@ namespace Client.MirGraphics
                 if ((mi.Width == 0) || (mi.Height == 0))
                     return false;
                 _fStream.Seek(_indexList[index] + 17, SeekOrigin.Begin);
-                mi.CreateTexture(_reader, MapTexturePrefetch.Take(this, index));
+                mi.CreateTexture(_reader, MapTexturePrefetch.Take(this, index), FilterShadowDots);
             }
 
             return true;
@@ -641,7 +647,7 @@ namespace Client.MirGraphics
                         return Size.Empty;
 
                     _fStream.Seek(_indexList[index] + 17, SeekOrigin.Begin);
-                    mi.CreateTexture(_reader, MapTexturePrefetch.Take(this, index));
+                    mi.CreateTexture(_reader, MapTexturePrefetch.Take(this, index), FilterShadowDots);
                 }
                 return mi.GetTrueSize();
             }
@@ -915,13 +921,13 @@ namespace Client.MirGraphics
             }
         }
 
-        public unsafe void CreateTexture(BinaryReader reader, byte[] prepared = null)
+        public unsafe void CreateTexture(BinaryReader reader, byte[] prepared = null, bool filterShadowDots = false)
         {
             try
             {
                 Image = new Texture(Width, Height, false);
                 if (prepared != null) reader.BaseStream.Seek(Length, SeekOrigin.Current);
-                Data = Upload(Image, prepared == null ? reader.ReadBytes(Length) : null, prepared, out pixelPitch);
+                Data = Upload(Image, prepared == null ? reader.ReadBytes(Length) : null, prepared, out pixelPitch, filterShadowDots);
                 if (HasMask && MaskWidth > 0 && MaskHeight > 0 && MaskLength > 0)
                 {
                     reader.BaseStream.Seek(12, SeekOrigin.Current);
@@ -959,6 +965,7 @@ namespace Client.MirGraphics
             Image = null;
             MaskImage = null;
             Data = null;
+            originalHoles = null;
         }
 
         public unsafe bool VisiblePixel(Point p)
@@ -972,6 +979,8 @@ namespace Client.MirGraphics
                 int x = p.X;
                 int y = p.Y;
                 
+                // 渲染补齐的网点仍按原始透明像素参与点击和轮廓计算。
+                if (originalHoles != null && originalHoles[y * Width + x]) return false;
                 int index = (y * pixelPitch) + (x << 2) + 3;
                 
                 byte col = Data[index];
@@ -1085,9 +1094,33 @@ namespace Client.MirGraphics
         }
 
         private int pixelPitch;
+        private System.Collections.BitArray originalHoles;
+
+        private unsafe void FilterShadowCoverage(byte* data, int pitch)
+        {
+            // 仅匹配两个同色近黑不透明像素与两个全透明像素构成的完整对角网格。
+            for (int y = 0; y + 1 < Height; y += 2)
+            {
+                uint* top = (uint*)(data + y * pitch);
+                uint* bottom = (uint*)(data + (y + 1) * pitch);
+                for (int x = 0; x + 1 < Width; x += 2)
+                {
+                    uint a = top[x], b = top[x + 1];
+                    if (a == b || (a != 0 && b != 0) || bottom[x] != b || bottom[x + 1] != a) continue;
+                    uint ink = a | b;
+                    if ((ink >> 24) != 255 || (ink & 0x00e0e0e0u) != 0) continue;
+                    int hole = a == 0 ? x : x + 1;
+                    originalHoles ??= new System.Collections.BitArray(Width * Height);
+                    originalHoles[y * Width + hole] = true;
+                    originalHoles[(y + 1) * Width + (hole == x ? x + 1 : x)] = true;
+                    uint shade = (ink & 0xffffffu) | 0x80000000u;
+                    top[x] = top[x + 1] = bottom[x] = bottom[x + 1] = shade;
+                }
+            }
+        }
 
         // 兼容紧密排列及宽高补齐到四像素的旧图集；显存行距独立于文件行距。
-        private static unsafe byte* Upload(Texture texture, byte[] compressed, byte[] prepared, out int pitch)
+        private unsafe byte* Upload(Texture texture, byte[] compressed, byte[] prepared, out int pitch, bool filterShadowDots = false)
         {
             int row = checked(texture.Width * 4);
             int bytes = checked(row * texture.Height);
@@ -1136,6 +1169,7 @@ namespace Client.MirGraphics
                     }
                     if (gzip.ReadByte() != -1) throw new InvalidDataException("图块数据超出声明尺寸");
                 }
+                if (filterShadowDots) FilterShadowCoverage(address, pitch);
                 return address;
             }
             finally { texture.UnlockRectangle(0); }

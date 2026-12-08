@@ -3198,6 +3198,16 @@ namespace Client.MirScenes
 
         private void TimeOfDay(S.TimeOfDay p)
         {
+            if (p.WeatherMap.HasValue)
+            {
+                if (MapControl != null && MapControl.Index == p.WeatherMap.Value && MapControl.Weather != p.Weather)
+                {
+                    MapControl.Weather = p.Weather;
+                    MapControl.UpdateWeather();
+                    MapControl.TextureValid = false;
+                }
+                return;
+            }
             Lights = LightSetting.Day;
             MiniMapDialog.LightSetting.Index = 2093;
         }
@@ -3960,6 +3970,8 @@ namespace Client.MirScenes
         {
             var isCurrentMap = (MapControl.Index == p.MapIndex);
 
+            // 同地图传送也要采用本次下发的天气。
+            MapControl.Weather = p.Weather;
             if (isCurrentMap)
                 MapControl.ResetMap();
             else
@@ -3972,7 +3984,6 @@ namespace Client.MirScenes
                 MapControl.Lights = LightSetting.Day;
                 MapControl.MapDarkLight = p.MapDarkLight;
                 MapControl.Music = p.Music;
-                MapControl.Weather = p.Weather;
                 MapControl.LoadMap(p.Location);
             }
 
@@ -10586,8 +10597,8 @@ namespace Client.MirScenes
             if (User == null) return;
 
             var origin = FloorOrigin;
-            if (!FloorValid || DXManager.FloorTexture == null || DXManager.FloorTexture.Disposed ||
-                Math.Abs(origin.X - floorOrigin.X) > CellWidth || Math.Abs(origin.Y - floorOrigin.Y) > CellHeight)
+            if (DXManager.Native != null && (!FloorValid || DXManager.FloorTexture == null || DXManager.FloorTexture.Disposed ||
+                Math.Abs(origin.X - floorOrigin.X) > CellWidth || Math.Abs(origin.Y - floorOrigin.Y) > CellHeight))
                 DrawFloor();
 
 
@@ -10608,7 +10619,13 @@ namespace Client.MirScenes
 
             DrawBackground();
 
-            if (FloorValid)
+            // DX9 直接绘入地图表面，避免再次采样透明中间层。
+            if (DXManager.Native == null)
+            {
+                DrawFloorTiles(0, 0, Settings.ScreenWidth, Settings.ScreenHeight);
+                FloorValid = true;
+            }
+            else if (FloorValid)
             {
                 var source = new Rectangle(CellWidth + origin.X - floorOrigin.X, CellHeight + origin.Y - floorOrigin.Y,
                     Settings.ScreenWidth, Settings.ScreenHeight);
@@ -10622,6 +10639,9 @@ namespace Client.MirScenes
             {
                 engine.Draw();
             }
+
+            // 仙侠粒子与原天气共用地图遮光顺序。
+            WeatherDetail.DrawCelestial(Weather);
 
             //Render Death, 
 
@@ -10710,6 +10730,13 @@ namespace Client.MirScenes
             DXManager.Clear(Color.Empty);
 
 
+            DrawFloorTiles(CellWidth, CellHeight, width, height);
+            DXManager.SetSurface(oldSurface);
+            FloorValid = true;
+        }
+
+        private void DrawFloorTiles(int marginX, int marginY, int width, int height)
+        {
             int startX = User.Movement.X - ViewRangeX;
             int endX = User.Movement.X + ViewRangeX;
             int startY = User.Movement.Y - ViewRangeY;
@@ -10722,14 +10749,14 @@ namespace Client.MirScenes
                 if (y <= 0) continue;
                 if (y >= Height) break;
 
-                int drawY = (y - User.Movement.Y + OffSetY + 1) * CellHeight + User.OffSetMove.Y;
+                int drawY = (y - User.Movement.Y + OffSetY) * CellHeight + marginY + User.OffSetMove.Y;
 
                 for (int x = startX; x <= endX; x++)
                 {
                     if (x < 0) continue;
                     if (x >= Width) break;
 
-                    int drawX = (x - User.Movement.X + OffSetX + 1) * CellWidth - OffSetX + User.OffSetMove.X;
+                    int drawX = (x - User.Movement.X + OffSetX) * CellWidth + marginX - OffSetX + User.OffSetMove.X;
                     var cell = M2CellInfo[x, y];
 
                     // Back
@@ -10792,8 +10819,6 @@ namespace Client.MirScenes
                 }
             }
 
-            DXManager.SetSurface(oldSurface);
-            FloorValid = true;
         }
         private void DrawBackground()
         {
@@ -12306,6 +12331,27 @@ namespace Client.MirScenes
 
         #endregion
 
+        // 用现有天气图集铺满视口，颜色、透明度和位移由地图天气决定。
+        private static void AddWeatherLayer(ParticleType type, int frame, int frames, Color tint, float opacity, Vector2 wind)
+        {
+            var image = new ParticleImageInfo(Libraries.Weather, frame, frames, 50);
+            int width = image.Size.Width, height = image.Size.Height;
+            if (width <= 0 || height <= 0) return;
+
+            var layer = new ParticleEngine([image], Vector2.Zero, type) { GenerateParticles = false };
+            for (int y = -height; y < Settings.ScreenHeight + height; y += height)
+                for (int x = -width; x < Settings.ScreenWidth + width; x += width)
+                {
+                    var tile = layer.GenerateNewParticle(type);
+                    tile.Color = tint;
+                    tile.Blend = false;
+                    tile.BlendRate = opacity;
+                    tile.Position = new Vector2(x, y);
+                    tile.Velocity = wind;
+                }
+            GameScene.Scene.ParticleEngines.Add(layer);
+        }
+
         public void UpdateWeather()
         {
             for (int i = GameScene.Scene.ParticleEngines.Count - 1; i >= 0; i--)
@@ -12323,6 +12369,16 @@ namespace Client.MirScenes
                 //{
                 switch (itemWeather)
                 {
+                    case WeatherSetting.Sandstorm:
+                        AddWeatherLayer(ParticleType.Fog, 0, 1, Color.SandyBrown, 0.55f, new Vector2(7, 1));
+                        break;
+                    case WeatherSetting.Blizzard:
+                        AddWeatherLayer(ParticleType.Fog, 0, 1, Color.LightSteelBlue, 0.28f, new Vector2(-5, 1));
+                        AddWeatherLayer(ParticleType.Snow, 43, 20, Color.White, 0.95f, new Vector2(-8, 4));
+                        break;
+                    case WeatherSetting.SeaMist:
+                        AddWeatherLayer(ParticleType.Fog, 0, 1, Color.PaleTurquoise, 0.48f, new Vector2(1, 0));
+                        break;
                     case WeatherSetting.Leaves:
                         textures = new List<ParticleImageInfo>();
                         textures.Add(new ParticleImageInfo(Libraries.Weather, 359, 170, 50));

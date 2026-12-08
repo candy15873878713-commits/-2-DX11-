@@ -2115,6 +2115,7 @@ namespace Server.MirEnvir
                         for (var i = 0; i < MapList.Count; i++)
                             MapList[i].Process();
 
+                        ApplyMapWeather();
                         DragonSystem?.Process();
 
                         Process();
@@ -2359,6 +2360,30 @@ namespace Server.MirEnvir
             }
         }
 
+        // 界面线程只提交天气值，由游戏线程更新地图并通知已入图的玩家。
+        private readonly ConcurrentQueue<(int Index, WeatherSetting Weather)> weatherUpdates = new();
+        public void QueueMapWeather(int index, WeatherSetting weather)
+        {
+            if (Running) weatherUpdates.Enqueue((index, weather));
+        }
+
+        private void ApplyMapWeather()
+        {
+            while (weatherUpdates.TryDequeue(out var change))
+            {
+                var info = MapInfoList.Find(map => map.Index == change.Index);
+                if (info == null) continue;
+                info.WeatherParticles = change.Weather;
+                foreach (var map in MapList)
+                {
+                    if (map.Info.Index != change.Index) continue;
+                    map.Info.WeatherParticles = change.Weather;
+                    foreach (var player in map.Players)
+                        player.Enqueue(new S.TimeOfDay { Lights = Lights, WeatherMap = change.Index, Weather = change.Weather });
+                }
+            }
+        }
+
         public void SaveDB() => SaveWorldSnapshot(false);
 
         private void SaveWorldSnapshot(bool background)
@@ -2420,9 +2445,50 @@ namespace Server.MirEnvir
                 writer.Write(GTMapList.Count);
                 for (var i = 0; i < GTMapList.Count; i++)
                     GTMapList[i].Save(writer);
+
+                // 只在有扩展天气时追加地图索引表，与世界快照一起原子保存。
+                int entries = 0;
+                foreach (var map in MapInfoList)
+                {
+                    ushort high = (ushort)((uint)map.WeatherParticles >> 16);
+                    if (high == 0) continue;
+                    writer.Write(map.Index);
+                    writer.Write(high);
+                    entries++;
+                }
+                if (entries > 0)
+                {
+                    writer.Write(entries);
+                    writer.Write(WeatherFooter);
+                }
             }
         }
 
+
+        // 从尾部识别扩展，不依赖旧版行会地图记录的可变长度。
+        private const ulong WeatherFooter = 0x31525448574D5243UL;
+        private void ReadWeatherFooter(BinaryReader reader)
+        {
+            var stream = reader.BaseStream;
+            long start = stream.Position;
+            if (stream.Length - start < 12) return;
+            stream.Position = stream.Length - 8;
+            if (reader.ReadUInt64() != WeatherFooter) return;
+            stream.Position = stream.Length - 12;
+            int count = reader.ReadInt32();
+            long offset = stream.Length - 12 - 6L * count;
+            if (count <= 0 || count > MapInfoList.Count || offset < start)
+                throw new InvalidDataException("地图天气索引表损坏");
+            stream.Position = offset;
+            var maps = MapInfoList.ToDictionary(map => map.Index);
+            for (int i = 0; i < count; i++)
+            {
+                int id = reader.ReadInt32();
+                ushort high = reader.ReadUInt16();
+                if (!maps.Remove(id, out var map)) throw new InvalidDataException("地图天气索引无效");
+                map.WeatherParticles |= (WeatherSetting)((uint)high << 16);
+            }
+        }
 
         public CharacterInfo GetArchivedCharacter(string name)
         {
@@ -2791,6 +2857,7 @@ namespace Server.MirEnvir
 
                     if (LoadVersion > 67)
                         RespawnTick = new RespawnTimer(reader);
+                    ReadWeatherFooter(reader);
                 }
                 Settings.LinkGuildCreationItems(ItemInfoList);
             }

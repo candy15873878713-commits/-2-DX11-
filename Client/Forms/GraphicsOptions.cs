@@ -53,8 +53,8 @@ internal sealed class GraphicsOptions : Form
         var language = Choice("语言 / Language",["中文","English"],zh ? 0 : 1);
         var renderer = Choice(T("渲染输出","Renderer"),["DX9","DX11"],Settings.Renderer=="DX11" ? 1 : 0);
         var adapterBox = Choice(T("显卡","Graphics adapter"),names,names.IndexOf(Settings.AdapterName));
-        string[] filters = ["Linear","FSR","CAS"];
-        var filter = Choice(T("DX11 滤镜","DX11 filter"),[T("线性缩放","Linear scaling"),"FSR 1.0 (EASU + RCAS)","CAS"],Array.IndexOf(filters,Settings.Filter));
+        string[] filters = ["Linear","FSR","CAS","Soft"];
+        var filter = Choice(T("DX11 滤镜","DX11 filter"),[T("线性缩放","Linear scaling"),"FSR 1.0 (EASU + RCAS)","CAS",T("柔和","Soft")],Array.IndexOf(filters,Settings.Filter));
         int[] widths = [1024,1280,1366,1920,2560,3840];
         var resolution = Choice(T("游戏分辨率（受服务端上限约束）","Game resolution (server limit applies)"),
             ["1024 × 768","1280 × 800","1366 × 768","1920 × 1080","2560 × 1440","3840 × 2160"],Array.IndexOf(widths,Settings.Resolution));

@@ -466,6 +466,25 @@ namespace ServerPackets
         }
 
     }
+    // 天气是两个地图封包的最后一个字段，旧接收端按包长自然跳过扩展。
+    internal static class MapWeatherWire
+    {
+        internal static WeatherSetting Read(BinaryReader reader)
+        {
+            uint bits = reader.ReadUInt16();
+            if (reader.BaseStream.Position < reader.BaseStream.Length)
+                bits |= (uint)reader.ReadUInt16() << 16;
+            return (WeatherSetting)bits;
+        }
+
+        internal static void Write(BinaryWriter writer, WeatherSetting weather)
+        {
+            writer.Write((ushort)weather);
+            ushort high = (ushort)((uint)weather >> 16);
+            if (high != 0) writer.Write(high);
+        }
+    }
+
     public sealed class MapInformation : Packet
     {
         public override short Index
@@ -495,7 +514,7 @@ namespace ServerPackets
             if ((bools & 0x02) == 0x02) Fire = true;
             MapDarkLight = reader.ReadByte();
             Music = reader.ReadUInt16();
-            WeatherParticles = (WeatherSetting)reader.ReadUInt16();
+            WeatherParticles = MapWeatherWire.Read(reader);
         }
 
         protected override void WritePacket(BinaryWriter writer)
@@ -512,7 +531,7 @@ namespace ServerPackets
             writer.Write(bools);
             writer.Write(MapDarkLight);
             writer.Write(Music);
-            writer.Write((UInt16)WeatherParticles);
+            MapWeatherWire.Write(writer, WeatherParticles);
         }
     }
 
@@ -2076,15 +2095,28 @@ namespace ServerPackets
         }
 
         public LightSetting Lights;
+        // 普通昼夜通知保持原长度，地图天气更新才附带地图编号和天气。
+        public int? WeatherMap;
+        public WeatherSetting Weather;
 
         protected override void ReadPacket(BinaryReader reader)
         {
             Lights = (LightSetting)reader.ReadByte();
+            if (reader.BaseStream.Position < reader.BaseStream.Length)
+            {
+                WeatherMap = reader.ReadInt32();
+                Weather = MapWeatherWire.Read(reader);
+            }
         }
 
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write((byte)Lights);
+            if (WeatherMap.HasValue)
+            {
+                writer.Write(WeatherMap.Value);
+                MapWeatherWire.Write(writer, Weather);
+            }
         }
     }
     public sealed class ChangeAMode : Packet
@@ -3006,7 +3038,7 @@ namespace ServerPackets
             Direction = (MirDirection)reader.ReadByte();
             MapDarkLight = reader.ReadByte();
             Music = reader.ReadUInt16();
-            Weather = (WeatherSetting)reader.ReadUInt16();
+            Weather = MapWeatherWire.Read(reader);
         }
         protected override void WritePacket(BinaryWriter writer)
         {
@@ -3021,7 +3053,7 @@ namespace ServerPackets
             writer.Write((byte)Direction);
             writer.Write(MapDarkLight);
             writer.Write(Music);
-            writer.Write((ushort)Weather);
+            MapWeatherWire.Write(writer, Weather);
         }
     }
     public sealed class ObjectTeleportOut : Packet

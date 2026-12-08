@@ -10,6 +10,24 @@ Texture2D<float4> source : register(t0);
 SamplerState edge : register(s0);
 cbuffer OutputSize : register(b0) { float2 outputSize; float2 padding; };
 float4 Linear(Vertex v) : SV_Target { return float4(source.Sample(edge, v.uv).rgb,1); }
+// 四邻域轻度平滑。按最大通道色差降低跨边缘权重，保护字形与图标轮廓。
+float4 Soft(Vertex v) : SV_Target {
+    uint w,h;
+    source.GetDimensions(w,h);
+    float2 stepUV = 1.0 / float2(w,h);
+    float3 center = source.Sample(edge,v.uv).rgb;
+    float3 sum = 4.0 * center;
+    float weight = 4.0;
+    const float2 offsets[4] = {float2(-1,0),float2(1,0),float2(0,-1),float2(0,1)};
+    [unroll] for (int i=0; i<4; ++i) {
+        float3 sampleColor = source.Sample(edge,v.uv + offsets[i]*stepUV).rgb;
+        float3 delta = abs(sampleColor-center);
+        float contribution = 1.0-smoothstep(0.08,0.42,max(delta.r,max(delta.g,delta.b)));
+        sum += sampleColor*contribution;
+        weight += contribution;
+    }
+    return float4(sum/weight,1);
+}
 #ifdef USE_FSR
 float4 FsrEasuRF(float2 p) { return source.GatherRed(edge,p); }
 float4 FsrEasuGF(float2 p) { return source.GatherGreen(edge,p); }

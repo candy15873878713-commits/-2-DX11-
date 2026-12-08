@@ -37,6 +37,13 @@ namespace Server
             Envir.ConquestInfoList.ForEach(x => conquestItems.Add(x.Name));
             ConquestComboBox.DataSource = conquestItems;
 
+            // 只翻译显示名称，保存时仍使用原始枚举值。
+            lstParticles.FormattingEnabled = true;
+            lstParticles.Format += (_, e) =>
+            {
+                if (e.ListItem is WeatherSetting weather)
+                    e.Value = global::Server.MirForms.AdminUi.T(weather.ToString());
+            };
             lstParticles.Items.AddRange(Enum.GetValues(typeof(WeatherSetting)).Cast<object>().ToArray());
 
             UpdateInterface(true);
@@ -145,7 +152,7 @@ namespace Server
                     var item = lstParticles.Items[i];
                     if (item != null)
                     {
-                        if (((mi.WeatherParticles & (WeatherSetting)item)) == (WeatherSetting)item)
+                        if ((WeatherSetting)item != WeatherSetting.None && (mi.WeatherParticles & (WeatherSetting)item) == (WeatherSetting)item)
                             lstParticles.SetSelected(i, true);
                         continue;
                     }
@@ -1874,7 +1881,10 @@ namespace Server
 
             for (int i = 0; i < _selectedMapInfos.Count; i++)
             {
-                _selectedMapInfos[i].WeatherParticles = newvalue;
+                var map = _selectedMapInfos[i];
+                if (map.WeatherParticles == newvalue) continue;
+                map.WeatherParticles = newvalue;
+                SMain.Envir.QueueMapWeather(map.Index, newvalue);
             }
             //UpdateInterface(true); This isn't needed
         }

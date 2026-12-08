@@ -355,7 +355,12 @@ namespace Client.MirGraphics
 
         public static void Draw(Texture texture, Rectangle? sourceRect, Vector3? position, Color4 color)
         {
-            if (Native != null) Native.Sprites.Draw(texture,sourceRect,position,color);
+            if (Native != null)
+            {
+                // 保留纹理自身的透明度，阴影与人物边缘按像素覆盖率混合。
+                color.Alpha *= Opacity;
+                Native.Sprites.Draw(texture,sourceRect,position,color);
+            }
             else Sprite.Draw(texture.Legacy, sourceRect, Vector3.Zero, position, color);
             CMain.DPSCounter++;
         }
@@ -456,9 +461,8 @@ namespace Client.MirGraphics
         {
             if (Native != null)
             {
-                Opacity = opacity;
-                if (opacity < 1 && opacity >= 0) Native.Sprites.Blend(Blend.BlendFactor,Blend.InverseBlendFactor,opacity);
-                else Native.Sprites.Blend(Blend.SourceAlpha,Blend.InverseSourceAlpha,1);
+                Opacity = opacity >= 0 && opacity < 1 ? opacity : 1;
+                // 透明度随顶点提交，保持当前光照或精灵的混合模式。
                 return;
             }
             if (Opacity == opacity)
