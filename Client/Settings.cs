@@ -161,6 +161,9 @@ namespace Client
         // 图形后端与语言均沿用原 INI 文件，旧配置默认走兼容路径。
         internal static string Renderer = "DX9", Filter = "Linear", AdapterName = "";
         internal static bool ChinesePlay, HdParticles;
+        // 0 随地图，1 关闭，2–9 本地仙侠天象预览（不改变服务端规则）。
+        internal static int XianWeather;
+        internal static int SharpenStrength = 50;
         // 新安装默认中文；已有配置中的语言选择优先。
         public static string Language = "Chinese";
         internal static bool IsChinese => string.Equals(Language, "Chinese", StringComparison.OrdinalIgnoreCase);
@@ -215,6 +218,8 @@ namespace Client
 
             //Graphics
             HdParticles = Reader.ReadBoolean("Graphics", "HdParticles", false);
+            XianWeather = Math.Clamp(Reader.ReadInt32("Graphics", "XianWeather", 0), 0, 9);
+            SharpenStrength = Math.Clamp(Reader.ReadInt32("Graphics", "SharpenStrength", 50), 0, 100);
             Renderer = Reader.ReadString("Graphics", "Renderer", Renderer);
             Filter = Reader.ReadString("Graphics", "Filter", Filter);
             AdapterName = Reader.ReadString("Graphics", "Adapter", AdapterName);
@@ -346,6 +351,8 @@ namespace Client
         {
             //Graphics
             Reader.Write("Graphics", "HdParticles", HdParticles);
+            Reader.Write("Graphics", "XianWeather", XianWeather);
+            Reader.Write("Graphics", "SharpenStrength", SharpenStrength);
             Reader.Write("Graphics", "Renderer", Renderer);
             Reader.Write("Graphics", "Filter", Filter);
             Reader.Write("Graphics", "Adapter", AdapterName);

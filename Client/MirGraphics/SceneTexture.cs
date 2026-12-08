@@ -45,7 +45,8 @@ public sealed class SceneTexture : IDisposable
 
     internal DataRectangle LockRectangle(int level,D9.LockFlags flags)
     {
-        if (Legacy != null) return Legacy.LockRectangle(level,flags);
+        // D3D9 托管纹理不支持动态纹理专用的 Discard 标志。
+        if (Legacy != null) return Legacy.LockRectangle(level, flags & ~D9.LockFlags.Discard);
         int length = checked(Width * Height * 4);
         pixels ??= GC.AllocateUninitializedArray<byte>(length,pinned:true);
         return new DataRectangle(Width*4,new DataStream(PixelAddress,length,true,true));

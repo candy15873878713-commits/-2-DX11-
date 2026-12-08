@@ -259,6 +259,15 @@ namespace Client.MirGraphics
                 Native.Sprites.Blend(Blend.SourceAlpha,Blend.InverseSourceAlpha,1);
             }
             else { Device.BeginScene(); Sprite.Begin(SpriteFlags.AlphaBlend); }
+            // 每帧恢复逻辑状态和精灵变换，防止上帧阴影/光效污染下一帧。
+            Opacity = 1F;
+            Blending = false;
+            BlendingRate = 1F;
+            BlendingMode = BlendMode.NORMAL;
+            GrayScale = false;
+            Transform = SlimDX.Matrix.Identity;
+            if (Native != null) Native.Sprites.Grey(false);
+            else Device.PixelShader = null;
         }
 
         internal static void EndFrame()
@@ -589,6 +598,7 @@ namespace Client.MirGraphics
         private static void CleanUp()
         {
             WeatherDetail.Reset();
+            XianWeatherEffects.Reset();
             if (Sprite != null)
             {
                 if (!Sprite.Disposed)

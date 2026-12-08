@@ -25,6 +25,8 @@ internal sealed class Dx11Filters : IDisposable
         this.context = context;
         try
         {
+            // 强度为零时直接使用线性路径，避免 CAS/RCAS 仍然参与绘制。
+            if (Settings.SharpenStrength == 0) algorithm = "Linear";
             string body = Read("Frame.hlsl");
             vertex = device.CreateVertexShader(Compile(body,"VS","vs_5_0").Span);
             string prefix = algorithm switch
@@ -91,7 +93,7 @@ internal sealed class Dx11Filters : IDisposable
             intermediate = device.CreateRenderTargetView(temp);
             intermediateView = device.CreateShaderResourceView(temp);
         }
-        var dimensions = new Vector4(size.Width,size.Height,0,0);
+        var dimensions = new Vector4(size.Width,size.Height,Math.Clamp(Settings.SharpenStrength,0,100)/100f,0);
         context.UpdateSubresource(in dimensions,constants);
         windowSize = size;
     }

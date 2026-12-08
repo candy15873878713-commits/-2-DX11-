@@ -54,12 +54,24 @@ internal sealed class GraphicsOptions : Form
         var renderer = Choice(T("渲染输出","Renderer"),["DX9","DX11"],Settings.Renderer=="DX11" ? 1 : 0);
         var adapterBox = Choice(T("显卡","Graphics adapter"),names,names.IndexOf(Settings.AdapterName));
         string[] filters = ["Linear","FSR","CAS"];
-        var filter = Choice(T("DX11 滤镜","DX11 filter"),[T("线性缩放","Linear scaling"),"FSR 1.0 (EASU + RCAS)","CAS"],Array.IndexOf(filters,Settings.Filter));
+        var filter = Choice(T("DX11 滤镜","DX11 filter"),[T("关闭锐化 / 线性缩放","Sharpen off / linear"),"FSR 1.0 (EASU + RCAS)","CAS"],Array.IndexOf(filters,Settings.Filter));
         int[] widths = [1024,1280,1366,1920,2560,3840];
         var resolution = Choice(T("游戏分辨率（受服务端上限约束）","Game resolution (server limit applies)"),
             ["1024 × 768","1280 × 800","1366 × 768","1920 × 1080","2560 × 1440","3840 × 2160"],Array.IndexOf(widths,Settings.Resolution));
         var mode = Choice(T("窗口模式","Window mode"),[T("全屏","Fullscreen"),T("无边框窗口","Borderless window"),T("普通窗口","Window")],Settings.FullScreen ? 0 : Settings.Borderless ? 1 : 2);
         var particles = Choice(T("天气粒子","Weather particles"),[T("原版","Classic"),T("高清细节","HD detail")],Settings.HdParticles ? 1 : 0);
+        var weather = Choice(T("仙侠天象（本地预览）","Xianxia weather (local preview)"),
+            zh ? ["随地图","关闭","仙阳普照","烟雨江南","九天飞雪","仙雾缭绕","九霄雷劫","月华凝灵","桃花飞舞","天地灵潮"] :
+                 ["Map weather","Off","Sun rays","Rain","Snow","Mist","Thundercloud","Moon spirits","Petals","Spirit tide"],
+            Settings.XianWeather);
+        int sharpRow = layout.RowCount++;
+        layout.Controls.Add(new Label { Text = T("锐化强度（0为关闭）","Sharpen strength (0 = off)"), AutoSize = true, Anchor = AnchorStyles.Left },0,sharpRow);
+        var strength = new NumericUpDown { Minimum = 0, Maximum = 100, Value = Math.Clamp(Settings.SharpenStrength,0,100), Width = 100 };
+        layout.Controls.Add(strength,1,sharpRow);
+        void RefreshFilter() { filter.Enabled = renderer.SelectedIndex==1; strength.Enabled = filter.Enabled && filter.SelectedIndex!=0; }
+        renderer.SelectedIndexChanged += (_,_) => RefreshFilter();
+        filter.SelectedIndexChanged += (_,_) => RefreshFilter();
+        RefreshFilter();
         // 更新与当前启动目录共享配置，用户可直接指定自己的整合版补丁服务器。
         int patchRow = layout.RowCount++;
         layout.Controls.Add(new Label { Text = T("更新地址", "Patch URL"), AutoSize = true, Anchor = AnchorStyles.Left }, 0, patchRow);
@@ -81,7 +93,9 @@ internal sealed class GraphicsOptions : Form
             Settings.Language = language.SelectedIndex==0 ? "Chinese" : "English";
             Settings.Renderer = (string)renderer.SelectedItem;
             Settings.AdapterName = adapterBox.SelectedIndex==0 ? "" : names[adapterBox.SelectedIndex];
-            Settings.Filter = filters[filter.SelectedIndex];
+            Settings.Filter = renderer.SelectedIndex==1 ? filters[filter.SelectedIndex] : "Linear";
+            Settings.SharpenStrength = (int)strength.Value;
+            Settings.XianWeather = weather.SelectedIndex;
             Settings.Resolution = widths[resolution.SelectedIndex];
             Settings.FullScreen = mode.SelectedIndex==0;
             Settings.Borderless = mode.SelectedIndex==1;

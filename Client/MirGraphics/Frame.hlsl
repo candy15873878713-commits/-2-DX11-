@@ -8,7 +8,7 @@ Vertex VS(uint id : SV_VertexID) {
 }
 Texture2D<float4> source : register(t0);
 SamplerState edge : register(s0);
-cbuffer OutputSize : register(b0) { float2 outputSize; float2 padding; };
+cbuffer OutputSize : register(b0) { float2 outputSize; float sharpenStrength; float padding; };
 float4 Linear(Vertex v) : SV_Target { return float4(source.Sample(edge, v.uv).rgb,1); }
 #ifdef USE_FSR
 float4 FsrEasuRF(float2 p) { return source.GatherRed(edge,p); }
@@ -23,7 +23,7 @@ float4 Upscale(Vertex v) : SV_Target {
     return float4(rgb,1);
 }
 float4 Sharpen(Vertex v) : SV_Target {
-    uint4 strength; FsrRcasCon(strength,0.5);
+    uint4 strength; FsrRcasCon(strength,2.0*(1.0-sharpenStrength));
     float3 rgb; FsrRcasF(rgb.r,rgb.g,rgb.b,uint2(v.position.xy),strength);
     return float4(rgb,1);
 }
@@ -36,7 +36,7 @@ float3 CasLoad(int2 p) {
 void CasInput(inout float r,inout float g,inout float b) { r*=r; g*=g; b*=b; }
 float4 Adaptive(Vertex v) : SV_Target {
     uint w,h; source.GetDimensions(w,h);
-    uint4 a,b; CasSetup(a,b,0.5,w,h,outputSize.x,outputSize.y);
+    uint4 a,b; CasSetup(a,b,sharpenStrength,w,h,outputSize.x,outputSize.y);
     float3 rgb; CasFilter(rgb.r,rgb.g,rgb.b,uint2(v.position.xy),a,b,true);
     return float4(sqrt(saturate(rgb)),1);
 }

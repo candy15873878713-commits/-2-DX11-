@@ -1,0 +1,124 @@
+using System.Runtime.InteropServices;
+using SlimDX;
+using SlimDX.Direct3D9;
+
+namespace Client.MirGraphics;
+
+// 原创程序化天气纹理：无需下载图集。仅作客户端视觉预览，不更改地图战斗逻辑。
+internal static class XianWeatherEffects
+{
+    private static SceneTexture glow, rain, mist, petal, snow, ray;
+    internal static void Reset()
+    {
+        foreach (var t in new[] { glow, rain, mist, petal, snow, ray }) t?.Dispose();
+        glow = rain = mist = petal = snow = ray = null;
+    }
+
+    private static SceneTexture Make(int w, int h, Func<double,double,double> alpha)
+    {
+        var t = new SceneTexture(w,h,false);
+        try
+        {
+            var rect = t.LockRectangle(0,LockFlags.None);
+            try
+            {
+                using var stream = rect.Data;
+                var row = new byte[w*4];
+                for (int y=0; y<h; y++)
+                {
+                    for (int x=0; x<w; x++)
+                    {
+                        int i=x*4;
+                        row[i]=row[i+1]=row[i+2]=255;
+                        row[i+3]=(byte)(255*Math.Clamp(alpha((x+.5)*2/w-1,(y+.5)*2/h-1),0,1));
+                    }
+                    Marshal.Copy(row,0,IntPtr.Add(stream.DataPointer,y*rect.Pitch),row.Length);
+                }
+            }
+            finally { t.UnlockRectangle(0); }
+            return t;
+        }
+        catch { t.Dispose(); throw; }
+    }
+
+    private static double Soft(double x,double y) => Math.Pow(Math.Max(0,1-x*x-y*y),2);
+    private static void Ensure()
+    {
+        glow ??= Make(12,12,Soft);
+        rain ??= Make(9,28,(x,y)=>Math.Max(0,1-Math.Abs(x+y*.65)*3)*Math.Max(0,1-Math.Abs(y)));
+        snow ??= Make(8,8,(x,y)=>Math.Max(Soft(x,y),.3*Math.Max(0,1-Math.Abs(x*y)*20)*Soft(x,y)));
+        petal ??= Make(13,9,(x,y)=>Soft(x+y*.25,y)*(.65+.35*(1-y)/2));
+        mist ??= Make(320,92,(x,y)=>Soft(x,y)*(.7+.3*Math.Cos(x*8+y*3)));
+        ray ??= Make(72,280,(x,y)=>Math.Max(0,1-Math.Abs(x)*2)*Math.Pow(Math.Max(0,1-Math.Abs(y)),2));
+    }
+
+    private static double Fraction(double value) => value-Math.Floor(value);
+    private static double Seed(int i,int channel) => Fraction(Math.Sin(i*12.9898+channel*78.233)*43758.5453);
+    private static void Sprite(SceneTexture t,double x,double y,Color color)
+        => DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),color);
+
+    internal static void Draw(int mode)
+    {
+        if (mode<2 || mode>9 || Settings.ScreenWidth<=0 || Settings.ScreenHeight<=0) return;
+        Ensure();
+        int w=Settings.ScreenWidth,h=Settings.ScreenHeight;
+        double time=CMain.Time/1000.0;
+        int count=Math.Clamp(w*h/12000,40,480);
+        bool wasBlend=DXManager.Blending;
+        float wasRate=DXManager.BlendingRate, wasOpacity=DXManager.Opacity;
+        var wasMode=DXManager.BlendingMode;
+        DXManager.SetBlend(false);
+        DXManager.SetOpacity(1);
+        try
+        {
+            // 云雾、光柱缓慢漂移；雷劫使用持续紫云，刻意不做全屏闪白。
+            if(mode is 2 or 5 or 6 or 7 or 9)
+            {
+                int clouds=mode==5 || mode==6 ? Math.Clamp(w/100,8,38) : Math.Clamp(w/180,5,22);
+                for(int i=0;i<clouds;i++)
+                {
+                    bool sun=mode==2;
+                    var t=sun ? ray : mist;
+                    double x=Fraction(Seed(i,3)+time*(sun?.004:.012))*(w+t.Width)-t.Width;
+                    double y=Seed(i,4)*(h+t.Height)-t.Height;
+                    Color tint=mode switch
+                    {
+                        2=>Color.FromArgb(28,255,224,150),
+                        5=>Color.FromArgb(70,215,235,241),
+                        6=>Color.FromArgb(55,135,106,211),
+                        7=>Color.FromArgb(25,146,192,255),
+                        _=>Color.FromArgb(32,155,230,208)
+                    };
+                    Sprite(t,x,y,tint);
+                }
+            }
+            for(int i=0;i<count;i++)
+            {
+                double a=Seed(i,1), b=Seed(i,2), speed=Seed(i,5);
+                double dx=0,dy=0;
+                SceneTexture t=glow;
+                Color c;
+                switch(mode)
+                {
+                    case 2: dx=6;dy=-9;c=Color.FromArgb(95,255,224,138);break;
+                    case 3: t=rain;dx=-65;dy=350+speed*180;c=Color.FromArgb(160,202,229,255);break;
+                    case 4: t=snow;dx=18;dy=30+speed*40;c=Color.FromArgb(200,240,249,255);break;
+                    case 5: if(i%5!=0)continue;dx=12;dy=-3;c=Color.FromArgb(62,220,248,255);break;
+                    case 6: t=rain;dx=-95;dy=420+speed*180;c=Color.FromArgb(140,180,173,255);break;
+                    case 7: dx=5;dy=-7;c=Color.FromArgb(120,149,207,255);break;
+                    case 8: t=petal;dx=26;dy=18+speed*20;c=Color.FromArgb(190,255,172,202);break;
+                    default: dx=14;dy=-21;c=i%2==0?Color.FromArgb(110,255,216,124):Color.FromArgb(110,133,234,211);break;
+                }
+                double x=Fraction(a+time*dx/(w+t.Width))*(w+t.Width)-t.Width;
+                if(mode is 4 or 8 or 9) x+=Math.Sin(time*.7+a*6.28)*12;
+                double y=Fraction(b+time*dy/(h+t.Height))*(h+t.Height)-t.Height;
+                Sprite(t,x,y,c);
+            }
+        }
+        finally
+        {
+            DXManager.SetBlend(wasBlend,wasRate,wasMode);
+            DXManager.SetOpacity(wasOpacity);
+        }
+    }
+}

@@ -715,11 +715,13 @@ namespace Client.MirGraphics
                 return;
 
             bool oldBlend = DXManager.Blending;
+            float oldRate = DXManager.BlendingRate;
+            BlendMode oldMode = DXManager.BlendingMode;
             DXManager.SetBlend(true, rate);
 
             DXManager.Draw(mi.Image, new Rectangle(0, 0, mi.Width, mi.Height), new Vector3((float)point.X, (float)point.Y, 0.0F), colour);
 
-            DXManager.SetBlend(oldBlend);
+            DXManager.SetBlend(oldBlend, oldRate, oldMode);
             mi.CleanTime = CMain.Time + Settings.CleanDelay;
         }
         public void Draw(int index, Rectangle section, Point point, Color colour, bool offSet)
@@ -843,11 +845,13 @@ namespace Client.MirGraphics
                 return;
 
             bool oldBlend = DXManager.Blending;
+            float oldRate = DXManager.BlendingRate;
+            BlendMode oldMode = DXManager.BlendingMode;
             DXManager.SetBlend(true, 1);
 
             DXManager.Draw(mi.Image, new Rectangle(0, 0, mi.Width, mi.Height), new Vector3((float)point.X, (float)point.Y, 0.0F), Color.White);
 
-            DXManager.SetBlend(oldBlend);
+            DXManager.SetBlend(oldBlend, oldRate, oldMode);
             mi.CleanTime = CMain.Time + Settings.CleanDelay;
         }
 

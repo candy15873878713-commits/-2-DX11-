@@ -10586,8 +10586,10 @@ namespace Client.MirScenes
             if (User == null) return;
 
             var origin = FloorOrigin;
-            if (!FloorValid || DXManager.FloorTexture == null || DXManager.FloorTexture.Disposed ||
-                Math.Abs(origin.X - floorOrigin.X) > CellWidth || Math.Abs(origin.Y - floorOrigin.Y) > CellHeight)
+            // DX9 暂时绕过地表缓存，避免透明离屏地表丢失；DX11 保留缓存。
+            bool directFloor = DXManager.Native == null;
+            if (!directFloor && (!FloorValid || DXManager.FloorTexture == null || DXManager.FloorTexture.Disposed ||
+                Math.Abs(origin.X - floorOrigin.X) > CellWidth || Math.Abs(origin.Y - floorOrigin.Y) > CellHeight))
                 DrawFloor();
 
 
@@ -10608,7 +10610,9 @@ namespace Client.MirScenes
 
             DrawBackground();
 
-            if (FloorValid)
+            if (directFloor)
+                DrawFloor(true);
+            else if (FloorValid)
             {
                 var source = new Rectangle(CellWidth + origin.X - floorOrigin.X, CellHeight + origin.Y - floorOrigin.Y,
                     Settings.ScreenWidth, Settings.ScreenHeight);
@@ -10618,10 +10622,13 @@ namespace Client.MirScenes
             DrawObjects();
 
             //render weather
-            foreach (ParticleEngine engine in GameScene.Scene.ParticleEngines)
+            if (Settings.XianWeather == 0)
             {
-                engine.Draw();
+                foreach (ParticleEngine engine in GameScene.Scene.ParticleEngines)
+                    engine.Draw();
             }
+            else if (Settings.XianWeather > 1)
+                XianWeatherEffects.Draw(Settings.XianWeather);
 
             //Render Death, 
 
@@ -10694,20 +10701,22 @@ namespace Client.MirScenes
             CleanTime = CMain.Time + Settings.CleanDelay;
         }
 
-        private void DrawFloor()
+        private void DrawFloor(bool direct = false)
         {
             FloorRedrawCount++;
-            floorOrigin = FloorOrigin;
-            int width = Settings.ScreenWidth + CellWidth * 2, height = Settings.ScreenHeight + CellHeight * 2;
-            if (DXManager.FloorTexture == null || DXManager.FloorTexture.Disposed)
-            {
-                DXManager.FloorTexture = new Texture(width, height, true);
-                DXManager.FloorSurface = DXManager.FloorTexture.GetSurfaceLevel(0);
-            }
-
+            if (!direct) floorOrigin = FloorOrigin;
+            int width = Settings.ScreenWidth + (direct ? 0 : CellWidth * 2), height = Settings.ScreenHeight + (direct ? 0 : CellHeight * 2);
             Surface oldSurface = DXManager.CurrentSurface;
-            DXManager.SetSurface(DXManager.FloorSurface);
-            DXManager.Clear(Color.Empty);
+            if (!direct)
+            {
+                if (DXManager.FloorTexture == null || DXManager.FloorTexture.Disposed)
+                {
+                    DXManager.FloorTexture = new Texture(width, height, true);
+                    DXManager.FloorSurface = DXManager.FloorTexture.GetSurfaceLevel(0);
+                }
+                DXManager.SetSurface(DXManager.FloorSurface);
+                DXManager.Clear(Color.Empty);
+            }
 
 
             int startX = User.Movement.X - ViewRangeX;
@@ -10722,14 +10731,14 @@ namespace Client.MirScenes
                 if (y <= 0) continue;
                 if (y >= Height) break;
 
-                int drawY = (y - User.Movement.Y + OffSetY + 1) * CellHeight + User.OffSetMove.Y;
+                int drawY = (y - User.Movement.Y + OffSetY + (direct ? 0 : 1)) * CellHeight + User.OffSetMove.Y;
 
                 for (int x = startX; x <= endX; x++)
                 {
                     if (x < 0) continue;
                     if (x >= Width) break;
 
-                    int drawX = (x - User.Movement.X + OffSetX + 1) * CellWidth - OffSetX + User.OffSetMove.X;
+                    int drawX = (x - User.Movement.X + OffSetX + (direct ? 0 : 1)) * CellWidth - OffSetX + User.OffSetMove.X;
                     var cell = M2CellInfo[x, y];
 
                     // Back
@@ -10792,8 +10801,11 @@ namespace Client.MirScenes
                 }
             }
 
-            DXManager.SetSurface(oldSurface);
-            FloorValid = true;
+            if (!direct)
+            {
+                DXManager.SetSurface(oldSurface);
+                FloorValid = true;
+            }
         }
         private void DrawBackground()
         {
