@@ -1,0 +1,6694 @@
+{
+  "Translations": {
+    "None": "无",
+    "Control": "服务器控制",
+    "Account": "账号管理",
+    "Accounts": "账号列表",
+    "Database": "游戏数据库",
+    "Config": "系统配置",
+    "Characters": "角色管理",
+    "Logs": "运行日志",
+    "Debug Logs": "调试日志",
+    "Chat Logs": "聊天记录",
+    "Players Online": "在线玩家",
+    "Guilds": "行会管理",
+    "Start Server": "启动服务器",
+    "Stop Server": "停止服务器",
+    "Reboot Server": "重启服务器",
+    "Clear Blocked IPs": "清除封禁IP",
+    "Close Server": "关闭服务器",
+    "Reload": "重新加载",
+    "NPCs": "NPC列表",
+    "Drops": "掉落配置",
+    "Line Message": "滚动公告",
+    "Market": "交易市场",
+    "Namelists": "名单管理",
+    "Map": "地图",
+    "Item (OLD- HIDDEN)": "装备物品（旧版）",
+    "Monster(OLD - HIDDEN)": "怪物（旧版）",
+    "Item": "物品",
+    "Monster": "怪物",
+    "NPC": "NPC",
+    "Quest": "任务",
+    "Magic": "技能",
+    "Gameshop": "游戏商城",
+    "Recipe": "制作配方",
+    "Server": "服务器",
+    "Balance": "数值平衡",
+    "System": "游戏系统",
+    "Dragon": "神龙系统",
+    "Mining": "采矿",
+    "Fishing": "钓鱼",
+    "Mail": "邮件",
+    "Goods": "商品",
+    "Refining": "炼制",
+    "Relationship": "婚姻关系",
+    "Mentor": "师徒系统",
+    "Gem": "宝石",
+    "Conquest": "攻城战",
+    "SpawnTick": "刷新周期",
+    "Heroes": "英雄",
+    "Monster Tuner": "怪物调试器",
+    "Drop Builder": "掉落编辑器",
+    "Send Message": "发送消息",
+    "Send": "发送",
+    "Index": "编号",
+    "Name": "名称",
+    "Level": "等级",
+    "Class": "职业",
+    "Gender": "性别",
+    "Leader": "会长",
+    "Members": "成员",
+    "Gold": "金币",
+    "GT": "行会积分",
+    "Current Map": "当前地图",
+    "Total": "总对象数",
+    "Real": "实际对象数",
+    "Players": "玩家",
+    "Monsters": "怪物",
+    "Connections": "连接数",
+    "Blocked IPs": "封禁IP",
+    "CycleDelay": "循环耗时",
+    "CycleDelays": "循环耗时",
+    "Uptime": "运行时间",
+    "Players: 0": "玩家：0",
+    "Monsters: 0": "怪物：0",
+    "Connections: 0": "连接数：0",
+    "Blocked IPs: 0": "封禁IP：0",
+    "CycleDelay: 0": "循环耗时：0",
+    "Legend of Mir 2 Server": "传奇 2 服务端",
+    "Create": "创建",
+    "Filter Account ID": "筛选账号",
+    "Refresh": "刷新",
+    "Delete Acc": "删除账号",
+    "PKPoints": "PK值",
+    "Guild": "行会",
+    "Status": "状态",
+    "Require Change": "要求修改密码",
+    "Set Password": "设置密码",
+    "Clear Storage Password": "清除仓库密码",
+    "Administrator": "管理员",
+    "Perm Ban": "永久封禁",
+    "Week Ban": "封禁一周",
+    "Day Ban": "封禁一天",
+    "Banned": "已封禁",
+    "Expiry Date": "到期日期",
+    "Ban Reason": "封禁原因",
+    "Last Date": "最后登录日期",
+    "Last IP": "最后登录IP",
+    "Creation Date": "创建日期",
+    "Creation IP": "创建IP",
+    "EMail Address": "电子邮箱",
+    "Answer": "密保答案",
+    "Question": "密保问题",
+    "Birth Date": "出生日期",
+    "User Name": "用户名",
+    "Password": "密码",
+    "Account ID": "账号ID",
+    "Filter Player": "筛选玩家",
+    "GameGold": "元宝",
+    "Match Filter": "精确匹配",
+    "Wipe All Characters": "清除所有角色",
+    "Total Server Gold": "全服金币总量",
+    "Total Server Credit": "全服点券总量",
+    "Filter IP": "筛选IP",
+    "OK": "确定",
+    "Cancel": "取消",
+    "Player": "玩家",
+    "Characters count": "角色数量",
+    "Find Player": "查找玩家",
+    "Find Item (Name/UID)": "查找物品（名称/UID）",
+    "Auction ID": "拍卖编号",
+    "Price": "价格",
+    "Seller": "卖家",
+    "Expiry": "到期时间",
+    "Filter by Player": "按玩家筛选",
+    "Filter by Item": "按物品筛选",
+    "Search": "搜索",
+    "Search/Stats": "搜索与统计",
+    "Delete Listing": "删除挂单",
+    "Total Items owned by": "物品所有者",
+    "Total Items": "物品总数",
+    "Actions": "操作",
+    "Reason": "原因",
+    "Expire Listing": "使挂单到期",
+    "Found in: x Namelists": "所在名单数量：x",
+    "Actions - Player": "玩家操作",
+    "Add Player": "添加玩家",
+    "Delete Player": "删除玩家",
+    "Actions - Namelist": "名单操作",
+    "Delete Namelist": "删除名单",
+    "Create Namelist": "创建名单",
+    "Statistics": "统计",
+    "Total Unique Players: x (In all Namelists)": "所有名单中的不同玩家总数：x",
+    "Total Players: x (In all Namelists)": "所有名单中的玩家记录总数：x",
+    "Namelist Count: x": "名单数量：x",
+    "Update": "更新",
+    "Kick Player": "踢出玩家",
+    "Character Info": "角色信息",
+    "Credits": "点券",
+    "PKPoint": "PK值",
+    "EXP": "经验",
+    "Account Ban": "封禁账号",
+    "Open Account": "打开账号",
+    "Safezone": "安全区",
+    "Expires": "到期时间",
+    "Chat Ban": "聊天禁言",
+    "Kill Pets": "清除宠物",
+    "Kill Player": "击杀玩家",
+    "Online Time": "在线时长",
+    "Current IP": "当前IP",
+    "Details": "详情",
+    "Current Location": "当前位置",
+    "Player Info": "玩家信息",
+    "Open Flag Info": "打开标记信息",
+    "Enable Selected Flag": "启用选中标记",
+    "Disable Selected Flag": "禁用选中标记",
+    "Show Active only": "仅显示有效项",
+    "Flag #": "标记编号",
+    "Quest Info": "任务信息",
+    "Item Info": "物品信息",
+    "Location": "位置",
+    "Count": "数量",
+    "Durability": "持久",
+    "Magic Info": "技能信息",
+    "Spell Name": "技能名称",
+    "Experience": "经验",
+    "Key": "按键",
+    "Pet Info": "宠物信息",
+    "HP": "生命值",
+    "Hero Info": "英雄信息",
+    "MagicResist Weight": "魔法抗性权重",
+    "PoisonResist Weight": "毒素抗性权重",
+    "CriticalRate Weight": "暴击率权重",
+    "CriticalDmg Weight": "暴击伤害权重",
+    "Type": "类型",
+    "Formula": "公式",
+    "Base": "基础值",
+    "Gain": "增长值",
+    "GainRate": "增长率",
+    "Max": "最大值",
+    "Cap Type": "上限类型",
+    "Value": "数值",
+    "Hero": "英雄",
+    "Itemstats": "物品属性",
+    "MP Regen Weight": "魔法恢复权重",
+    "HP Regen Weight": "生命恢复权重",
+    "Pvp only": "仅限玩家对战",
+    "Can Freeze": "可冰冻",
+    "Can Resist Poison": "可抵抗毒素",
+    "Can Resist Magic": "可抵抗魔法",
+    "PoisonAtk Weight": "毒攻击权重",
+    "Freezing Weight": "冰冻权重",
+    "Random Item Stats": "物品随机属性",
+    "Random settings": "随机设置",
+    "Slots": "槽位",
+    "Curse chance": "诅咒概率",
+    "Luck": "幸运",
+    "Attack Speed": "攻击速度",
+    "Poison Attack": "毒攻",
+    "Freezing": "冰冻",
+    "Critical Damage": "暴击伤害",
+    "CriticalRate": "暴击率",
+    "Poison Recovery": "中毒恢复",
+    "Mana Recovery": "魔法恢复",
+    "Health Recovery": "生命恢复",
+    "Poison Resist": "毒素抗性",
+    "Magic Resist": "魔法抗性",
+    "Strong": "强度",
+    "Max Mp": "最大魔法值",
+    "Max Hp": "最大生命值",
+    "Max Agility": "最大敏捷",
+    "Max Accuracy": "最大准确",
+    "Max Sc": "最大道术",
+    "Max Mc": "最大魔法",
+    "Max Dc": "最大攻击",
+    "Max Mac": "最大魔防",
+    "Max Ac": "最大物防",
+    "Max Durability": "最大持久",
+    "Maximum Stats": "属性上限",
+    "Chance/Stat": "属性概率",
+    "Random chance": "随机概率",
+    "Random Index": "随机编号",
+    "Level 1-50 Stat Preview..": "1-50级属性预览",
+    "Level 1-50 Hero Stat Preview..": "1-50级英雄属性预览",
+    "BalanceConfigForm": "数值平衡设置",
+    "Close": "关闭",
+    "Version": "版本",
+    "Version Info": "版本信息",
+    "Check for client version": "校验客户端版本",
+    "Version Path": "版本校验路径",
+    "Network": "网络",
+    "Database Settings": "数据库设置",
+    "Save Delay": "保存间隔",
+    "minutes": "分钟",
+    "HTTP Service": "HTTP服务",
+    "(http service only allow trusted IP to visit)": "（HTTP服务仅允许受信任IP访问）",
+    "HTTP Trusted IP Address": "HTTP受信任IP",
+    "HTTP IP Address": "HTTP监听地址",
+    "Start HTTP Service": "启动HTTP服务",
+    "Connection Settings": "连接设置",
+    "Relog Delay": "重新登录间隔",
+    "Max connections/IP": "单IP最大连接数",
+    "Max User": "最大用户数",
+    "TimeOut": "超时时间",
+    "Server Connection": "服务器连接",
+    "IP Address": "IP地址",
+    "Port": "端口",
+    "Permissions": "权限",
+    "Game World": "游戏世界",
+    "SafeZone Auto-Healing": "安全区自动恢复",
+    "SafeZone Borders": "安全区边界",
+    "Observe Mode": "观察模式",
+    "Warehouse Password": "仓库密码",
+    "Character Screen": "角色界面",
+    "World Access": "进入游戏",
+    "Character Creation": "创建角色",
+    "Character Deletion": "删除角色",
+    "Assassin Class": "刺客职业",
+    "Archer Class": "弓箭手职业",
+    "Login Screen": "登录界面",
+    "Account Registration": "账号注册",
+    "Password Changes": "密码修改",
+    "Account Login": "账号登录",
+    "Rates": "倍率",
+    "Rested exp": "休息经验",
+    "mins": "分钟",
+    "Max bonus": "最大加成",
+    "Exp bonus": "经验加成",
+    "Buff length": "增益时长",
+    "Period": "周期",
+    "Globals": "全局设置",
+    "Drop rate": "掉落倍率",
+    "Exp rate": "经验倍率",
+    "Game Features": "游戏功能",
+    "Drops Management": "掉落管理",
+    "ReAdd Archer Drops": "恢复弓箭手掉落",
+    "ReAdd Assassin Drops": "恢复刺客掉落",
+    "Remove Archer Drops": "移除弓箭手掉落",
+    "Remove Assassin Drops": "移除刺客掉落",
+    "Max Resolution Allowed": "允许的最大分辨率",
+    "Line Message Frequency": "滚动公告频率",
+    "Game Master Effect": "GM效果",
+    "All Damage Reduction %": "全伤害减免百分比",
+    "Gold Rate %": "金币倍率百分比",
+    "Drop Rate %": "掉落倍率百分比",
+    "Exp Rate %": "经验倍率百分比",
+    "Max SC %": "最高道术 %",
+    "Max MC %": "最高魔攻 %",
+    "Max DC %": "最高物攻 %",
+    "General": "常规",
+    "Notify Server on Drop": "掉落时全服公告",
+    "Can Awaken": "可觉醒",
+    "ToolTip": "提示文字",
+    "Fast Run": "快速奔跑",
+    "Item Grade": "物品品质",
+    "Random Stats": "随机属性",
+    "Intensity": "强度",
+    "Mystery Stats": "神秘属性",
+    "Item Index": "物品编号",
+    "Starting Item": "初始物品",
+    "ClassBased": "按职业区分",
+    "LevelBased": "按等级区分",
+    "Show Group Pickup": "显示队伍拾取",
+    "Item Name": "物品名称",
+    "Item Type": "物品类型",
+    "Effect": "效果",
+    "Required Type": "需求类型",
+    "Required Class": "需求职业",
+    "Required Amount": "需求数值",
+    "Light Range": "照明范围",
+    "Image": "图像编号",
+    "Weight": "重量",
+    "Shape": "外观编号",
+    "Stack Size": "堆叠上限",
+    "Required Gender": "需求性别",
+    "Item Set": "套装",
+    "Basic Stats": "基础属性",
+    "New Stats": "新增属性",
+    "Critical rate": "暴击率",
+    "Reflect": "反伤",
+    "HP Drain": "生命汲取",
+    "Critical Dmg": "暴击伤害",
+    "Mac Rate": "魔防倍率",
+    "Min AC": "最低物防",
+    "Max AC": "最高物防",
+    "Mp +%": "魔法值加成%",
+    "Min MAC": "最低魔防",
+    "Max MAC": "最高魔防",
+    "Min DC": "最低物攻",
+    "Max DC": "最高物攻",
+    "Min MC": "最低魔攻",
+    "Max MC": "最高魔攻",
+    "Min SC": "最低道术",
+    "Max SC": "最高道术",
+    "Holy": "神圣",
+    "Hp+%": "生命值加成%",
+    "Pois Recov": "毒素恢复",
+    "MP": "魔法值",
+    "MP Regen": "魔法恢复",
+    "Accuracy": "准确",
+    "Pois Res": "毒素抗性",
+    "Agility": "敏捷",
+    "Mag Resist": "魔法抗性",
+    "A. Speed": "攻击速度",
+    "HP Regen": "生命恢复",
+    "Bag Weight": "背包负重",
+    "Hand Weight.": "手持负重",
+    "Ac Rate": "物防倍率",
+    "Wear Weight.": "穿戴负重",
+    "Binding": "绑定限制",
+    "Unable To Mail": "禁止邮寄",
+    "Unable To Disassemble": "禁止分解",
+    "Unable To Rent": "禁止出租",
+    "Disabled Weddingring": "禁用婚戒功能",
+    "Break on Death": "死亡损坏",
+    "Dont Special Repair": "禁止特殊修理",
+    "Dont drop": "禁止丢弃",
+    "Bind on Equip": "装备时绑定",
+    "Dont Death drop": "死亡不掉落",
+    "Dont Store": "禁止存仓",
+    "Destroy on drop": "丢弃即销毁",
+    "Dont Upgrade": "禁止升级",
+    "Dont sell": "禁止出售",
+    "Dont Repair": "禁止修理",
+    "Dont Trade": "禁止交易",
+    "Special Stats": "特殊属性",
+    "Pickaxe": "鹤嘴锄",
+    "No dura loss": "不损失持久",
+    "Skill necklace": "技能项链",
+    "Probe necklace": "探测项链",
+    "Healing ring": "治愈戒指",
+    "Flame ring": "火焰戒指",
+    "Muscle ring": "力量戒指",
+    "Revival ring": "复活戒指",
+    "Protection ring": "护身戒指",
+    "Clear ring": "隐身戒指",
+    "Teleport ring": "传送戒指",
+    "Paralysis ring": "麻痹戒指",
+    "Blink": "闪现",
+    "Remove": "移除",
+    "Add": "添加",
+    "Paste": "粘贴",
+    "Copy": "复制",
+    "+ Gameshop": "加入商城",
+    "ItemInfoForm": "物品管理",
+    "Modified": "已修改",
+    "Grade": "品质",
+    "Set": "套装",
+    "Start Item": "初始物品",
+    "Need Identify": "需要鉴定",
+    "Global Drop Notify": "全服掉落公告",
+    "Class Based": "按职业",
+    "Level Based": "按等级",
+    "Can Mine": "可采矿",
+    "Can FastRun": "可疾跑",
+    "Can Awakening": "可觉醒",
+    "Export": "导出",
+    "Import": "导入",
+    "View Mode": "显示模式",
+    "Special": "特殊",
+    "All": "全部",
+    "Basic": "基础",
+    "Stats": "属性",
+    "Info": "信息",
+    "Weather (Can Select Multiple)": "天气（可多选）",
+    "Music": "音乐",
+    "Mine Type": "矿物类型",
+    "Big Map": "大地图",
+    "Lights": "光照",
+    "Map Index": "地图编号",
+    "Mini Map": "小地图",
+    "File Name": "文件名",
+    "Map Name": "地图名称",
+    "Attributes": "属性限制",
+    "FireWall Limit": "火墙限制",
+    "Group Required": "需要组队",
+    "No Heroes": "禁止英雄",
+    "No Gained Experiance": "禁止获得经验",
+    "No Intelligent Creatures": "禁止智能生物",
+    "No Group": "禁止组队",
+    "No Pets": "禁止宠物",
+    "Guild Terrority": "行会领地",
+    "No Reincarnation": "禁止转生",
+    "No TownTeleport": "禁止回城传送",
+    "No Fight": "禁止战斗",
+    "Need Bridle": "需要缰绳",
+    "No Mount": "禁止坐骑",
+    "Map Dark Light": "地图暗光",
+    "No Names": "隐藏名称",
+    "No Drop (Monster)": "怪物不掉落",
+    "No Drop (Player)": "玩家不掉落",
+    "No Throw Item": "禁止丢弃物品",
+    "No Position": "隐藏位置",
+    "No Drug": "禁止药品",
+    "No Recall": "禁止召回",
+    "No Escape": "禁止逃脱",
+    "No Random": "禁止随机传送",
+    "Lightning": "雷电",
+    "Fire": "火焰",
+    "Fight": "战斗",
+    "No Reconnect": "禁止重连",
+    "No Teleport": "禁止传送",
+    "Safe Zones": "安全区",
+    "Size": "大小",
+    "Start Point": "出生点",
+    "Respawns": "刷新点",
+    "Save respawnticks on reboot": "重启时保存刷新计时",
+    "Use tickbased respawn": "使用周期刷新",
+    "Route": "路线",
+    "Dir": "方向",
+    "Delay": "延迟",
+    "Spread": "分布范围",
+    "Movements": "地图传送",
+    "Icon": "图标",
+    "Show on BigMap": "在大地图显示",
+    "Need Move": "需要移动",
+    "Need Hole": "需要洞口",
+    "To Map": "目标地图",
+    "To Y": "目标Y",
+    "To X": "目标X",
+    "From Y": "起点Y",
+    "From X": "起点X",
+    "MineZones": "矿区",
+    "Import MapInfo": "导入地图信息",
+    "Export MapInfo": "导出地图信息",
+    "Import Spawns": "导入刷新点",
+    "Export Spawns": "导出刷新点",
+    "Visualizer": "地图查看器",
+    "fileName": "文件名",
+    "Undead": "不死系",
+    "Auto Rev": "自动复活",
+    "Cool Eye": "识破隐身",
+    "Can Tame": "可诱惑",
+    "Can Push": "可推动",
+    "View Range": "视野范围",
+    "Light": "光照",
+    "Move Speed": "移动速度",
+    "AI": "AI",
+    "Monster Name": "怪物名称",
+    "Monster Index": "怪物编号",
+    "Drop Path": "掉落文件路径",
+    "MonsterInfoForm": "怪物管理",
+    "Boss/Sub": "首领／副首领",
+    "Recall User": "召回玩家",
+    "Can Teleport To": "允许传送至此",
+    "Open Script": "打开脚本",
+    "Rate": "倍率",
+    "Clear History": "清除历史",
+    "NPC Index": "NPC编号",
+    "Visibility": "可见性",
+    "Visible during Conquest": "攻城期间可见",
+    "Needed Flag": "所需标记",
+    "Day to Show": "显示日期",
+    "End Minute": "结束分钟",
+    "End Hour": "结束小时",
+    "Only Visible at set Times": "仅在指定时间可见",
+    "Max Level": "最高等级",
+    "Class Required": "所需职业",
+    "Start Minute": "开始分钟",
+    "Start Hour": "开始小时",
+    "Min Level": "最低等级",
+    "Export All": "导出全部",
+    "Export Selected": "导出选中项",
+    "Time Limit (Seconds)": "时限（秒）",
+    "Required Max Level": "最高需求等级",
+    "Flag Text": "标记文本",
+    "Item Text": "物品文本",
+    "Kill Text": "击杀文本",
+    "Goto Text": "前往文本",
+    "Required Quest": "前置任务",
+    "Required Min Level": "最低需求等级",
+    "Group": "组别",
+    "Quest Index": "任务编号",
+    "Craft Amount": "制作数量",
+    "Chance %": "成功概率%",
+    "Gold Cost": "金币消耗",
+    "Tools": "工具",
+    "Recipe (Required)": "配方（必需）",
+    "Tools (Optional)": "工具（可选）",
+    "Ingredients (Required)": "材料（必需）",
+    "Dura": "持久",
+    "Ingredient Name": "材料名称",
+    "Amount": "数量",
+    "New": "新建",
+    "Open": "打开",
+    "Save": "保存",
+    "Recipe Count": "配方数量",
+    "Delete": "删除",
+    "War Mode": "战争模式",
+    "Start Type": "开始类型",
+    "Maps": "地图列表",
+    "Full Map": "整张地图",
+    "Extra Maps (Shops, Etc)": "额外地图（商店等）",
+    "Conquest Map": "攻城地图",
+    "Times": "时间",
+    "Length": "时长",
+    "War Days": "攻城日期",
+    "Saturday": "星期六",
+    "Sunday": "星期日",
+    "Friday": "星期五",
+    "Thursday": "星期四",
+    "Tuesday": "星期二",
+    "Wednesday": "星期三",
+    "Monday": "星期一",
+    "(minutes)": "（分钟）",
+    "Games": "玩法",
+    "Palace": "皇宫",
+    "Palace Map": "皇宫地图",
+    "King": "城主",
+    "Objective": "目标",
+    "Edit": "编辑",
+    "Filename": "文件名",
+    "Archers": "弓箭手",
+    "Recruit Cost": "招募费用",
+    "Mob": "怪物",
+    "Gates": "城门",
+    "Walls": "城墙",
+    "Siege": "攻城",
+    "Flags": "标记",
+    "Conquest Config": "攻城设置",
+    "Enable Dragon": "启用神龙",
+    "Map File Name": "地图文件名",
+    "Bottom": "下边界",
+    "Top": "上边界",
+    "Drop Area": "掉落区域",
+    "Body Name": "主体名称",
+    "Exps": "经验配置",
+    "DragonInfoForm": "龙神设置",
+    "Points / level": "每级点数",
+    "Min Owner Level": "最低会长等级",
+    "Creation": "创建",
+    "(Gold = blank)": "（留空表示金币）",
+    "Guild Creation Requirements": "创建行会条件",
+    "Levels": "等级",
+    "Levelup": "升级",
+    "Exp to lvlup": "升级所需经验",
+    "Membercap": "成员上限",
+    "Guild level": "行会等级",
+    "Buffs": "增益效果",
+    "Enable NewbieGuild Exp Buff": "启用新手行会经验加成",
+    "Available Buffs": "可用增益",
+    "Skill Rate X": "技能倍率",
+    "Craft Rate %": "制作倍率%",
+    "Fishing Rate %": "钓鱼倍率%",
+    "Gem Rate %": "宝石倍率%",
+    "Mine Rate %": "挖矿倍率%",
+    "MaxMp": "最大魔法值",
+    "MaxHp": "最大生命值",
+    "Attack": "攻击",
+    "SC": "道术",
+    "MC": "魔法",
+    "DC": "攻击",
+    "MAC": "魔防",
+    "AC": "物防",
+    "Activation Cost": "激活费用",
+    "Time Limit": "时限",
+    "Points Required": "所需点数",
+    "GuildLevelRequirement": "行会等级要求",
+    "Index:     0": "编号：0",
+    "Wars": "行会战争",
+    "Cost": "费用",
+    "GTs": "行会积分",
+    "Ownership Duration": "所有权期限",
+    "Extend Price": "延期费用",
+    "Stored By": "存入者",
+    "Ranks": "职位",
+    "Delete Member": "删除成员",
+    "ID": "编号",
+    "Duration (Mins)": "持续时间（分钟）",
+    "Notice": "通知",
+    "Update Notice": "更新公告",
+    "Storage": "仓库",
+    "Members/Ranks": "成员与职位",
+    "Guild Rank": "行会职位",
+    "Points": "点数",
+    "Guild Chat": "行会聊天",
+    "Mine Base Stat": "矿物基础属性",
+    "DropRate": "掉落率",
+    "HitRate": "命中率",
+    "Attempts/regen": "每次恢复尝试次数",
+    "Regen delay": "恢复延迟",
+    "Maximum Bonus": "最大奖励",
+    "Bonus Chance": "奖励概率",
+    "Maximum Quality": "最高品质",
+    "Minimum Quality": "最低品质",
+    "Max Slot": "最大槽位",
+    "Min Slot": "最小槽位",
+    "ItemName": "物品名称",
+    "Mine Index": "矿物编号",
+    "MiningInfoForm": "采矿设置",
+    "Save To DB": "保存到数据库",
+    "Mob Spawn": "刷怪",
+    "Mob Spawn Chance %": "刷怪概率 %",
+    "Success Rate Multiplier": "成功率倍率",
+    "Delay / ms": "延迟（毫秒）",
+    "Success Rate Start %": "初始成功率 %",
+    "Attempts / round": "每轮尝试次数",
+    "Insurance % Per Item": "每件物品保险百分比",
+    "Cost Per 1k": "每千金币费用",
+    "Send Mail Free with stamp": "使用邮票免费寄信",
+    "Auto Send": "自动发送",
+    "Items": "物品",
+    "Max Buy Back Stored": "回购物品上限",
+    "Buy Back Time / Mins": "回购期限（分钟）",
+    "Max Goods Stored": "商品存储上限",
+    "Goods Resold": "商品转售",
+    "Ore Name": "矿石名称",
+    "Refine Cost": "炼制费用",
+    "Item Diminishing Returns": "物品收益递减",
+    "Weapon Diminishing Returns": "武器收益递减",
+    "Crit Increase Multiplier": "暴击增长倍率",
+    "Critical Chance (%)": "暴击概率（%）",
+    "Normal Stat Increase": "普通属性增长",
+    "Refine Time (Minutes)": "炼制时间（分钟）",
+    "Base Success Chance (%)": "基础成功率（%）",
+    "Only Weapon Refining": "仅武器可炼制",
+    "Replace Ring Cost": "更换戒指费用",
+    "Marriage Required Level": "结婚所需等级",
+    "Marriage Cooldown (Days)": "结婚冷却（天）",
+    "Bonus % Experience in Group": "组队经验加成%",
+    "Recall with Wedding Ring": "使用婚戒召回",
+    "EXP to Mentor at End (%)": "结束时师傅经验奖励%",
+    "Mentee EXP Boost (With Mentor)": "师徒组队徒弟经验加成",
+    "Mentor Damage Boost (With Mentee)": "师徒组队师傅伤害加成",
+    "Mentor Length (Days)": "师徒期限（天）",
+    "Mentor Level Gap": "师徒等级差",
+    "Mentee 2x Skill Speed (with Mentor)": "师徒组队徒弟双倍技能速度",
+    "Gem Stat Independent": "宝石属性独立",
+    "in minutes": "单位：分钟",
+    "Default tickspeed": "默认刷新周期",
+    "Spawntick speed": "刷新周期速度",
+    "Users online": "在线用户",
+    "Hero Seal Item": "英雄封印物品",
+    "NPC Commands": "NPC命令",
+    "@SEALHERO - Store current hero in a Hero Seal Item.": "@SEALHERO - 将当前英雄存入封印物品。",
+    "@MANAGEHERO - Open the hero management dialog.": "@MANAGEHERO - 打开英雄管理窗口。",
+    "@REVIVEHERO - Revive the currently selected hero.": "@REVIVEHERO - 复活当前选中的英雄。",
+    "@DELETEHERO - Delete the currently selected hero.": "@DELETEHERO - 删除当前选中的英雄。",
+    "@ADDHERO - Add a new hero companion to the player.": "@ADDHERO - 为玩家添加英雄伙伴。",
+    "Settings": "设置",
+    "Maximum Heroes Per Player": "每名玩家英雄数量上限",
+    "Maximum Times a Hero can be Sealed": "英雄封印次数上限",
+    "Minimum Player Level for Hero": "获得英雄所需最低等级",
+    "Hero Creation": "英雄创建",
+    "Allow Archer Hero": "允许弓箭手英雄",
+    "Allow Assassin Hero": "允许刺客英雄",
+    "Allow Taoist Hero": "允许道士英雄",
+    "Allow Wizard Hero": "允许法师英雄",
+    "Allow Warrior Hero": "允许战士英雄",
+    "Allow Creation of New Heroes": "允许创建新英雄",
+    "Range": "范围",
+    "Done": "完成",
+    "(mins)": "（分钟）",
+    "RDelay": "刷新延迟",
+    "End Focus": "结束聚焦",
+    "Select Region": "选择区域",
+    "Add Region": "添加区域",
+    "Move Region": "移动区域",
+    "Resize Region": "调整区域大小",
+    "Remove Selected": "移除选中项",
+    "Hide Region": "隐藏区域",
+    "Show Region": "显示区域",
+    "Focus Region": "聚焦区域",
+    "Select All": "全选",
+    "Select None": "取消全选",
+    "Invert Selection": "反选",
+    "Map Name: {0}   Width: {1}   Height: {2}": "地图：{0}　宽：{1}　高：{2}",
+    "Basics": "基础设置",
+    "SkillName": "技能名称",
+    "book": "技能书",
+    "Damage example": "伤害示例",
+    "Damage": "伤害",
+    "Selected skill": "选中技能",
+    "Damage multiplyer boost/skilllvl": "每级技能伤害倍率增长",
+    "Damage multiplyer base": "基础伤害倍率",
+    "Maximum skill lvl 3 damage": "三级技能最大伤害",
+    "Minimum skill lvl 3 damage": "三级技能最小伤害",
+    "Maximum base damage": "最大基础伤害",
+    "Minimum base damage": "最小基础伤害",
+    "Damage settings": "伤害设置",
+    "Range (0 No limit)": "范围（0表示不限）",
+    "Decrease / skill level": "每级技能减少量",
+    "Base delay": "基础延迟",
+    "Delay (in milliseconds!)": "延迟（毫秒）",
+    "MP increase each level": "每级魔法消耗增量",
+    "Base mp usage": "基础魔法消耗",
+    "MP usage": "魔法消耗",
+    "Skill points": "技能熟练度",
+    "Skill level increase requirements": "技能升级要求",
+    "Skill icon": "技能图标",
+    "Searching for books": "查找技能书",
+    "Magic Settings": "技能设置",
+    "Level 1": "1级",
+    "Level 2": "2级",
+    "Level 3": "3级",
+    "Level 4": "4级",
+    "Level 5": "5级",
+    "Level 6": "6级",
+    "Level 7": "7级",
+    "Level 8": "8级",
+    "Level 9": "9级",
+    "Level 10": "10级",
+    "Level 11": "11级",
+    "Level 12": "12级",
+    "NPCInfoForm": "NPC 管理器",
+    "PlayerInfoForm": "玩家信息",
+    "AccountInfoForm": "账号管理",
+    "ItemInfoFormNew": "物品表格编辑器",
+    "MonsterInfoFormNew": "怪物表格编辑器",
+    "QuestInfoForm": "任务管理",
+    "RecipeInfoForm": "配方管理",
+    "GuildInfoForm": "行会管理",
+    "GuildItemForm": "行会物品",
+    "SystemInfoForm": "系统设置",
+    "GameShop": "游戏商城",
+    "Search...": "搜索……",
+    "Search Flag Number": "搜索标记编号",
+    "Hp Regen": "生命恢复",
+    "Are you sure you want to remove the selected NPCs?": "确定删除选中的 NPC 吗？",
+    "Remove NPCs?": "删除 NPC？",
+    "A namelist with this name already exists.": "同名名单已存在。",
+    "All characters and associated data has been cleared": "已清空全部角色及其关联数据。",
+    "Are you sure you want to Update?": "确定更新吗？",
+    "Are you sure you want to ban the selected Accounts?": "确定封禁选中的账号吗？",
+    "Are you sure you want to delete the index?": "确定删除该索引吗？",
+    "Are you sure you want to delete the last index?": "确定删除最后一个索引吗？",
+    "Are you sure you want to delete this account?": "确定删除此账号吗？",
+    "Are you sure you want to disable this flag?": "确定禁用此标记吗？",
+    "Are you sure you want to enable this flag?": "确定启用此标记吗？",
+    "Are you sure you want to remove the selected Conquest?": "确定删除选中的攻城配置吗？",
+    "Are you sure you want to remove the selected Items?": "确定删除选中的物品吗？",
+    "Are you sure you want to remove the selected MineZones?": "确定删除选中的采矿区吗？",
+    "Are you sure you want to remove the selected Monsters?": "确定删除选中的怪物吗？",
+    "Are you sure you want to remove the selected Movements?": "确定删除选中的传送点吗？",
+    "Are you sure you want to remove the selected Quests?": "确定删除选中的任务吗？",
+    "Are you sure you want to remove the selected Respawns?": "确定删除选中的刷新点吗？",
+    "Are you sure you want to remove the selected SafeZones?": "确定删除选中的安全区吗？",
+    "Are you sure you want to remove the selected guildbuff?": "确定删除选中的行会增益吗？",
+    "Are you sure you want to remove the selected maps?": "确定删除选中的地图吗？",
+    "Are you sure you want to wipe all characters from the database?": "确定从数据库中清空所有角色吗？",
+    "Auction listing not found.": "未找到该拍卖记录。",
+    "Ban Selected.": "封禁所选账号",
+    "Cannot Paste, Copied data is not Item Information.": "无法粘贴：复制的内容不是物品数据。",
+    "Cannot Paste, Copied data is not Map Information.": "无法粘贴：复制的内容不是地图数据。",
+    "Cannot Paste, Copied data is not Monster Information.": "无法粘贴：复制的内容不是怪物数据。",
+    "Cannot Paste, Copied data is not NPC Information.": "无法粘贴：复制的内容不是 NPC 数据。",
+    "Cannot Paste, Copied data is not Quest Information.": "无法粘贴：复制的内容不是任务数据。",
+    "Cannot Paste, Copied data is not Respawn Information.": "无法粘贴：复制的内容不是刷新点数据。",
+    "Cannot wipe characters whilst the server is running": "服务器运行期间无法清空角色。",
+    "Character list is not available.": "无法获取角色列表。",
+    "Clear storage password for selected account(s)?": "确定清除所选账号的仓库密码吗？",
+    "Confirm Action": "确认操作",
+    "Confirmation": "确认",
+    "Data Exported Successfully.": "数据导出成功。",
+    "Delete?": "确认删除？",
+    "Directory Error": "目录错误",
+    "Drops directory not found!": "未找到掉落配置目录！",
+    "Error": "错误",
+    "Error :": "错误：",
+    "Export Failed": "导出失败",
+    "Export complete.": "导出完成。",
+    "File Error": "文件错误",
+    "Invalid Auction ID selected.": "所选拍卖编号无效。",
+    "Invalid flag index.": "标记索引无效。",
+    "It wasn't possible to write the data to the disk.": "无法将数据写入磁盘。",
+    "Listing deleted successfully, and the owner has been notified.": "已删除该记录并通知物主。",
+    "Listing marked as expired successfully.": "已将该记录标记为过期。",
+    "Map Info Export Complete": "地图信息导出完成",
+    "MonGen Export complete": "刷怪配置导出完成",
+    "MonGen Import complete": "刷怪配置导入完成",
+    "NPC Export complete": "NPC 导出完成",
+    "NPC Import complete": "NPC 导入完成",
+    "Namelist file not found.": "未找到名单文件。",
+    "Namelist name cannot be empty.": "名单名称不能为空。",
+    "No Items To Export.": "没有可导出的物品。",
+    "No Monsters To Export.": "没有可导出的怪物。",
+    "No Recipe Selected": "未选择配方",
+    "No columns to import.": "没有可导入的列。",
+    "No items available to add.": "没有可添加的物品。",
+    "No items found in the ItemInfoList.": "物品列表中没有物品。",
+    "No items to export.": "没有可导出的物品。",
+    "No rows to import.": "没有可导入的行。",
+    "Password Changed": "密码已更改",
+    "Player is already in the selected namelist.": "玩家已在所选名单中。",
+    "Player name cannot be empty.": "玩家名称不能为空。",
+    "Please select a flag to disable.": "请选择要禁用的标记。",
+    "Please select a flag to enable.": "请选择要启用的标记。",
+    "Please select a listing to delete.": "请选择要删除的拍卖记录。",
+    "Please select a listing to expire.": "请选择要设为过期的拍卖记录。",
+    "Please select a namelist to add the player to.": "请选择要加入该玩家的名单。",
+    "Please select a namelist to delete.": "请选择要删除的名单。",
+    "Please select a recipe from the list.": "请从列表中选择配方。",
+    "Please select a recipe to delete.": "请选择要删除的配方。",
+    "Please select an account to remove.": "请选择要删除的账号。",
+    "Quest Export complete": "任务导出完成",
+    "Quest Import complete": "任务导入完成",
+    "Recipe saved successfully.": "配方保存成功。",
+    "Remove Items?": "删除物品？",
+    "Remove Logs?": "清除日志？",
+    "Remove Maps?": "删除地图？",
+    "Remove MineZones?": "删除采矿区？",
+    "Remove Monsters?": "删除怪物？",
+    "Remove Movements?": "删除传送点？",
+    "Remove Quests?": "删除任务？",
+    "Remove Respawns?": "删除刷新点？",
+    "Remove SafeZones?": "删除安全区？",
+    "Remove guildbuff?": "删除行会增益？",
+    "Remove selected records?": "删除所选记录？",
+    "Reseting purchase logs cannot be reverted and will set stock levels back to defaults, This will take effect instantly.": "重置购买记录后无法撤销。库存将立即恢复为默认值。",
+    "Reseting purchase logs cannot be reverted and will set stock levels back to defaults, This will take effect when you start the server": "重置购买记录后无法撤销。下次启动服务器时，库存将恢复为默认值。",
+    "Server must be running to tune monsters": "请先启动服务器，再调整怪物参数。",
+    "Storage password cleared.": "仓库密码已清除。",
+    "Success": "成功",
+    "The recipe directory does not exist.": "配方目录不存在。",
+    "The selected recipe file does not exist.": "所选配方文件不存在。",
+    "Unreadable level filters.": "无法读取等级筛选条件。",
+    "Update.": "更新",
+    "Value validation failed. Please correct before updating": "数值校验失败，请修正后再更新。",
+    "An item with this name already exists.": "已有同名物品。",
+    "the value must be a positive integer": "请输入正整数",
+    "the value must be an integer": "请输入整数",
+    "the value must be a byte": "请输入 0 至 255 之间的整数",
+    "the value must be a short": "请输入 -32768 至 32767 之间的整数",
+    "the value must be a ushort": "请输入 0 至 65535 之间的整数",
+    "Discard Invalid Items?": "丢弃无效物品？",
+    "#exp": "经验",
+    "#level": "等级",
+    "HP Drain %": "生命汲取 %",
+    "Max Stats (All)": "所有属性上限",
+    "Base Rate %": "基础概率 %",
+    "Success Drop": "成功掉落",
+    "Max Gem Stat": "宝石属性上限",
+    ":Top Item": "热门物品",
+    ":Deal": "特惠",
+    "Credit Price": "点券价格",
+    "Class Section": "职业分类",
+    "Left in Stock": "剩余库存",
+    "Total Sold": "已售数量",
+    "Gold Price": "金币价格",
+    "Item Details": "物品详情",
+    "DontDeathdrop": "死亡不掉落",
+    "DontDrop": "禁止丢弃",
+    "DontSell": "禁止出售",
+    "DontStore": "禁止存仓",
+    "DontTrade": "禁止交易",
+    "DontRepair": "禁止修理",
+    "DontUpgrade": "禁止升级",
+    "DestroyOnDrop": "丢弃即销毁",
+    "BreakOnDeath": "死亡损毁",
+    "BindOnEquip": "装备后绑定",
+    "NoSRepair": "禁止特殊修理",
+    "NoWeddingRing": "不能设为婚戒",
+    "UnableToRent": "不可出租",
+    "UnableToDisassemble": "不可分解",
+    "NoMail": "禁止邮寄",
+    "NoHero": "英雄不可用",
+    "Paralize": "麻痹",
+    "ClearRing": "隐身",
+    "Protection": "护身",
+    "Revival": "复活",
+    "Muscle": "负重",
+    "Flame": "火焰",
+    "Healing": "治疗",
+    "Probe": "探测",
+    "Skill": "技能",
+    "NoDuraLoss": "不损持久",
+    "Error opening URL: {0}": "打开网址失败：{0}",
+    "Processed files. Modified {0} entries.": "文件处理完毕，已修改 {0} 条记录。",
+    "Error: {0}": "错误：{0}",
+    "Are you sure you want to delete the namelist '{0}'?": "确定删除名单“{0}”吗？",
+    "Row {0} column count does not match the headers column count.": "第 {0} 行的列数与表头不符。",
+    "Error when importing item {0}. {1}": "导入条目 {0} 时出错：{1}",
+    "{0} items have been imported.": "已导入 {0} 件物品。",
+    "The following items are invalid: {0}": "以下物品数据无效：{0}",
+    "{0} monsters have been imported.": "已导入 {0} 条怪物记录。",
+    "Error saving recipe: {0}": "保存配方失败：{0}",
+    "Failed to create the new recipe file. Error: {0}": "无法创建配方文件：{0}",
+    "New recipe created: {0}.txt": "已创建配方：{0}.txt",
+    "Error renaming recipe file: {0}": "重命名配方文件失败：{0}",
+    "Error opening file: {0}": "打开文件失败：{0}",
+    "Recipe deleted: {0}.txt": "已删除配方：{0}.txt",
+    "Failed to delete the recipe file. Error: {0}": "无法删除配方文件：{0}",
+    "Confirm Delete": "确认删除",
+    ":Sale Item": "促销物品",
+    "Add Item": "添加物品",
+    "Category": "类别",
+    "Crafting Material": "制作材料",
+    "Credit x Gold": "点券兑金币",
+    "Currently Editing": "正在编辑",
+    "Edit Drop File": "编辑掉落文件",
+    "Gameshop Settings": "商城设置",
+    "Gold Settings": "金币设置",
+    "Item Settings": "物品设置",
+    "Monster Count": "怪物数量",
+    "Odds: 1 /": "概率：1 /",
+    "Player Limit": "玩家人数上限",
+    "Quest Only": "仅限任务",
+    "Reset Filter": "重置筛选",
+    "Reset Purchase Logs (Stock Levels will reset)": "重置购买记录及库存",
+    "Set cap to mobs level": "按怪物等级设置上限",
+    "Stock": "库存",
+    "Searching": "查找中",
+    "No book found": "未找到技能书",
+    "Selected Skill: none": "选中技能：无",
+    "Selected Skill": "选中技能",
+    "Accept": "确认",
+    "OFFLINE": "离线",
+    "Infinite": "无限",
+    "Can't calc individual levels": "无法计算个人库存",
+    "No Buff Selected": "未选择增益",
+    "Base rate%": "基础概率 %",
+    "All Classes": "所有职业",
+    "All Categories": "所有类别",
+    "All Items": "全部物品",
+    "Top Items": "热门物品",
+    "Sale Items": "促销物品",
+    "New Items": "新品",
+    "Total Players: 0 (In all Namelists)": "所有名单共 0 人次",
+    "Total Unique Players: 0 (In all Namelists)": "所有名单共 0 名不同玩家",
+    "Found in: 0 Namelists": "出现在 0 份名单中",
+    "Namelist Count: {0}": "名单数量：{0}",
+    "Total Players: {0} (In all Namelists)": "所有名单共 {0} 人次",
+    "Total Unique Players: {0} (In all Namelists)": "所有名单共 {0} 名不同玩家",
+    "Found in: {0} Namelists": "出现在 {0} 份名单中",
+    "Nothing": "无",
+    "Weapon": "武器",
+    "Armour": "铠甲",
+    "Helmet": "头盔",
+    "Necklace": "项链",
+    "Bracelet": "手镯",
+    "Ring": "戒指",
+    "Amulet": "护身符",
+    "Belt": "腰带",
+    "Boots": "靴子",
+    "Stone": "石头",
+    "Torch": "火把",
+    "Potion": "药水",
+    "Ore": "矿石",
+    "Meat": "肉",
+    "CraftingMaterial": "制作材料",
+    "Scroll": "卷轴",
+    "Mount": "坐骑",
+    "Book": "技能书",
+    "Script": "脚本",
+    "Reins": "缰绳",
+    "Bells": "铃铛",
+    "Saddle": "马鞍",
+    "Ribbon": "丝带",
+    "Mask": "面具",
+    "Food": "食品",
+    "Hook": "鱼钩",
+    "Float": "鱼漂",
+    "Bait": "鱼饵",
+    "Finder": "探测器",
+    "Reel": "渔轮",
+    "Fish": "鱼",
+    "Awakening": "觉醒",
+    "Pets": "宠物",
+    "Transform": "变身",
+    "Deco": "装饰",
+    "Socket": "镶嵌孔",
+    "MonsterSpawn": "召唤怪物",
+    "SiegeAmmo": "攻城弹药",
+    "SealedHero": "英雄封印",
+    "Common": "普通",
+    "Rare": "稀有",
+    "Legendary": "传说",
+    "Mythical": "神话",
+    "Heroic": "英雄",
+    "Male": "男",
+    "Female": "女",
+    "Warrior": "战士",
+    "Wizard": "法师",
+    "Taoist": "道士",
+    "Assassin": "刺客",
+    "Archer": "弓手",
+    "WarWizTao": "战法道",
+    "Boot": "靴子",
+    "MaxLevel": "等级上限",
+    "MinAC": "最低物防",
+    "MaxAC": "最高物防",
+    "MinMAC": "最低魔防",
+    "MaxMAC": "最高魔防",
+    "MinDC": "最低物攻",
+    "MaxDC": "最高物攻",
+    "MinMC": "最低魔攻",
+    "MaxMC": "最高魔攻",
+    "MinSC": "最低道术",
+    "MaxSC": "最高道术",
+    "Spirit": "灵魂",
+    "Recall": "记忆",
+    "RedOrchid": "红兰",
+    "RedFlower": "红花",
+    "Smash": "破击",
+    "HwanDevil": "幻魔",
+    "Purity": "纯净",
+    "FiveString": "五弦",
+    "Mundane": "凡尘",
+    "NokChi": "绿气",
+    "TaoProtect": "道护",
+    "Mir": "玛法",
+    "Bone": "白骨",
+    "Bug": "虫",
+    "WhiteGold": "白金",
+    "WhiteGoldH": "白金（高阶）",
+    "RedJade": "红玉",
+    "RedJadeH": "红玉（高阶）",
+    "Nephrite": "软玉",
+    "NephriteH": "软玉（高阶）",
+    "Whisker1": "灵须一",
+    "Whisker2": "灵须二",
+    "Whisker3": "灵须三",
+    "Whisker4": "灵须四",
+    "Whisker5": "灵须五",
+    "Hyeolryong": "血龙",
+    "Monitor": "守望",
+    "Oppressive": "威压",
+    "Paeok": "佩玉",
+    "Sulgwan": "雪冠",
+    "BlueFrost": "蓝霜",
+    "DarkGhost": "暗鬼",
+    "BlueFrostH": "蓝霜（高阶）",
+    "Hand Weight": "腕力",
+    "Wear Weight": "穿戴负重",
+    "Spell Recovery": "魔法恢复",
+    "Critical": "暴击",
+    "Max AC %": "最高物防 %",
+    "Max MAC %": "最高魔防 %",
+    "Attack Speed %": "攻击速度 %",
+    "HP %": "生命值 %",
+    "MP %": "魔法值 %",
+    "Exp %": "经验 %",
+    "Item Drop %": "物品掉落 %",
+    "Gold Drop %": "金币掉落 %",
+    "Mine %": "采矿 %",
+    "Gem %": "宝石 %",
+    "Fish %": "钓鱼 %",
+    "Craft %": "制作 %",
+    "Skill Gain x": "技能熟练度 x",
+    "Attack Bonus": "攻击加成",
+    "Lover Exp %": "伴侣经验 %",
+    "Mentor Damage %": "师徒伤害 %",
+    "Mentor Exp %": "师徒经验 %",
+    "Damage Reduction %": "伤害减免 %",
+    "Energy Shield %": "能量护盾 %",
+    "Energy Shield HP Gain": "能量护盾生命恢复",
+    "Mana Penalty %": "魔法消耗惩罚 %",
+    "Teleport Mana Penalty %": "传送魔法消耗惩罚 %",
+    "Map Info": "地图管理",
+    "Usable on": "适用部位",
+    "Success drop": "成功掉落",
+    "Max stats (all)": "全部属性上限",
+    "Max gem stat": "宝石属性上限",
+    "Unused": "未使用",
+    "Unsure?": "未确定",
+    "Namelist Count: 0": "名单数量：0",
+    "Server Config Form": "服务器配置",
+    "Currently Editing: {0} - Level: {1}": "正在编辑：{0}　等级：{1}",
+    "Monster Count: {0}": "怪物数量：{0}",
+    "Teleport": "传送",
+    "Recipe Count: {0}": "配方数量：{0}",
+    "Characters count: {0}": "角色数量：{0}",
+    "Total Items: {0}": "物品总数：{0}",
+    "Total Items owned by: {0} ({1})": "{0} 持有 {1} 件物品",
+    "Total Items owned by:": "物品持有人：",
+    "X: {0} | Y: {1} | Range: {2}": "X：{0}　Y：{1}　范围：{2}",
+    "C               D            X: {0} | Y: {1} | Range: {2}": "量              延时          X：{0}　Y：{1}　范围：{2}",
+    "Unknown Item": "未知物品",
+    "AC :\r\n\r\nAMC :\r\n\r\nDC :\r\n\r\nMC :\r\n\r\nSC :\r\n\r\nACC :\r\n\r\nAGIL :\r\n\r\nATK SPD :": "物防：\r\n\r\n魔防：\r\n\r\n物攻：\r\n\r\n魔攻：\r\n\r\n道术：\r\n\r\n准确：\r\n\r\n敏捷：\r\n\r\n攻速：",
+    "$map": "—",
+    "$onlinetime": "—",
+    "$IP": "—"
+  },
+  "Forms": {
+    "AccountInfoForm": [
+      {
+        "Field": "CreateButton",
+        "Property": "Text",
+        "Original": "Create"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Filter Account ID:"
+      },
+      {
+        "Field": "RefreshButton",
+        "Property": "Text",
+        "Original": "Refresh"
+      },
+      {
+        "Field": "Delaccbtn",
+        "Property": "Text",
+        "Original": "Delete Acc"
+      },
+      {
+        "Field": "characterName",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "characterClass",
+        "Property": "Text",
+        "Original": "Class"
+      },
+      {
+        "Field": "characterLevel",
+        "Property": "Text",
+        "Original": "Level"
+      },
+      {
+        "Field": "characterPKPoints",
+        "Property": "Text",
+        "Original": "PKPoints"
+      },
+      {
+        "Field": "characterGuild",
+        "Property": "Text",
+        "Original": "Guild"
+      },
+      {
+        "Field": "characterStatus",
+        "Property": "Text",
+        "Original": "Status"
+      },
+      {
+        "Field": "PasswordChangeCheckBox",
+        "Property": "Text",
+        "Original": "Require Change"
+      },
+      {
+        "Field": "setPasswordButton",
+        "Property": "Text",
+        "Original": "Set Password"
+      },
+      {
+        "Field": "ClearStoragePasswordButton",
+        "Property": "Text",
+        "Original": "Clear Storage Password"
+      },
+      {
+        "Field": "AdminCheckBox",
+        "Property": "Text",
+        "Original": "Administrator"
+      },
+      {
+        "Field": "PermBanButton",
+        "Property": "Text",
+        "Original": "Perm Ban"
+      },
+      {
+        "Field": "WeekBanButton",
+        "Property": "Text",
+        "Original": "Week Ban"
+      },
+      {
+        "Field": "DayBanButton",
+        "Property": "Text",
+        "Original": "Day Ban"
+      },
+      {
+        "Field": "BannedCheckBox",
+        "Property": "Text",
+        "Original": "Banned"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Expiry Date:"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Ban Reason:"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "Last Date:"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Last IP:"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "Creation Date:"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Creation IP:"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "EMail Address:"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Answer:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Question:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Birth Date:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "User Name:"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Password:"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Account ID:"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Filter Player:"
+      },
+      {
+        "Field": "indexHeader",
+        "Property": "Text",
+        "Original": "Index"
+      },
+      {
+        "Field": "accountIDHeader",
+        "Property": "Text",
+        "Original": "Account ID"
+      },
+      {
+        "Field": "userNameHeader",
+        "Property": "Text",
+        "Original": "User Name"
+      },
+      {
+        "Field": "adminHeader",
+        "Property": "Text",
+        "Original": "Administrator"
+      },
+      {
+        "Field": "bannedHeader",
+        "Property": "Text",
+        "Original": "Banned"
+      },
+      {
+        "Field": "banReasonHeader",
+        "Property": "Text",
+        "Original": "Ban Reason"
+      },
+      {
+        "Field": "expiryDateHeader",
+        "Property": "Text",
+        "Original": "Expiry Date"
+      },
+      {
+        "Field": "Gold",
+        "Property": "Text",
+        "Original": "Gold"
+      },
+      {
+        "Field": "GameGold",
+        "Property": "Text",
+        "Original": "GameGold"
+      },
+      {
+        "Field": "MatchFilterCheckBox",
+        "Property": "Text",
+        "Original": "Match Filter"
+      },
+      {
+        "Field": "WipeCharButton",
+        "Property": "Text",
+        "Original": "Wipe All Characters"
+      },
+      {
+        "Field": "TotalServerGold",
+        "Property": "Text",
+        "Original": "Total Server Gold:"
+      },
+      {
+        "Field": "TotalServerCredit",
+        "Property": "Text",
+        "Original": "Total Server Credit:"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "Filter IP:"
+      }
+    ],
+    "ChangePasswordDialog": [
+      {
+        "Field": "okButton",
+        "Property": "Text",
+        "Original": "OK"
+      },
+      {
+        "Field": "cancelButton",
+        "Property": "Text",
+        "Original": "Cancel"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Set Password"
+      }
+    ],
+    "CharacterInfoForm": [
+      {
+        "Field": "IndexHeader",
+        "Property": "Text",
+        "Original": "Index"
+      },
+      {
+        "Field": "NameHeader",
+        "Property": "Text",
+        "Original": "Player"
+      },
+      {
+        "Field": "AccountNameHeader",
+        "Property": "Text",
+        "Original": "Account"
+      },
+      {
+        "Field": "CharacterCountLabel",
+        "Property": "Text",
+        "Original": "Characters count :"
+      },
+      {
+        "Field": "RefreshButton",
+        "Property": "Text",
+        "Original": "Refresh"
+      },
+      {
+        "Field": "FindPlayerLabel",
+        "Property": "Text",
+        "Original": "Find Player : "
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Find Item (Name/UID) : "
+      },
+      {
+        "Field": "MatchFilterCheckBox",
+        "Property": "Text",
+        "Original": "Match Filter"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Characters"
+      }
+    ],
+    "Market": [
+      {
+        "Field": "ItemName",
+        "Property": "Text",
+        "Original": "Item"
+      },
+      {
+        "Field": "AID",
+        "Property": "Text",
+        "Original": "Auction ID"
+      },
+      {
+        "Field": "Price",
+        "Property": "Text",
+        "Original": "Price"
+      },
+      {
+        "Field": "Seller",
+        "Property": "Text",
+        "Original": "Seller"
+      },
+      {
+        "Field": "Expiry",
+        "Property": "Text",
+        "Original": "Expiry"
+      },
+      {
+        "Field": "FilterByPlayer",
+        "Property": "Text",
+        "Original": "Filter by Player"
+      },
+      {
+        "Field": "FilterByItem",
+        "Property": "Text",
+        "Original": "Filter by Item"
+      },
+      {
+        "Field": "SearchLabel",
+        "Property": "Text",
+        "Original": "Search"
+      },
+      {
+        "Field": "RefreshListings",
+        "Property": "Text",
+        "Original": "Refresh"
+      },
+      {
+        "Field": "SearchGroupBox",
+        "Property": "Text",
+        "Original": "Search/Stats"
+      },
+      {
+        "Field": "DeleteListingButton",
+        "Property": "Text",
+        "Original": "Delete Listing"
+      },
+      {
+        "Field": "TotalItemsOwnedLabel",
+        "Property": "Text",
+        "Original": "Total Items owned by:"
+      },
+      {
+        "Field": "TotalItemsLabel",
+        "Property": "Text",
+        "Original": "Total Items: "
+      },
+      {
+        "Field": "ActionsGroupBox",
+        "Property": "Text",
+        "Original": "Actions"
+      },
+      {
+        "Field": "ReasonLabel",
+        "Property": "Text",
+        "Original": "Reason:"
+      },
+      {
+        "Field": "ExpireListingButton",
+        "Property": "Text",
+        "Original": "Expire Listing"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Market"
+      }
+    ],
+    "Namelists": [
+      {
+        "Field": "NamelistsGroupBox",
+        "Property": "Text",
+        "Original": "Namelists"
+      },
+      {
+        "Field": "PlayersGroupBox",
+        "Property": "Text",
+        "Original": "Players"
+      },
+      {
+        "Field": "groupBox1",
+        "Property": "Text",
+        "Original": "Search"
+      },
+      {
+        "Field": "RefreshButton",
+        "Property": "Text",
+        "Original": "Refresh"
+      },
+      {
+        "Field": "NamelistCountLabel",
+        "Property": "Text",
+        "Original": "Found in: x Namelists"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Player"
+      },
+      {
+        "Field": "PlayerActionsGroupBox",
+        "Property": "Text",
+        "Original": "Actions - Player"
+      },
+      {
+        "Field": "AddPlayerButton",
+        "Property": "Text",
+        "Original": "Add Player"
+      },
+      {
+        "Field": "DeletePlayerButton",
+        "Property": "Text",
+        "Original": "Delete Player"
+      },
+      {
+        "Field": "NamelistActionsGroupBox",
+        "Property": "Text",
+        "Original": "Actions - Namelist"
+      },
+      {
+        "Field": "DeleteNamelistButton",
+        "Property": "Text",
+        "Original": "Delete Namelist"
+      },
+      {
+        "Field": "CreateNamelistButton",
+        "Property": "Text",
+        "Original": "Create Namelist"
+      },
+      {
+        "Field": "StatisticsGroupBox",
+        "Property": "Text",
+        "Original": "Statistics"
+      },
+      {
+        "Field": "TotalUniquePlayerLabel",
+        "Property": "Text",
+        "Original": "Total Unique Players: x (In all Namelists)"
+      },
+      {
+        "Field": "TotalPlayerLabel",
+        "Property": "Text",
+        "Original": "Total Players: x (In all Namelists)"
+      },
+      {
+        "Field": "NamelistCount",
+        "Property": "Text",
+        "Original": "Namelist Count: x"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Namelists"
+      }
+    ],
+    "PlayerInfoForm": [
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Name : "
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Level : "
+      },
+      {
+        "Field": "UpdateButton",
+        "Property": "Text",
+        "Original": "Update"
+      },
+      {
+        "Field": "KickButton",
+        "Property": "Text",
+        "Original": "Kick Player"
+      },
+      {
+        "Field": "SendMessageButton",
+        "Property": "Text",
+        "Original": "Send"
+      },
+      {
+        "Field": "groupBox1",
+        "Property": "Text",
+        "Original": "Character Info"
+      },
+      {
+        "Field": "GameGold",
+        "Property": "Text",
+        "Original": "Credits : "
+      },
+      {
+        "Field": "Gold",
+        "Property": "Text",
+        "Original": "Gold : "
+      },
+      {
+        "Field": "PKPoints",
+        "Property": "Text",
+        "Original": "PKPoint : "
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "EXP : "
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Index : "
+      },
+      {
+        "Field": "groupBox2",
+        "Property": "Text",
+        "Original": "Actions"
+      },
+      {
+        "Field": "AccountBanButton",
+        "Property": "Text",
+        "Original": "Account Ban"
+      },
+      {
+        "Field": "OpenAccountButton",
+        "Property": "Text",
+        "Original": "Open Account"
+      },
+      {
+        "Field": "SafeZoneButton",
+        "Property": "Text",
+        "Original": "Safezone"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "Expires : "
+      },
+      {
+        "Field": "ChatBanButton",
+        "Property": "Text",
+        "Original": "Chat Ban"
+      },
+      {
+        "Field": "KillPetsButton",
+        "Property": "Text",
+        "Original": "Kill Pets"
+      },
+      {
+        "Field": "KillButton",
+        "Property": "Text",
+        "Original": "Kill Player"
+      },
+      {
+        "Field": "groupBox3",
+        "Property": "Text",
+        "Original": "Send Message"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Current Map : "
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Online Time : "
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Current IP : "
+      },
+      {
+        "Field": "groupBox4",
+        "Property": "Text",
+        "Original": "Details"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Current Location : "
+      },
+      {
+        "Field": "PlayerInfoTab",
+        "Property": "Text",
+        "Original": "Player Info"
+      },
+      {
+        "Field": "SearchBox",
+        "Property": "Text",
+        "Original": "Search"
+      },
+      {
+        "Field": "OpenFlagsButton",
+        "Property": "Text",
+        "Original": "Open Flag Info"
+      },
+      {
+        "Field": "EnableSelectedFlag",
+        "Property": "Text",
+        "Original": "Enable Selected Flag"
+      },
+      {
+        "Field": "DisableSelectedFlag",
+        "Property": "Text",
+        "Original": "Disable Selected Flag"
+      },
+      {
+        "Field": "ActiveFlagsCheckBox",
+        "Property": "Text",
+        "Original": "Show Active only"
+      },
+      {
+        "Field": "columnHeader5",
+        "Property": "Text",
+        "Original": "Flag #"
+      },
+      {
+        "Field": "columnHeader6",
+        "Property": "Text",
+        "Original": "Status"
+      },
+      {
+        "Field": "QuestInfoTab",
+        "Property": "Text",
+        "Original": "Quest Info"
+      },
+      {
+        "Field": "QuestIndexHeader",
+        "Property": "Text",
+        "Original": "Index"
+      },
+      {
+        "Field": "QuestStatusHeader",
+        "Property": "Text",
+        "Original": "Status"
+      },
+      {
+        "Field": "QuestNameHeader",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "ItemInfoTab",
+        "Property": "Text",
+        "Original": "Item Info"
+      },
+      {
+        "Field": "LocationHeader",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "NameHeader",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "CountHeader",
+        "Property": "Text",
+        "Original": "Count"
+      },
+      {
+        "Field": "DurabilityHeader",
+        "Property": "Text",
+        "Original": "Durability"
+      },
+      {
+        "Field": "MagicInfoTab",
+        "Property": "Text",
+        "Original": "Magic Info"
+      },
+      {
+        "Field": "MagicNameHeader",
+        "Property": "Text",
+        "Original": "Spell Name"
+      },
+      {
+        "Field": "MagicLevelHeader",
+        "Property": "Text",
+        "Original": "Level"
+      },
+      {
+        "Field": "MagicExperienceHeader",
+        "Property": "Text",
+        "Original": "Experience"
+      },
+      {
+        "Field": "Key",
+        "Property": "Text",
+        "Original": "Key"
+      },
+      {
+        "Field": "PetInfoTab",
+        "Property": "Text",
+        "Original": "Pet Info"
+      },
+      {
+        "Field": "PetName",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "Level",
+        "Property": "Text",
+        "Original": "Level"
+      },
+      {
+        "Field": "HP",
+        "Property": "Text",
+        "Original": "HP"
+      },
+      {
+        "Field": "Location",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "HeroInfoTab",
+        "Property": "Text",
+        "Original": "Hero Info"
+      },
+      {
+        "Field": "groupBox5",
+        "Property": "Text",
+        "Original": "Hero Info"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Class : "
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "Current Location : "
+      },
+      {
+        "Field": "HeroUpdateButton",
+        "Property": "Text",
+        "Original": "Update"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Current Map : "
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "EXP : "
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "Name : "
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Level : "
+      },
+      {
+        "Field": "columnHeader2",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "columnHeader3",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "columnHeader4",
+        "Property": "Text",
+        "Original": "Count"
+      },
+      {
+        "Field": "columnHeader13",
+        "Property": "Text",
+        "Original": "Durability"
+      },
+      {
+        "Field": "columnHeader9",
+        "Property": "Text",
+        "Original": "Spell Name"
+      },
+      {
+        "Field": "columnHeader10",
+        "Property": "Text",
+        "Original": "Level"
+      },
+      {
+        "Field": "columnHeader11",
+        "Property": "Text",
+        "Original": "Experience"
+      },
+      {
+        "Field": "columnHeader12",
+        "Property": "Text",
+        "Original": "Key"
+      },
+      {
+        "Field": "UIDHeader",
+        "Property": "Text",
+        "Original": "UID"
+      },
+      {
+        "Field": "columnHeader1",
+        "Property": "Text",
+        "Original": "UID"
+      },
+      {
+        "Field": "StatsLabel",
+        "Property": "Text",
+        "Original": "AC :\r\n\r\nAMC :\r\n\r\nDC :\r\n\r\nMC :\r\n\r\nSC :\r\n\r\nACC :\r\n\r\nAGIL :\r\n\r\nATK SPD :"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "AC :\r\n\r\nAMC :\r\n\r\nDC :\r\n\r\nMC :\r\n\r\nSC :\r\n\r\nACC :\r\n\r\nAGIL :\r\n\r\nATK SPD :"
+      },
+      {
+        "Field": "CurrentMapLabel",
+        "Property": "Text",
+        "Original": "$map"
+      },
+      {
+        "Field": "HeroCurrentMapLabel",
+        "Property": "Text",
+        "Original": "$map"
+      },
+      {
+        "Field": "OnlineTimeLabel",
+        "Property": "Text",
+        "Original": "$onlinetime"
+      },
+      {
+        "Field": "CurrentIPLabel",
+        "Property": "Text",
+        "Original": "$IP"
+      }
+    ],
+    "BalanceConfigForm": [
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "MagicResist Weight"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "PoisonResist Weight"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "CriticalRate Weight"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "CriticalDmg Weight"
+      },
+      {
+        "Field": "tabPage3",
+        "Property": "Text",
+        "Original": "Class"
+      },
+      {
+        "Field": "tabHero",
+        "Property": "Text",
+        "Original": "Hero"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Itemstats"
+      },
+      {
+        "Field": "label37",
+        "Property": "Text",
+        "Original": "MP Regen Weight"
+      },
+      {
+        "Field": "label35",
+        "Property": "Text",
+        "Original": "HP Regen Weight"
+      },
+      {
+        "Field": "groupBox2",
+        "Property": "Text",
+        "Original": "Pvp only"
+      },
+      {
+        "Field": "CanFreezecheckBox",
+        "Property": "Text",
+        "Original": "Can Freeze"
+      },
+      {
+        "Field": "CanResistPoisoncheckBox",
+        "Property": "Text",
+        "Original": "Can Resist Poison"
+      },
+      {
+        "Field": "CanResistMagiccheckBox",
+        "Property": "Text",
+        "Original": "Can Resist Magic"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "PoisonAtk Weight"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Freezing Weight"
+      },
+      {
+        "Field": "tabPage4",
+        "Property": "Text",
+        "Original": "Random Item Stats"
+      },
+      {
+        "Field": "groupBox3",
+        "Property": "Text",
+        "Original": "Random settings"
+      },
+      {
+        "Field": "label64",
+        "Property": "Text",
+        "Original": "Slots"
+      },
+      {
+        "Field": "label63",
+        "Property": "Text",
+        "Original": "Curse chance:"
+      },
+      {
+        "Field": "label62",
+        "Property": "Text",
+        "Original": "Luck"
+      },
+      {
+        "Field": "label61",
+        "Property": "Text",
+        "Original": "Attack Speed"
+      },
+      {
+        "Field": "label60",
+        "Property": "Text",
+        "Original": "Poison Attack"
+      },
+      {
+        "Field": "label59",
+        "Property": "Text",
+        "Original": "Freezing"
+      },
+      {
+        "Field": "label58",
+        "Property": "Text",
+        "Original": "Critical Damage"
+      },
+      {
+        "Field": "label57",
+        "Property": "Text",
+        "Original": "CriticalRate"
+      },
+      {
+        "Field": "label56",
+        "Property": "Text",
+        "Original": "Poison Recovery"
+      },
+      {
+        "Field": "label55",
+        "Property": "Text",
+        "Original": "Mana Recovery"
+      },
+      {
+        "Field": "label54",
+        "Property": "Text",
+        "Original": "Health Recovery"
+      },
+      {
+        "Field": "label53",
+        "Property": "Text",
+        "Original": "Poison Resist"
+      },
+      {
+        "Field": "label52",
+        "Property": "Text",
+        "Original": "Magic Resist"
+      },
+      {
+        "Field": "label51",
+        "Property": "Text",
+        "Original": "Strong"
+      },
+      {
+        "Field": "label50",
+        "Property": "Text",
+        "Original": "Max Mp"
+      },
+      {
+        "Field": "label49",
+        "Property": "Text",
+        "Original": "Max Hp"
+      },
+      {
+        "Field": "label48",
+        "Property": "Text",
+        "Original": "Max Agility"
+      },
+      {
+        "Field": "label47",
+        "Property": "Text",
+        "Original": "Max Accuracy"
+      },
+      {
+        "Field": "label46",
+        "Property": "Text",
+        "Original": "Max Sc"
+      },
+      {
+        "Field": "label45",
+        "Property": "Text",
+        "Original": "Max Mc"
+      },
+      {
+        "Field": "label44",
+        "Property": "Text",
+        "Original": "Max Dc"
+      },
+      {
+        "Field": "label43",
+        "Property": "Text",
+        "Original": "Max Mac"
+      },
+      {
+        "Field": "label42",
+        "Property": "Text",
+        "Original": "Max Ac"
+      },
+      {
+        "Field": "label41",
+        "Property": "Text",
+        "Original": "Max Durability"
+      },
+      {
+        "Field": "groupBox6",
+        "Property": "Text",
+        "Original": "Maximum Stats"
+      },
+      {
+        "Field": "groupBox5",
+        "Property": "Text",
+        "Original": "Chance/Stat"
+      },
+      {
+        "Field": "groupBox4",
+        "Property": "Text",
+        "Original": "Random chance:"
+      },
+      {
+        "Field": "label40",
+        "Property": "Text",
+        "Original": "Random Index:"
+      },
+      {
+        "Field": "lblClassStatExample",
+        "Property": "Text",
+        "Original": "Level 1-50 Stat Preview.."
+      },
+      {
+        "Field": "lblHeroStatExample",
+        "Property": "Text",
+        "Original": "Level 1-50 Hero Stat Preview.."
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "BalanceConfigForm"
+      }
+    ],
+    "ConfigForm": [
+      {
+        "Field": "SaveButton",
+        "Property": "Text",
+        "Original": "Close"
+      },
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Version"
+      },
+      {
+        "Field": "groupBox1",
+        "Property": "Text",
+        "Original": "Version Info"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "Database"
+      },
+      {
+        "Field": "DBVersionLabel",
+        "Property": "Text",
+        "Original": "Version"
+      },
+      {
+        "Field": "ServerVersionLabel",
+        "Property": "Text",
+        "Original": "Version"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Server"
+      },
+      {
+        "Field": "VersionCheckBox",
+        "Property": "Text",
+        "Original": "Check for client version"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Version Path:"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Network"
+      },
+      {
+        "Field": "gbServerSettings",
+        "Property": "Text",
+        "Original": "Database Settings"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Save Delay:"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "minutes"
+      },
+      {
+        "Field": "gbHTTPService",
+        "Property": "Text",
+        "Original": "HTTP Service"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "(http service only allow trusted IP to visit)"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "HTTP Trusted IP Address:"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "HTTP IP Address:"
+      },
+      {
+        "Field": "StartHTTPCheckBox",
+        "Property": "Text",
+        "Original": "Start HTTP Service"
+      },
+      {
+        "Field": "gbConnectionSettings",
+        "Property": "Text",
+        "Original": "Connection Settings"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Relog Delay:"
+      },
+      {
+        "Field": "lblMaxConnectionsPerIP",
+        "Property": "Text",
+        "Original": "Max connections/IP:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Max User:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "TimeOut:"
+      },
+      {
+        "Field": "gbServerConnection",
+        "Property": "Text",
+        "Original": "Server Connection"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "IP Address:"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Port:"
+      },
+      {
+        "Field": "tabPage3",
+        "Property": "Text",
+        "Original": "Permissions"
+      },
+      {
+        "Field": "gbGameWorld",
+        "Property": "Text",
+        "Original": "Game World"
+      },
+      {
+        "Field": "SafeZoneHealingCheckBox",
+        "Property": "Text",
+        "Original": "SafeZone Auto-Healing"
+      },
+      {
+        "Field": "SafeZoneBorderCheckBox",
+        "Property": "Text",
+        "Original": "SafeZone Borders"
+      },
+      {
+        "Field": "ObserveCheckBox",
+        "Property": "Text",
+        "Original": "Observe Mode"
+      },
+      {
+        "Field": "WarehousePasswordCheckBox",
+        "Property": "Text",
+        "Original": "Warehouse Password"
+      },
+      {
+        "Field": "gbCharacterScreen",
+        "Property": "Text",
+        "Original": "Character Screen"
+      },
+      {
+        "Field": "StartGameCheckBox",
+        "Property": "Text",
+        "Original": "World Access"
+      },
+      {
+        "Field": "NCharacterCheckBox",
+        "Property": "Text",
+        "Original": "Character Creation"
+      },
+      {
+        "Field": "DCharacterCheckBox",
+        "Property": "Text",
+        "Original": "Character Deletion"
+      },
+      {
+        "Field": "AllowAssassinCheckBox",
+        "Property": "Text",
+        "Original": "Assassin Class"
+      },
+      {
+        "Field": "AllowArcherCheckBox",
+        "Property": "Text",
+        "Original": "Archer Class"
+      },
+      {
+        "Field": "gbLoginScreen",
+        "Property": "Text",
+        "Original": "Login Screen"
+      },
+      {
+        "Field": "AccountCheckBox",
+        "Property": "Text",
+        "Original": "Account Registration"
+      },
+      {
+        "Field": "PasswordCheckBox",
+        "Property": "Text",
+        "Original": "Password Changes"
+      },
+      {
+        "Field": "LoginCheckBox",
+        "Property": "Text",
+        "Original": "Account Login"
+      },
+      {
+        "Field": "tabPage6",
+        "Property": "Text",
+        "Original": "Rates"
+      },
+      {
+        "Field": "gbRestedExpRates",
+        "Property": "Text",
+        "Original": "Rested exp"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "mins"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "mins"
+      },
+      {
+        "Field": "lblMaxRestedBonus",
+        "Property": "Text",
+        "Original": "Max bonus:"
+      },
+      {
+        "Field": "lblRestedExpBonus",
+        "Property": "Text",
+        "Original": "Exp bonus:"
+      },
+      {
+        "Field": "lblRestedBuffLength",
+        "Property": "Text",
+        "Original": "Buff length:"
+      },
+      {
+        "Field": "lblPeriod",
+        "Property": "Text",
+        "Original": "Period:"
+      },
+      {
+        "Field": "gbGlobals",
+        "Property": "Text",
+        "Original": "Globals"
+      },
+      {
+        "Field": "lblDropRate",
+        "Property": "Text",
+        "Original": "Drop rate:"
+      },
+      {
+        "Field": "lblExpRate",
+        "Property": "Text",
+        "Original": "Exp rate:"
+      },
+      {
+        "Field": "tabPage5",
+        "Property": "Text",
+        "Original": "Game Features"
+      },
+      {
+        "Field": "groupBox2",
+        "Property": "Text",
+        "Original": "Drops Management"
+      },
+      {
+        "Field": "ReaddArcDrops",
+        "Property": "Text",
+        "Original": "ReAdd Archer Drops"
+      },
+      {
+        "Field": "ReaddSinDrops",
+        "Property": "Text",
+        "Original": "ReAdd Assassin Drops"
+      },
+      {
+        "Field": "RemoveArcDrops",
+        "Property": "Text",
+        "Original": "Remove Archer Drops"
+      },
+      {
+        "Field": "RemoveSinDrops",
+        "Property": "Text",
+        "Original": "Remove Assassin Drops"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "Max Resolution Allowed"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "minutes"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Line Message Frequency :"
+      },
+      {
+        "Field": "gameMasterEffect_CheckBox",
+        "Property": "Text",
+        "Original": "Game Master Effect"
+      }
+    ],
+    "GameShop": [
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Item:"
+      },
+      {
+        "Field": "GoldOnlyBox",
+        "Property": "Text",
+        "Original": "Gold"
+      },
+      {
+        "Field": "CreditOnlyBox",
+        "Property": "Text",
+        "Original": "Credits"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Count:"
+      },
+      {
+        "Field": "Remove_button",
+        "Property": "Text",
+        "Original": "Remove Selected"
+      },
+      {
+        "Field": "ExportButton",
+        "Property": "Text",
+        "Original": "Export"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "GameShop"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Gold Price:"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "Credit Price:"
+      },
+      {
+        "Field": "label29",
+        "Property": "Text",
+        "Original": "Class Section:"
+      },
+      {
+        "Field": "ItemDetails_gb",
+        "Property": "Text",
+        "Original": "Item Details"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Left in Stock:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Total Sold:"
+      },
+      {
+        "Field": "TopItem_checkbox",
+        "Property": "Text",
+        "Original": ":Top Item"
+      },
+      {
+        "Field": "DealofDay_checkbox",
+        "Property": "Text",
+        "Original": ":Sale Item"
+      },
+      {
+        "Field": "Individual_checkbox",
+        "Property": "Text",
+        "Original": "Player Limit"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Stock:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Category:"
+      },
+      {
+        "Field": "groupBox3",
+        "Property": "Text",
+        "Original": "Gameshop Settings"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Credit x Gold:"
+      },
+      {
+        "Field": "ServerLog_button",
+        "Property": "Text",
+        "Original": "Reset Purchase Logs (Stock Levels will reset)"
+      },
+      {
+        "Field": "ResetFilter_button",
+        "Property": "Text",
+        "Original": "Reset Filter"
+      },
+      {
+        "Field": "Add_Button",
+        "Property": "Text",
+        "Original": "Add Item"
+      }
+    ],
+    "ItemInfoForm": [
+      {
+        "Field": "label64",
+        "Property": "Text",
+        "Original": "All Damage Reduction %"
+      },
+      {
+        "Field": "label63",
+        "Property": "Text",
+        "Original": "Gold Rate %:"
+      },
+      {
+        "Field": "label62",
+        "Property": "Text",
+        "Original": "Drop Rate %:"
+      },
+      {
+        "Field": "label61",
+        "Property": "Text",
+        "Original": "Exp Rate %:"
+      },
+      {
+        "Field": "label60",
+        "Property": "Text",
+        "Original": "Max SC %:"
+      },
+      {
+        "Field": "label59",
+        "Property": "Text",
+        "Original": "Max MC %:"
+      },
+      {
+        "Field": "label58",
+        "Property": "Text",
+        "Original": "Max DC %:"
+      },
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "General"
+      },
+      {
+        "Field": "label57",
+        "Property": "Text",
+        "Original": "Slots:"
+      },
+      {
+        "Field": "globalDropNotify_CheckBox",
+        "Property": "Text",
+        "Original": "Notify Server on Drop"
+      },
+      {
+        "Field": "CanAwaken",
+        "Property": "Text",
+        "Original": "Can Awaken"
+      },
+      {
+        "Field": "label56",
+        "Property": "Text",
+        "Original": "ToolTip:"
+      },
+      {
+        "Field": "FastRunCheckBox",
+        "Property": "Text",
+        "Original": "Fast Run"
+      },
+      {
+        "Field": "label55",
+        "Property": "Text",
+        "Original": "Item Grade:"
+      },
+      {
+        "Field": "label54",
+        "Property": "Text",
+        "Original": "Random Stats:"
+      },
+      {
+        "Field": "label53",
+        "Property": "Text",
+        "Original": "Intensity:"
+      },
+      {
+        "Field": "NeedIdentifycheckbox",
+        "Property": "Text",
+        "Original": "Mystery Stats"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Item Index:"
+      },
+      {
+        "Field": "StartItemCheckBox",
+        "Property": "Text",
+        "Original": "Starting Item"
+      },
+      {
+        "Field": "ClassBasedcheckbox",
+        "Property": "Text",
+        "Original": "ClassBased"
+      },
+      {
+        "Field": "LevelBasedcheckbox",
+        "Property": "Text",
+        "Original": "LevelBased"
+      },
+      {
+        "Field": "ShowGroupPickupcheckbox",
+        "Property": "Text",
+        "Original": "Show Group Pickup"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Item Name:"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Item Type:"
+      },
+      {
+        "Field": "label34",
+        "Property": "Text",
+        "Original": "Effect:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Required Type:"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Price:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Required Class:"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "Durability:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Required Amount:"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "Light Range:"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Image:"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Weight:"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Shape:"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Stack Size:"
+      },
+      {
+        "Field": "label33",
+        "Property": "Text",
+        "Original": "Required Gender:"
+      },
+      {
+        "Field": "label35",
+        "Property": "Text",
+        "Original": "Item Set:"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Basic Stats"
+      },
+      {
+        "Field": "groupBox1",
+        "Property": "Text",
+        "Original": "New Stats"
+      },
+      {
+        "Field": "label50",
+        "Property": "Text",
+        "Original": "Critical rate:"
+      },
+      {
+        "Field": "label52",
+        "Property": "Text",
+        "Original": "Reflect:"
+      },
+      {
+        "Field": "label49",
+        "Property": "Text",
+        "Original": "HP Drain:"
+      },
+      {
+        "Field": "label51",
+        "Property": "Text",
+        "Original": "Critical Dmg:"
+      },
+      {
+        "Field": "label37",
+        "Property": "Text",
+        "Original": "Mac Rate:"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Min AC:"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Max AC:"
+      },
+      {
+        "Field": "label48",
+        "Property": "Text",
+        "Original": "Mp +%"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Min MAC:"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "Max MAC:"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "Min DC:"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "Max DC:"
+      },
+      {
+        "Field": "label19",
+        "Property": "Text",
+        "Original": "Min MC:"
+      },
+      {
+        "Field": "label47",
+        "Property": "Text",
+        "Original": "Poison Attack:"
+      },
+      {
+        "Field": "label18",
+        "Property": "Text",
+        "Original": "Max MC:"
+      },
+      {
+        "Field": "label46",
+        "Property": "Text",
+        "Original": "Freezing:"
+      },
+      {
+        "Field": "label23",
+        "Property": "Text",
+        "Original": "Min SC:"
+      },
+      {
+        "Field": "label45",
+        "Property": "Text",
+        "Original": "Holy:"
+      },
+      {
+        "Field": "label22",
+        "Property": "Text",
+        "Original": "Max SC:"
+      },
+      {
+        "Field": "label44",
+        "Property": "Text",
+        "Original": "Hp+%"
+      },
+      {
+        "Field": "label25",
+        "Property": "Text",
+        "Original": "HP:"
+      },
+      {
+        "Field": "label43",
+        "Property": "Text",
+        "Original": "Pois Recov:"
+      },
+      {
+        "Field": "label24",
+        "Property": "Text",
+        "Original": "MP:"
+      },
+      {
+        "Field": "label42",
+        "Property": "Text",
+        "Original": "MP Regen:"
+      },
+      {
+        "Field": "label27",
+        "Property": "Text",
+        "Original": "Accuracy:"
+      },
+      {
+        "Field": "label41",
+        "Property": "Text",
+        "Original": "Pois Res:"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Agility:"
+      },
+      {
+        "Field": "label40",
+        "Property": "Text",
+        "Original": "Mag Resist:"
+      },
+      {
+        "Field": "label29",
+        "Property": "Text",
+        "Original": "A. Speed:"
+      },
+      {
+        "Field": "label39",
+        "Property": "Text",
+        "Original": "HP Regen:"
+      },
+      {
+        "Field": "label28",
+        "Property": "Text",
+        "Original": "Luck:"
+      },
+      {
+        "Field": "label38",
+        "Property": "Text",
+        "Original": "Strong:"
+      },
+      {
+        "Field": "label31",
+        "Property": "Text",
+        "Original": "Bag Weight:"
+      },
+      {
+        "Field": "label30",
+        "Property": "Text",
+        "Original": "Hand Weight."
+      },
+      {
+        "Field": "label36",
+        "Property": "Text",
+        "Original": "Ac Rate:"
+      },
+      {
+        "Field": "label32",
+        "Property": "Text",
+        "Original": "Wear Weight."
+      },
+      {
+        "Field": "tabPage3",
+        "Property": "Text",
+        "Original": "Binding"
+      },
+      {
+        "Field": "noMailBox",
+        "Property": "Text",
+        "Original": "Unable To Mail"
+      },
+      {
+        "Field": "unableToDisassemble_CheckBox",
+        "Property": "Text",
+        "Original": "Unable To Disassemble"
+      },
+      {
+        "Field": "unableToRent_CheckBox",
+        "Property": "Text",
+        "Original": "Unable To Rent"
+      },
+      {
+        "Field": "NoWeddingRingcheckbox",
+        "Property": "Text",
+        "Original": "Disabled Weddingring"
+      },
+      {
+        "Field": "BreakOnDeathcheckbox",
+        "Property": "Text",
+        "Original": "Break on Death"
+      },
+      {
+        "Field": "Bind_DontSpecialRepaircheckBox",
+        "Property": "Text",
+        "Original": "Dont Special Repair"
+      },
+      {
+        "Field": "Bind_dontdropcheckbox",
+        "Property": "Text",
+        "Original": "Dont drop"
+      },
+      {
+        "Field": "BindOnEquipcheckbox",
+        "Property": "Text",
+        "Original": "Bind on Equip"
+      },
+      {
+        "Field": "Bind_dontdeathdropcheckbox",
+        "Property": "Text",
+        "Original": "Dont Death drop"
+      },
+      {
+        "Field": "Bind_dontstorecheckbox",
+        "Property": "Text",
+        "Original": "Dont Store"
+      },
+      {
+        "Field": "Bind_destroyondropcheckbox",
+        "Property": "Text",
+        "Original": "Destroy on drop"
+      },
+      {
+        "Field": "Bind_dontupgradecheckbox",
+        "Property": "Text",
+        "Original": "Dont Upgrade"
+      },
+      {
+        "Field": "Bind_dontsellcheckbox",
+        "Property": "Text",
+        "Original": "Dont sell"
+      },
+      {
+        "Field": "Bind_dontrepaircheckbox",
+        "Property": "Text",
+        "Original": "Dont Repair"
+      },
+      {
+        "Field": "Bind_donttradecheckbox",
+        "Property": "Text",
+        "Original": "Dont Trade"
+      },
+      {
+        "Field": "tabPage4",
+        "Property": "Text",
+        "Original": "Special Stats"
+      },
+      {
+        "Field": "PickaxecheckBox",
+        "Property": "Text",
+        "Original": "Pickaxe"
+      },
+      {
+        "Field": "NoDuraLosscheckBox",
+        "Property": "Text",
+        "Original": "No dura loss"
+      },
+      {
+        "Field": "SkillcheckBox",
+        "Property": "Text",
+        "Original": "Skill necklace"
+      },
+      {
+        "Field": "ProbecheckBox",
+        "Property": "Text",
+        "Original": "Probe necklace"
+      },
+      {
+        "Field": "HealingcheckBox",
+        "Property": "Text",
+        "Original": "Healing ring"
+      },
+      {
+        "Field": "FlamecheckBox",
+        "Property": "Text",
+        "Original": "Flame ring"
+      },
+      {
+        "Field": "MusclecheckBox",
+        "Property": "Text",
+        "Original": "Muscle ring"
+      },
+      {
+        "Field": "RevivalcheckBox",
+        "Property": "Text",
+        "Original": "Revival ring"
+      },
+      {
+        "Field": "ProtectioncheckBox",
+        "Property": "Text",
+        "Original": "Protection ring"
+      },
+      {
+        "Field": "ClearcheckBox",
+        "Property": "Text",
+        "Original": "Clear ring"
+      },
+      {
+        "Field": "TeleportcheckBox",
+        "Property": "Text",
+        "Original": "Teleport ring"
+      },
+      {
+        "Field": "ParalysischeckBox",
+        "Property": "Text",
+        "Original": "Paralysis ring"
+      },
+      {
+        "Field": "BlinkcheckBox",
+        "Property": "Text",
+        "Original": "Blink"
+      },
+      {
+        "Field": "RemoveButton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "AddButton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "PasteButton",
+        "Property": "Text",
+        "Original": "Paste"
+      },
+      {
+        "Field": "CopyMButton",
+        "Property": "Text",
+        "Original": "Copy"
+      },
+      {
+        "Field": "Gameshop_button",
+        "Property": "Text",
+        "Original": "+ Gameshop"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "ItemInfoForm"
+      }
+    ],
+    "ItemInfoFormNew": [
+      {
+        "Field": "Gameshop_button",
+        "Property": "Text",
+        "Original": "+ Gameshop"
+      },
+      {
+        "Field": "btnExport",
+        "Property": "Text",
+        "Original": "Export"
+      },
+      {
+        "Field": "btnImport",
+        "Property": "Text",
+        "Original": "Import"
+      },
+      {
+        "Field": "lblFilterType",
+        "Property": "Text",
+        "Original": "Type :"
+      },
+      {
+        "Field": "groupView",
+        "Property": "Text",
+        "Original": "View Mode"
+      },
+      {
+        "Field": "rBtnViewSpecial",
+        "Property": "Text",
+        "Original": "Special"
+      },
+      {
+        "Field": "rbtnViewAll",
+        "Property": "Text",
+        "Original": "All"
+      },
+      {
+        "Field": "rbtnViewBinding",
+        "Property": "Text",
+        "Original": "Binding"
+      },
+      {
+        "Field": "rbtnViewBasic",
+        "Property": "Text",
+        "Original": "Basic"
+      },
+      {
+        "Field": "rbtnViewStats",
+        "Property": "Text",
+        "Original": "Stats"
+      },
+      {
+        "Field": "lblSearch",
+        "Property": "Text",
+        "Original": "Search:"
+      }
+    ],
+    "MagicInfoForm": [
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Basics"
+      },
+      {
+        "Field": "label24",
+        "Property": "Text",
+        "Original": "SkillName:"
+      },
+      {
+        "Field": "label23",
+        "Property": "Text",
+        "Original": "book:"
+      },
+      {
+        "Field": "lblDamageExample",
+        "Property": "Text",
+        "Original": "Damage example"
+      },
+      {
+        "Field": "lblDamageExplained",
+        "Property": "Text",
+        "Original": "Damage:"
+      },
+      {
+        "Field": "lblSelected",
+        "Property": "Text",
+        "Original": "Selected skill: "
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "Damage multiplyer boost/skilllvl"
+      },
+      {
+        "Field": "label22",
+        "Property": "Text",
+        "Original": "Damage multiplyer base"
+      },
+      {
+        "Field": "label18",
+        "Property": "Text",
+        "Original": "Maximum skill lvl 3 damage"
+      },
+      {
+        "Field": "label19",
+        "Property": "Text",
+        "Original": "Minimum skill lvl 3 damage:"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Maximum base damage"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "Minimum base damage:"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Damage settings"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "Range (0 No limit)"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Decrease / skill level"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Base delay"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Delay (in milliseconds!)"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "MP increase each level"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Base mp usage"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "MP usage"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Skill points"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Skill points"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Skill points"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "level 3"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "level 2"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "level 1"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Skill level increase requirements"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Skill icon: "
+      },
+      {
+        "Field": "lblBookValid",
+        "Property": "Text",
+        "Original": "Searching for books"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Magic Settings"
+      }
+    ],
+    "MapInfoForm": [
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Info"
+      },
+      {
+        "Field": "label48",
+        "Property": "Text",
+        "Original": "Weather (Can Select Multiple)"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "Music:"
+      },
+      {
+        "Field": "label33",
+        "Property": "Text",
+        "Original": "Mine Type:"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Big Map:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Lights:"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Map Index:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Mini Map:"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "File Name:"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Map Name:"
+      },
+      {
+        "Field": "tabPage6",
+        "Property": "Text",
+        "Original": "Attributes"
+      },
+      {
+        "Field": "FireWallCheckBox",
+        "Property": "Text",
+        "Original": "FireWall Limit"
+      },
+      {
+        "Field": "RequiredGroupCheckBox",
+        "Property": "Text",
+        "Original": "Group Required"
+      },
+      {
+        "Field": "NoHeroesCheckbox",
+        "Property": "Text",
+        "Original": "No Heroes"
+      },
+      {
+        "Field": "NoExperienceCheckbox",
+        "Property": "Text",
+        "Original": "No Gained Experiance"
+      },
+      {
+        "Field": "NoIntelligentCreatureCheckbox",
+        "Property": "Text",
+        "Original": "No Intelligent Creatures"
+      },
+      {
+        "Field": "noGroupCheckbox",
+        "Property": "Text",
+        "Original": "No Group"
+      },
+      {
+        "Field": "NoPetsCheckbox",
+        "Property": "Text",
+        "Original": "No Pets"
+      },
+      {
+        "Field": "GTBox",
+        "Property": "Text",
+        "Original": "Guild Terrority"
+      },
+      {
+        "Field": "NoReincarnation",
+        "Property": "Text",
+        "Original": "No Reincarnation"
+      },
+      {
+        "Field": "NoTownTeleportCheckbox",
+        "Property": "Text",
+        "Original": "No TownTeleport"
+      },
+      {
+        "Field": "NoFightCheckbox",
+        "Property": "Text",
+        "Original": "No Fight"
+      },
+      {
+        "Field": "NeedBridleCheckbox",
+        "Property": "Text",
+        "Original": "Need Bridle"
+      },
+      {
+        "Field": "NoMountCheckbox",
+        "Property": "Text",
+        "Original": "No Mount"
+      },
+      {
+        "Field": "label19",
+        "Property": "Text",
+        "Original": "Map Dark Light"
+      },
+      {
+        "Field": "NoNamesCheckbox",
+        "Property": "Text",
+        "Original": "No Names"
+      },
+      {
+        "Field": "NoDropMonsterCheckbox",
+        "Property": "Text",
+        "Original": "No Drop (Monster)"
+      },
+      {
+        "Field": "NoDropPlayerCheckbox",
+        "Property": "Text",
+        "Original": "No Drop (Player)"
+      },
+      {
+        "Field": "NoThrowItemCheckbox",
+        "Property": "Text",
+        "Original": "No Throw Item"
+      },
+      {
+        "Field": "NoPositionCheckbox",
+        "Property": "Text",
+        "Original": "No Position"
+      },
+      {
+        "Field": "NoDrugCheckbox",
+        "Property": "Text",
+        "Original": "No Drug"
+      },
+      {
+        "Field": "NoRecallCheckbox",
+        "Property": "Text",
+        "Original": "No Recall"
+      },
+      {
+        "Field": "NoEscapeCheckbox",
+        "Property": "Text",
+        "Original": "No Escape"
+      },
+      {
+        "Field": "NoRandomCheckbox",
+        "Property": "Text",
+        "Original": "No Random"
+      },
+      {
+        "Field": "LightningCheckbox",
+        "Property": "Text",
+        "Original": "Lightning"
+      },
+      {
+        "Field": "FireCheckbox",
+        "Property": "Text",
+        "Original": "Fire"
+      },
+      {
+        "Field": "FightCheckbox",
+        "Property": "Text",
+        "Original": "Fight"
+      },
+      {
+        "Field": "NoReconnectCheckbox",
+        "Property": "Text",
+        "Original": "No Reconnect"
+      },
+      {
+        "Field": "NoTeleportCheckbox",
+        "Property": "Text",
+        "Original": "No Teleport"
+      },
+      {
+        "Field": "tabPage3",
+        "Property": "Text",
+        "Original": "Safe Zones"
+      },
+      {
+        "Field": "RemoveSZButton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "AddSZButton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Size:"
+      },
+      {
+        "Field": "StartPointCheckBox",
+        "Property": "Text",
+        "Original": "Start Point"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Respawns"
+      },
+      {
+        "Field": "RPasteButton",
+        "Property": "Text",
+        "Original": "Paste"
+      },
+      {
+        "Field": "RCopyButton",
+        "Property": "Text",
+        "Original": "Copy"
+      },
+      {
+        "Field": "RemoveRButton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "AddRButton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "chkrespawnsave",
+        "Property": "Text",
+        "Original": "Save respawnticks on reboot"
+      },
+      {
+        "Field": "chkRespawnEnableTick",
+        "Property": "Text",
+        "Original": "Use tickbased respawn"
+      },
+      {
+        "Field": "label34",
+        "Property": "Text",
+        "Original": "Route:"
+      },
+      {
+        "Field": "label24",
+        "Property": "Text",
+        "Original": "Dir:"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Delay:"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Monster:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Spread:"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Count:"
+      },
+      {
+        "Field": "tabPage4",
+        "Property": "Text",
+        "Original": "Movements"
+      },
+      {
+        "Field": "RemoveMButton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "AddMButton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Icon:"
+      },
+      {
+        "Field": "ShowBigMapCheckBox",
+        "Property": "Text",
+        "Original": "Show on BigMap"
+      },
+      {
+        "Field": "label25",
+        "Property": "Text",
+        "Original": "Conquest:"
+      },
+      {
+        "Field": "NeedMoveMCheckBox",
+        "Property": "Text",
+        "Original": "Need Move"
+      },
+      {
+        "Field": "NeedHoleMCheckBox",
+        "Property": "Text",
+        "Original": "Need Hole"
+      },
+      {
+        "Field": "label22",
+        "Property": "Text",
+        "Original": "To Map:"
+      },
+      {
+        "Field": "label18",
+        "Property": "Text",
+        "Original": "To Y:"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "To X:"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "From Y:"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "From X:"
+      },
+      {
+        "Field": "tabPage7",
+        "Property": "Text",
+        "Original": "MineZones"
+      },
+      {
+        "Field": "MZDeletebutton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "MZAddbutton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "label27",
+        "Property": "Text",
+        "Original": "Mine Type:"
+      },
+      {
+        "Field": "label31",
+        "Property": "Text",
+        "Original": "Size:"
+      },
+      {
+        "Field": "RemoveButton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "AddButton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "PasteMapButton",
+        "Property": "Text",
+        "Original": "Paste"
+      },
+      {
+        "Field": "CopyMapButton",
+        "Property": "Text",
+        "Original": "Copy"
+      },
+      {
+        "Field": "ImportMapInfoButton",
+        "Property": "Text",
+        "Original": "Import MapInfo"
+      },
+      {
+        "Field": "ExportMapInfoButton",
+        "Property": "Text",
+        "Original": "Export MapInfo"
+      },
+      {
+        "Field": "ImportMongenButton",
+        "Property": "Text",
+        "Original": "Import Spawns"
+      },
+      {
+        "Field": "ExportMongenButton",
+        "Property": "Text",
+        "Original": "Export Spawns"
+      },
+      {
+        "Field": "VisualizerButton",
+        "Property": "Text",
+        "Original": "Visualizer"
+      },
+      {
+        "Field": "MapSearchButton",
+        "Property": "Text",
+        "Original": "Search"
+      }
+    ],
+    "MonsterInfoForm": [
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Info"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "fileName:"
+      },
+      {
+        "Field": "UndeadCheckBox",
+        "Property": "Text",
+        "Original": "Undead"
+      },
+      {
+        "Field": "AutoRevCheckBox",
+        "Property": "Text",
+        "Original": "Auto Rev"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Image:"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Cool Eye:"
+      },
+      {
+        "Field": "CanTameCheckBox",
+        "Property": "Text",
+        "Original": "Can Tame"
+      },
+      {
+        "Field": "CanPushCheckBox",
+        "Property": "Text",
+        "Original": "Can Push"
+      },
+      {
+        "Field": "label33",
+        "Property": "Text",
+        "Original": "View Range:"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "Light:"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Experience:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Move Speed:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Attack Speed:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Level:"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Effect:"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "AI:"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Agility:"
+      },
+      {
+        "Field": "label27",
+        "Property": "Text",
+        "Original": "Accuracy:"
+      },
+      {
+        "Field": "label25",
+        "Property": "Text",
+        "Original": "HP:"
+      },
+      {
+        "Field": "label22",
+        "Property": "Text",
+        "Original": "Max SC:"
+      },
+      {
+        "Field": "label23",
+        "Property": "Text",
+        "Original": "Min SC:"
+      },
+      {
+        "Field": "label18",
+        "Property": "Text",
+        "Original": "Max MC:"
+      },
+      {
+        "Field": "label19",
+        "Property": "Text",
+        "Original": "Min MC:"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "Max DC:"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "Min DC:"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "Max MAC:"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Min MAC:"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Max AC:"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Min AC:"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Monster Name:"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Monster Index:"
+      },
+      {
+        "Field": "RemoveButton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "AddButton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "PasteMButton",
+        "Property": "Text",
+        "Original": "Paste"
+      },
+      {
+        "Field": "CopyMButton",
+        "Property": "Text",
+        "Original": "Copy"
+      },
+      {
+        "Field": "DropBuilderButton",
+        "Property": "Text",
+        "Original": "Drop Builder"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Drop Path:"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "MonsterInfoForm"
+      },
+      {
+        "Field": "fileNameLabel",
+        "Property": "Text",
+        "Original": "-1.Lib"
+      }
+    ],
+    "MonsterInfoFormNew": [
+      {
+        "Field": "btnExport",
+        "Property": "Text",
+        "Original": "Export"
+      },
+      {
+        "Field": "btnImport",
+        "Property": "Text",
+        "Original": "Import"
+      },
+      {
+        "Field": "groupView",
+        "Property": "Text",
+        "Original": "View Mode"
+      },
+      {
+        "Field": "rbtnViewAll",
+        "Property": "Text",
+        "Original": "All"
+      },
+      {
+        "Field": "rbtnViewBasic",
+        "Property": "Text",
+        "Original": "Basic"
+      }
+    ],
+    "NPCInfoForm": [
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Info"
+      },
+      {
+        "Field": "TeleportToCheckBox",
+        "Property": "Text",
+        "Original": "Can Teleport To"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Icon:"
+      },
+      {
+        "Field": "ShowBigMapCheckBox",
+        "Property": "Text",
+        "Original": "Show on BigMap"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Conquest:"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Map:"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "File Name:"
+      },
+      {
+        "Field": "OpenNButton",
+        "Property": "Text",
+        "Original": "Open Script"
+      },
+      {
+        "Field": "label29",
+        "Property": "Text",
+        "Original": "Rate:"
+      },
+      {
+        "Field": "ClearHButton",
+        "Property": "Text",
+        "Original": "Clear History"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Name:"
+      },
+      {
+        "Field": "label24",
+        "Property": "Text",
+        "Original": "Image:"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "NPC Index:"
+      },
+      {
+        "Field": "label28",
+        "Property": "Text",
+        "Original": "From Y:"
+      },
+      {
+        "Field": "label30",
+        "Property": "Text",
+        "Original": "From X:"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Visibility"
+      },
+      {
+        "Field": "ConquestVisible_checkbox",
+        "Property": "Text",
+        "Original": "Visible during Conquest"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Needed Flag:"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Day to Show:"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "End Minute:"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "End Hour:"
+      },
+      {
+        "Field": "TimeVisible_checkbox",
+        "Property": "Text",
+        "Original": "Only Visible at set Times"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Max Level:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Class Required:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Start Minute:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Start Hour:"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Min Level:"
+      },
+      {
+        "Field": "RemoveButton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "AddButton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "PasteMButton",
+        "Property": "Text",
+        "Original": "Paste"
+      },
+      {
+        "Field": "CopyMButton",
+        "Property": "Text",
+        "Original": "Copy"
+      },
+      {
+        "Field": "ExportButton",
+        "Property": "Text",
+        "Original": "Export All"
+      },
+      {
+        "Field": "ImportButton",
+        "Property": "Text",
+        "Original": "Import"
+      },
+      {
+        "Field": "ExportSelectedButton",
+        "Property": "Text",
+        "Original": "Export Selected"
+      }
+    ],
+    "QuestInfoForm": [
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Info"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Time Limit (Seconds):"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Required Max Level:"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Flag Text:"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Item Text:"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Kill Text:"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Goto Text:"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "Required Class:"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Required Quest:"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Required Min Level:"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Type:"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "File Name:"
+      },
+      {
+        "Field": "OpenQButton",
+        "Property": "Text",
+        "Original": "Open Script"
+      },
+      {
+        "Field": "label29",
+        "Property": "Text",
+        "Original": "Group:"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Name:"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Quest Index:"
+      },
+      {
+        "Field": "RemoveButton",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "AddButton",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "PasteMButton",
+        "Property": "Text",
+        "Original": "Paste"
+      },
+      {
+        "Field": "CopyMButton",
+        "Property": "Text",
+        "Original": "Copy"
+      },
+      {
+        "Field": "ExportButton",
+        "Property": "Text",
+        "Original": "Export All"
+      },
+      {
+        "Field": "ImportButton",
+        "Property": "Text",
+        "Original": "Import"
+      },
+      {
+        "Field": "ExportSelectedButton",
+        "Property": "Text",
+        "Original": "Export Selected"
+      }
+    ],
+    "RecipeInfoForm": [
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Craft Amount : "
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Chance % : "
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Gold Cost : "
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Tools"
+      },
+      {
+        "Field": "RecipeGroupBox",
+        "Property": "Text",
+        "Original": "Recipe (Required)"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Item : "
+      },
+      {
+        "Field": "ToolsGroupBox",
+        "Property": "Text",
+        "Original": "Tools (Optional)"
+      },
+      {
+        "Field": "IngredientsGroupBox",
+        "Property": "Text",
+        "Original": "Ingredients (Required)"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Dura"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Ingredient Name"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Amount"
+      },
+      {
+        "Field": "NewRecipeButton",
+        "Property": "Text",
+        "Original": "New"
+      },
+      {
+        "Field": "OpenRecipeButton",
+        "Property": "Text",
+        "Original": "Open"
+      },
+      {
+        "Field": "SaveButton",
+        "Property": "Text",
+        "Original": "Save"
+      },
+      {
+        "Field": "groupBox1",
+        "Property": "Text",
+        "Original": "Actions"
+      },
+      {
+        "Field": "RecipeCountLabel",
+        "Property": "Text",
+        "Original": "Recipe Count: "
+      },
+      {
+        "Field": "DeleteButton",
+        "Property": "Text",
+        "Original": "Delete"
+      }
+    ],
+    "DropBuilderForm": [
+      {
+        "Field": "tabPageBook",
+        "Property": "Text",
+        "Original": "Book"
+      },
+      {
+        "Field": "tabPageGem",
+        "Property": "Text",
+        "Original": "Gem"
+      },
+      {
+        "Field": "tabPageQuest",
+        "Property": "Text",
+        "Original": "Quest"
+      },
+      {
+        "Field": "labelRange",
+        "Property": "Text",
+        "Original": "Range"
+      },
+      {
+        "Field": "labelGold",
+        "Property": "Text",
+        "Original": "Gold:"
+      },
+      {
+        "Field": "buttonUpdateGold",
+        "Property": "Text",
+        "Original": "Update"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Search:"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Drop Builder"
+      },
+      {
+        "Field": "tabPageAmulet",
+        "Property": "Text",
+        "Original": "Amulet"
+      },
+      {
+        "Field": "tabPageArmour",
+        "Property": "Text",
+        "Original": "Armour"
+      },
+      {
+        "Field": "tabPageBait",
+        "Property": "Text",
+        "Original": "Bait"
+      },
+      {
+        "Field": "tabPageBells",
+        "Property": "Text",
+        "Original": "Bells"
+      },
+      {
+        "Field": "tabPageBelt",
+        "Property": "Text",
+        "Original": "Belt"
+      },
+      {
+        "Field": "tabPageBoot",
+        "Property": "Text",
+        "Original": "Boot"
+      },
+      {
+        "Field": "tabPageBracelet",
+        "Property": "Text",
+        "Original": "Bracelet"
+      },
+      {
+        "Field": "tabPageCraftingMaterial",
+        "Property": "Text",
+        "Original": "Crafting Material"
+      },
+      {
+        "Field": "tabPageFinder",
+        "Property": "Text",
+        "Original": "Finder"
+      },
+      {
+        "Field": "tabPageFish",
+        "Property": "Text",
+        "Original": "Fish"
+      },
+      {
+        "Field": "tabPageFloat",
+        "Property": "Text",
+        "Original": "Float"
+      },
+      {
+        "Field": "tabPageFood",
+        "Property": "Text",
+        "Original": "Food"
+      },
+      {
+        "Field": "tabPageHelmet",
+        "Property": "Text",
+        "Original": "Helmet"
+      },
+      {
+        "Field": "tabPageHook",
+        "Property": "Text",
+        "Original": "Hook"
+      },
+      {
+        "Field": "tabPageMask",
+        "Property": "Text",
+        "Original": "Mask"
+      },
+      {
+        "Field": "tabPageMeat",
+        "Property": "Text",
+        "Original": "Meat"
+      },
+      {
+        "Field": "tabPageMount",
+        "Property": "Text",
+        "Original": "Mount"
+      },
+      {
+        "Field": "tabPageNecklace",
+        "Property": "Text",
+        "Original": "Necklace"
+      },
+      {
+        "Field": "tabPageNothing",
+        "Property": "Text",
+        "Original": "Nothing"
+      },
+      {
+        "Field": "tabPageOre",
+        "Property": "Text",
+        "Original": "Ore"
+      },
+      {
+        "Field": "tabPagePotion",
+        "Property": "Text",
+        "Original": "Potion"
+      },
+      {
+        "Field": "tabPageReel",
+        "Property": "Text",
+        "Original": "Reel"
+      },
+      {
+        "Field": "tabPageReins",
+        "Property": "Text",
+        "Original": "Reins"
+      },
+      {
+        "Field": "tabPageRibbon",
+        "Property": "Text",
+        "Original": "Ribbon"
+      },
+      {
+        "Field": "tabPageRing",
+        "Property": "Text",
+        "Original": "Ring"
+      },
+      {
+        "Field": "tabPageSaddle",
+        "Property": "Text",
+        "Original": "Saddle"
+      },
+      {
+        "Field": "tabPageScript",
+        "Property": "Text",
+        "Original": "Script"
+      },
+      {
+        "Field": "tabPageScroll",
+        "Property": "Text",
+        "Original": "Scroll"
+      },
+      {
+        "Field": "tabPageStone",
+        "Property": "Text",
+        "Original": "Stone"
+      },
+      {
+        "Field": "tabPageTorch",
+        "Property": "Text",
+        "Original": "Torch"
+      },
+      {
+        "Field": "tabPageWeapon",
+        "Property": "Text",
+        "Original": "Weapon"
+      },
+      {
+        "Field": "tabPageAwakening",
+        "Property": "Text",
+        "Original": "Awakening"
+      },
+      {
+        "Field": "tabPagePets",
+        "Property": "Text",
+        "Original": "Pets"
+      },
+      {
+        "Field": "tabPageTransform",
+        "Property": "Text",
+        "Original": "Transform"
+      },
+      {
+        "Field": "labelItemOdds",
+        "Property": "Text",
+        "Original": "Odds: 1 /"
+      },
+      {
+        "Field": "labelGoldOdds",
+        "Property": "Text",
+        "Original": "Odds: 1 /"
+      },
+      {
+        "Field": "groupBoxGold",
+        "Property": "Text",
+        "Original": "Gold Settings"
+      },
+      {
+        "Field": "groupBoxItem",
+        "Property": "Text",
+        "Original": "Item Settings"
+      },
+      {
+        "Field": "QuestOnlyCheckBox",
+        "Property": "Text",
+        "Original": "Quest Only"
+      },
+      {
+        "Field": "checkBoxCap",
+        "Property": "Text",
+        "Original": "Set cap to mobs level"
+      },
+      {
+        "Field": "buttonEdit",
+        "Property": "Text",
+        "Original": "Edit Drop File"
+      },
+      {
+        "Field": "buttonAdd",
+        "Property": "Text",
+        "Original": "Add Item"
+      },
+      {
+        "Field": "labelMobLevel",
+        "Property": "Text",
+        "Original": "Currently Editing:"
+      },
+      {
+        "Field": "labelMonsterList",
+        "Property": "Text",
+        "Original": "Monster Count:"
+      }
+    ],
+    "SMain": [
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Logs"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Debug Logs"
+      },
+      {
+        "Field": "tabPage3",
+        "Property": "Text",
+        "Original": "Chat Logs"
+      },
+      {
+        "Field": "groupBox1",
+        "Property": "Text",
+        "Original": "Send Message"
+      },
+      {
+        "Field": "GlobalMessageButton",
+        "Property": "Text",
+        "Original": "Send"
+      },
+      {
+        "Field": "tabPage4",
+        "Property": "Text",
+        "Original": "Players Online"
+      },
+      {
+        "Field": "indexHeader",
+        "Property": "Text",
+        "Original": "Index"
+      },
+      {
+        "Field": "nameHeader",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "levelHeader",
+        "Property": "Text",
+        "Original": "Level"
+      },
+      {
+        "Field": "classHeader",
+        "Property": "Text",
+        "Original": "Class"
+      },
+      {
+        "Field": "genderHeader",
+        "Property": "Text",
+        "Original": "Gender"
+      },
+      {
+        "Field": "tabPage5",
+        "Property": "Text",
+        "Original": "Guilds"
+      },
+      {
+        "Field": "columnHeader1",
+        "Property": "Text",
+        "Original": "Index"
+      },
+      {
+        "Field": "columnHeader2",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "columnHeader3",
+        "Property": "Text",
+        "Original": "Leader"
+      },
+      {
+        "Field": "columnHeader4",
+        "Property": "Text",
+        "Original": "Members"
+      },
+      {
+        "Field": "columnHeader5",
+        "Property": "Text",
+        "Original": "Level"
+      },
+      {
+        "Field": "columnHeader6",
+        "Property": "Text",
+        "Original": "Gold"
+      },
+      {
+        "Field": "columnHeader7",
+        "Property": "Text",
+        "Original": "GT"
+      },
+      {
+        "Field": "PlayersLabel",
+        "Property": "Text",
+        "Original": "Players: 0"
+      },
+      {
+        "Field": "MonsterLabel",
+        "Property": "Text",
+        "Original": "Monsters: 0"
+      },
+      {
+        "Field": "ConnectionsLabel",
+        "Property": "Text",
+        "Original": "Connections: 0"
+      },
+      {
+        "Field": "BlockedIPsLabel",
+        "Property": "Text",
+        "Original": "Blocked IPs: 0"
+      },
+      {
+        "Field": "controlToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Control"
+      },
+      {
+        "Field": "startServerToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Start Server"
+      },
+      {
+        "Field": "stopServerToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Stop Server"
+      },
+      {
+        "Field": "rebootServerToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Reboot Server"
+      },
+      {
+        "Field": "clearBlockedIPsToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Clear Blocked IPs"
+      },
+      {
+        "Field": "closeServerToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Close Server"
+      },
+      {
+        "Field": "reloadToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Reload"
+      },
+      {
+        "Field": "nPCsToolStripMenuItem",
+        "Property": "Text",
+        "Original": "NPCs"
+      },
+      {
+        "Field": "dropsToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Drops"
+      },
+      {
+        "Field": "lineMessageToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Line Message"
+      },
+      {
+        "Field": "accountToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Account"
+      },
+      {
+        "Field": "accountsToolStripMenuItem1",
+        "Property": "Text",
+        "Original": "Accounts"
+      },
+      {
+        "Field": "marketToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Market"
+      },
+      {
+        "Field": "namelistsToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Namelists"
+      },
+      {
+        "Field": "databaseFormsToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Database"
+      },
+      {
+        "Field": "mapInfoToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Map"
+      },
+      {
+        "Field": "itemInfoToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Item (OLD- HIDDEN)"
+      },
+      {
+        "Field": "monsterInfoToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Monster(OLD - HIDDEN)"
+      },
+      {
+        "Field": "itemNEWToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Item"
+      },
+      {
+        "Field": "monsterExperimentalToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Monster"
+      },
+      {
+        "Field": "questInfoToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Quest"
+      },
+      {
+        "Field": "magicInfoToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Magic"
+      },
+      {
+        "Field": "gameshopToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Gameshop"
+      },
+      {
+        "Field": "recipeToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Recipe"
+      },
+      {
+        "Field": "configToolStripMenuItem1",
+        "Property": "Text",
+        "Original": "Config"
+      },
+      {
+        "Field": "serverToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Server"
+      },
+      {
+        "Field": "balanceToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Balance"
+      },
+      {
+        "Field": "systemToolStripMenuItem",
+        "Property": "Text",
+        "Original": "System"
+      },
+      {
+        "Field": "dragonSystemToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Dragon"
+      },
+      {
+        "Field": "miningToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Mining"
+      },
+      {
+        "Field": "guildsToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Guilds"
+      },
+      {
+        "Field": "fishingToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Fishing"
+      },
+      {
+        "Field": "mailToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Mail"
+      },
+      {
+        "Field": "goodsToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Goods"
+      },
+      {
+        "Field": "refiningToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Refining"
+      },
+      {
+        "Field": "relationshipToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Relationship"
+      },
+      {
+        "Field": "mentorToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Mentor"
+      },
+      {
+        "Field": "gemToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Gem"
+      },
+      {
+        "Field": "conquestToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Conquest"
+      },
+      {
+        "Field": "respawnsToolStripMenuItem",
+        "Property": "Text",
+        "Original": "SpawnTick"
+      },
+      {
+        "Field": "heroesToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Heroes"
+      },
+      {
+        "Field": "monsterTunerToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Monster Tuner"
+      },
+      {
+        "Field": "dropBuilderToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Drop Builder"
+      },
+      {
+        "Field": "CharacterToolStripMenuItem",
+        "Property": "Text",
+        "Original": "Characters"
+      },
+      {
+        "Field": "UpTimeLabel",
+        "Property": "Text",
+        "Original": "Uptime:"
+      },
+      {
+        "Field": "mapHeader",
+        "Property": "Text",
+        "Original": "Current Map"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Legend of Mir 2 Server"
+      },
+      {
+        "Field": "CycleDelayLabel",
+        "Property": "Text",
+        "Original": "CycleDelay: 0"
+      },
+      {
+        "Field": "nPCInfoToolStripMenuItem",
+        "Property": "Text",
+        "Original": "NPC"
+      }
+    ],
+    "ConquestInfoForm": [
+      {
+        "Field": "Info_tab",
+        "Property": "Text",
+        "Original": "Info"
+      },
+      {
+        "Field": "label34",
+        "Property": "Text",
+        "Original": "War Mode"
+      },
+      {
+        "Field": "label33",
+        "Property": "Text",
+        "Original": "Start Type"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Index:"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "Maps_tab",
+        "Property": "Text",
+        "Original": "Maps"
+      },
+      {
+        "Field": "FullMap_checkbox",
+        "Property": "Text",
+        "Original": "Full Map"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Size"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Extra Maps (Shops, Etc)"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Conquest Map"
+      },
+      {
+        "Field": "Times_tab",
+        "Property": "Text",
+        "Original": "Times"
+      },
+      {
+        "Field": "label32",
+        "Property": "Text",
+        "Original": "Length"
+      },
+      {
+        "Field": "WarTimes_gb",
+        "Property": "Text",
+        "Original": "War Days"
+      },
+      {
+        "Field": "Sat_checkbox",
+        "Property": "Text",
+        "Original": "Saturday"
+      },
+      {
+        "Field": "Sun_checkbox",
+        "Property": "Text",
+        "Original": "Sunday"
+      },
+      {
+        "Field": "Fri_checkbox",
+        "Property": "Text",
+        "Original": "Friday"
+      },
+      {
+        "Field": "Thu_checkbox",
+        "Property": "Text",
+        "Original": "Thursday"
+      },
+      {
+        "Field": "Tue_checkbox",
+        "Property": "Text",
+        "Original": "Tuesday"
+      },
+      {
+        "Field": "Wed_checkbox",
+        "Property": "Text",
+        "Original": "Wednesday"
+      },
+      {
+        "Field": "Mon_checkbox",
+        "Property": "Text",
+        "Original": "Monday"
+      },
+      {
+        "Field": "label31",
+        "Property": "Text",
+        "Original": "Start Hour"
+      },
+      {
+        "Field": "label35",
+        "Property": "Text",
+        "Original": "(minutes)"
+      },
+      {
+        "Field": "games_tab",
+        "Property": "Text",
+        "Original": "Games"
+      },
+      {
+        "Field": "palace_tab",
+        "Property": "Text",
+        "Original": "Palace"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Palace Map"
+      },
+      {
+        "Field": "king_tab",
+        "Property": "Text",
+        "Original": "King"
+      },
+      {
+        "Field": "Objective_gb",
+        "Property": "Text",
+        "Original": "Objective"
+      },
+      {
+        "Field": "label28",
+        "Property": "Text",
+        "Original": "Size"
+      },
+      {
+        "Field": "control_tab",
+        "Property": "Text",
+        "Original": "Control"
+      },
+      {
+        "Field": "Control_gb",
+        "Property": "Text",
+        "Original": "Edit"
+      },
+      {
+        "Field": "label44",
+        "Property": "Text",
+        "Original": "Filename"
+      },
+      {
+        "Field": "label48",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "label49",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "Guards_tab",
+        "Property": "Text",
+        "Original": "Archers"
+      },
+      {
+        "Field": "Archer_gb",
+        "Property": "Text",
+        "Original": "Edit"
+      },
+      {
+        "Field": "label23",
+        "Property": "Text",
+        "Original": "Recruit Cost"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "Mob"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "Gates_tab",
+        "Property": "Text",
+        "Original": "Gates"
+      },
+      {
+        "Field": "Gates_gb",
+        "Property": "Text",
+        "Original": "Edit"
+      },
+      {
+        "Field": "label24",
+        "Property": "Text",
+        "Original": "Recruit Cost"
+      },
+      {
+        "Field": "label25",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "Mob"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "Walls_tab",
+        "Property": "Text",
+        "Original": "Walls"
+      },
+      {
+        "Field": "Walls_gb",
+        "Property": "Text",
+        "Original": "Edit"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Recruit Cost"
+      },
+      {
+        "Field": "label27",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Mob"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "Siege_tab",
+        "Property": "Text",
+        "Original": "Siege"
+      },
+      {
+        "Field": "Siege_gb",
+        "Property": "Text",
+        "Original": "Edit"
+      },
+      {
+        "Field": "label36",
+        "Property": "Text",
+        "Original": "Recruit Cost"
+      },
+      {
+        "Field": "label37",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "label38",
+        "Property": "Text",
+        "Original": "Mob"
+      },
+      {
+        "Field": "label39",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "flags_tab",
+        "Property": "Text",
+        "Original": "Flags"
+      },
+      {
+        "Field": "Flag_gb",
+        "Property": "Text",
+        "Original": "Edit"
+      },
+      {
+        "Field": "label42",
+        "Property": "Text",
+        "Original": "Filename"
+      },
+      {
+        "Field": "label43",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "label45",
+        "Property": "Text",
+        "Original": "Location"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Conquest Config"
+      }
+    ],
+    "DragonInfoForm": [
+      {
+        "Field": "EnableDragonCheckBox",
+        "Property": "Text",
+        "Original": "Enable Dragon"
+      },
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Config"
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Map File Name:"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "Bottom:"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Top:"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Drop Area:"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Experience:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Level:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Body Name:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Monster Name:"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Exps"
+      },
+      {
+        "Field": "label23",
+        "Property": "Text",
+        "Original": "Level 12"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Level 1"
+      },
+      {
+        "Field": "label22",
+        "Property": "Text",
+        "Original": "Level 6"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "Level 5"
+      },
+      {
+        "Field": "label24",
+        "Property": "Text",
+        "Original": "Level 11"
+      },
+      {
+        "Field": "label28",
+        "Property": "Text",
+        "Original": "Level 7"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "Level 4"
+      },
+      {
+        "Field": "label25",
+        "Property": "Text",
+        "Original": "Level 10"
+      },
+      {
+        "Field": "label27",
+        "Property": "Text",
+        "Original": "Level 8"
+      },
+      {
+        "Field": "label18",
+        "Property": "Text",
+        "Original": "Level 2"
+      },
+      {
+        "Field": "label19",
+        "Property": "Text",
+        "Original": "Level 3"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Level 9"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "DragonInfoForm"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "#exp"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "#level"
+      }
+    ],
+    "GuildInfoForm": [
+      {
+        "Field": "label82",
+        "Property": "Text",
+        "Original": "Exp Rate:"
+      },
+      {
+        "Field": "label81",
+        "Property": "Text",
+        "Original": "Points / level:"
+      },
+      {
+        "Field": "label80",
+        "Property": "Text",
+        "Original": "Min Owner Level:"
+      },
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Creation"
+      },
+      {
+        "Field": "groupBox10",
+        "Property": "Text",
+        "Original": "Creation"
+      },
+      {
+        "Field": "label94",
+        "Property": "Text",
+        "Original": "(Gold = blank):"
+      },
+      {
+        "Field": "label93",
+        "Property": "Text",
+        "Original": "Amount:"
+      },
+      {
+        "Field": "label92",
+        "Property": "Text",
+        "Original": "Item Name:"
+      },
+      {
+        "Field": "label86",
+        "Property": "Text",
+        "Original": "Guild Creation Requirements:"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Levels"
+      },
+      {
+        "Field": "groupBox9",
+        "Property": "Text",
+        "Original": "Levelup"
+      },
+      {
+        "Field": "label84",
+        "Property": "Text",
+        "Original": "Exp to lvlup:"
+      },
+      {
+        "Field": "label85",
+        "Property": "Text",
+        "Original": "Membercap:"
+      },
+      {
+        "Field": "label83",
+        "Property": "Text",
+        "Original": "Guild level:"
+      },
+      {
+        "Field": "tabPage3",
+        "Property": "Text",
+        "Original": "Buffs"
+      },
+      {
+        "Field": "NewbieGuildBuffEnabledcheckBox",
+        "Property": "Text",
+        "Original": "Enable NewbieGuild Exp Buff:"
+      },
+      {
+        "Field": "label28",
+        "Property": "Text",
+        "Original": "Icon"
+      },
+      {
+        "Field": "groupBox2",
+        "Property": "Text",
+        "Original": "Available Buffs"
+      },
+      {
+        "Field": "label27",
+        "Property": "Text",
+        "Original": "Gold Rate %:"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Drop Rate %:"
+      },
+      {
+        "Field": "label25",
+        "Property": "Text",
+        "Original": "Skill Rate X:"
+      },
+      {
+        "Field": "label24",
+        "Property": "Text",
+        "Original": "Craft Rate %:"
+      },
+      {
+        "Field": "label23",
+        "Property": "Text",
+        "Original": "Exp Rate %:"
+      },
+      {
+        "Field": "label22",
+        "Property": "Text",
+        "Original": "Fishing Rate %:"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "Gem Rate %:"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "Mine Rate %:"
+      },
+      {
+        "Field": "label19",
+        "Property": "Text",
+        "Original": "Mp Regen:"
+      },
+      {
+        "Field": "label18",
+        "Property": "Text",
+        "Original": "Hp Regen:"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "MaxMp:"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "MaxHp:"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Attack:"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "SC:"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "MC:"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "DC:"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "MAC:"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "AC:"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "Activation Cost:"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Time Limit:"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Points Required:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "GuildLevelRequirement:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Name:"
+      },
+      {
+        "Field": "BufflblIndex",
+        "Property": "Text",
+        "Original": "Index:     0"
+      },
+      {
+        "Field": "BuffDelete",
+        "Property": "Text",
+        "Original": "Delete"
+      },
+      {
+        "Field": "BuffAdd",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "tabPage4",
+        "Property": "Text",
+        "Original": "Wars"
+      },
+      {
+        "Field": "groupBox1",
+        "Property": "Text",
+        "Original": "Wars"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Gold"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Minutes"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Cost : "
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Length : "
+      },
+      {
+        "Field": "tabPage5",
+        "Property": "Text",
+        "Original": "GTs"
+      },
+      {
+        "Field": "label32",
+        "Property": "Text",
+        "Original": "Ownership Duration:"
+      },
+      {
+        "Field": "label31",
+        "Property": "Text",
+        "Original": "Extend Price:"
+      },
+      {
+        "Field": "label30",
+        "Property": "Text",
+        "Original": "Price:"
+      }
+    ],
+    "GuildItemForm": [
+      {
+        "Field": "PlaceHeader",
+        "Property": "Text",
+        "Original": "Stored By"
+      },
+      {
+        "Field": "nameHeader",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "countHeader",
+        "Property": "Text",
+        "Original": "Count"
+      },
+      {
+        "Field": "DuraHeader",
+        "Property": "Text",
+        "Original": "Dura"
+      },
+      {
+        "Field": "Members",
+        "Property": "Text",
+        "Original": "Members"
+      },
+      {
+        "Field": "Rank",
+        "Property": "Text",
+        "Original": "Ranks"
+      },
+      {
+        "Field": "DeleteButton",
+        "Property": "Text",
+        "Original": "Delete Member"
+      },
+      {
+        "Field": "MemberCountLabel",
+        "Property": "Text",
+        "Original": "Members:"
+      },
+      {
+        "Field": "BuffID",
+        "Property": "Text",
+        "Original": "ID"
+      },
+      {
+        "Field": "BuffName",
+        "Property": "Text",
+        "Original": "Name"
+      },
+      {
+        "Field": "BuffActivity",
+        "Property": "Text",
+        "Original": "Status"
+      },
+      {
+        "Field": "BuffTime",
+        "Property": "Text",
+        "Original": "Duration (Mins)"
+      },
+      {
+        "Field": "GuildNoticeGroupBox",
+        "Property": "Text",
+        "Original": "Notice"
+      },
+      {
+        "Field": "RefreshNoticeButton",
+        "Property": "Text",
+        "Original": "Update Notice"
+      },
+      {
+        "Field": "GuildStorageGroupBox",
+        "Property": "Text",
+        "Original": "Storage"
+      },
+      {
+        "Field": "GuildMembersGroupBox",
+        "Property": "Text",
+        "Original": "Members/Ranks"
+      },
+      {
+        "Field": "GuildRank",
+        "Property": "Text",
+        "Original": "Guild Rank"
+      },
+      {
+        "Field": "GuildEXPLabel",
+        "Property": "Text",
+        "Original": "EXP:"
+      },
+      {
+        "Field": "GuildBuffsGroupBox",
+        "Property": "Text",
+        "Original": "Buffs"
+      },
+      {
+        "Field": "GuildPointsLabel",
+        "Property": "Text",
+        "Original": "Points:"
+      },
+      {
+        "Field": "SendGuildMessageButton",
+        "Property": "Text",
+        "Original": "Send"
+      },
+      {
+        "Field": "GuildChatGroupBox",
+        "Property": "Text",
+        "Original": "Guild Chat"
+      },
+      {
+        "Field": "indexHeader",
+        "Property": "Text",
+        "Original": "UID"
+      }
+    ],
+    "MiningInfoForm": [
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Stats"
+      },
+      {
+        "Field": "groupBox7",
+        "Property": "Text",
+        "Original": "Mine Base Stat"
+      },
+      {
+        "Field": "label79",
+        "Property": "Text",
+        "Original": "Name:"
+      },
+      {
+        "Field": "label70",
+        "Property": "Text",
+        "Original": "Slots:"
+      },
+      {
+        "Field": "label69",
+        "Property": "Text",
+        "Original": "DropRate:"
+      },
+      {
+        "Field": "label68",
+        "Property": "Text",
+        "Original": "HitRate:"
+      },
+      {
+        "Field": "label67",
+        "Property": "Text",
+        "Original": "Attempts/regen:"
+      },
+      {
+        "Field": "label66",
+        "Property": "Text",
+        "Original": "(minutes)"
+      },
+      {
+        "Field": "label65",
+        "Property": "Text",
+        "Original": "Regen delay:"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Drops"
+      },
+      {
+        "Field": "label78",
+        "Property": "Text",
+        "Original": "Drops:"
+      },
+      {
+        "Field": "label77",
+        "Property": "Text",
+        "Original": "Maximum Bonus"
+      },
+      {
+        "Field": "label76",
+        "Property": "Text",
+        "Original": "Bonus Chance"
+      },
+      {
+        "Field": "label75",
+        "Property": "Text",
+        "Original": "Maximum Quality"
+      },
+      {
+        "Field": "label74",
+        "Property": "Text",
+        "Original": "Minimum Quality"
+      },
+      {
+        "Field": "label73",
+        "Property": "Text",
+        "Original": "Max Slot:"
+      },
+      {
+        "Field": "label72",
+        "Property": "Text",
+        "Original": "Min Slot:"
+      },
+      {
+        "Field": "label71",
+        "Property": "Text",
+        "Original": "ItemName:"
+      },
+      {
+        "Field": "label64",
+        "Property": "Text",
+        "Original": "Mine Index:"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "MiningInfoForm"
+      }
+    ],
+    "MonsterTunerForm": [
+      {
+        "Field": "updateButton",
+        "Property": "Text",
+        "Original": "Update"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Cool Eye:"
+      },
+      {
+        "Field": "label33",
+        "Property": "Text",
+        "Original": "View Range:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Move Speed:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Attack Speed:"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Level:"
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Effect:"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Agility:"
+      },
+      {
+        "Field": "label27",
+        "Property": "Text",
+        "Original": "Accuracy:"
+      },
+      {
+        "Field": "label25",
+        "Property": "Text",
+        "Original": "HP:"
+      },
+      {
+        "Field": "label22",
+        "Property": "Text",
+        "Original": "Max SC:"
+      },
+      {
+        "Field": "label23",
+        "Property": "Text",
+        "Original": "Min SC:"
+      },
+      {
+        "Field": "label18",
+        "Property": "Text",
+        "Original": "Max MC:"
+      },
+      {
+        "Field": "label19",
+        "Property": "Text",
+        "Original": "Min MC:"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "Max DC:"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "Min DC:"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "Max MAC:"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Min MAC:"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Max AC:"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Min AC:"
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Monster Name:"
+      },
+      {
+        "Field": "SaveButton",
+        "Property": "Text",
+        "Original": "Save To DB"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Monster Tuner"
+      }
+    ],
+    "SystemInfoForm": [
+      {
+        "Field": "tabPage1",
+        "Property": "Text",
+        "Original": "Fishing"
+      },
+      {
+        "Field": "groupBox1",
+        "Property": "Text",
+        "Original": "Monster"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "Mob Spawn : "
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Mob Spawn Chance % : "
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Success Rate Multiplier : "
+      },
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Delay / ms : "
+      },
+      {
+        "Field": "label2",
+        "Property": "Text",
+        "Original": "Success Rate Start % : "
+      },
+      {
+        "Field": "label1",
+        "Property": "Text",
+        "Original": "Attempts / round : "
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Mail"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Insurance % Per Item"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Cost Per 1k"
+      },
+      {
+        "Field": "MailFreeWithStampCheckbox",
+        "Property": "Text",
+        "Original": "Send Mail Free with stamp"
+      },
+      {
+        "Field": "groupBox2",
+        "Property": "Text",
+        "Original": "Auto Send"
+      },
+      {
+        "Field": "MailAutoSendItemsCheckbox",
+        "Property": "Text",
+        "Original": "Items"
+      },
+      {
+        "Field": "MailAutoSendGoldCheckbox",
+        "Property": "Text",
+        "Original": "Gold"
+      },
+      {
+        "Field": "tabPage3",
+        "Property": "Text",
+        "Original": "Goods"
+      },
+      {
+        "Field": "label11",
+        "Property": "Text",
+        "Original": "Max Buy Back Stored"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "Buy Back Time / Mins"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "Max Goods Stored"
+      },
+      {
+        "Field": "GoodsOnCheckBox",
+        "Property": "Text",
+        "Original": "Goods Resold"
+      },
+      {
+        "Field": "tabPage4",
+        "Property": "Text",
+        "Original": "Refining"
+      },
+      {
+        "Field": "label23",
+        "Property": "Text",
+        "Original": "Ore Name"
+      },
+      {
+        "Field": "label22",
+        "Property": "Text",
+        "Original": "Refine Cost"
+      },
+      {
+        "Field": "label21",
+        "Property": "Text",
+        "Original": "Item Diminishing Returns"
+      },
+      {
+        "Field": "label20",
+        "Property": "Text",
+        "Original": "Weapon Diminishing Returns"
+      },
+      {
+        "Field": "label19",
+        "Property": "Text",
+        "Original": "Crit Increase Multiplier"
+      },
+      {
+        "Field": "label18",
+        "Property": "Text",
+        "Original": "Critical Chance (%)"
+      },
+      {
+        "Field": "label17",
+        "Property": "Text",
+        "Original": "Normal Stat Increase"
+      },
+      {
+        "Field": "label16",
+        "Property": "Text",
+        "Original": "Refine Time (Minutes)"
+      },
+      {
+        "Field": "label15",
+        "Property": "Text",
+        "Original": "Base Success Chance (%)"
+      },
+      {
+        "Field": "WeaponOnly_checkbox",
+        "Property": "Text",
+        "Original": "Only Weapon Refining"
+      },
+      {
+        "Field": "tabPage5",
+        "Property": "Text",
+        "Original": "Relationship"
+      },
+      {
+        "Field": "label24",
+        "Property": "Text",
+        "Original": "Replace Ring Cost"
+      },
+      {
+        "Field": "label14",
+        "Property": "Text",
+        "Original": "Marriage Required Level"
+      },
+      {
+        "Field": "label12",
+        "Property": "Text",
+        "Original": "Marriage Cooldown (Days)"
+      },
+      {
+        "Field": "label13",
+        "Property": "Text",
+        "Original": "Bonus % Experience in Group"
+      },
+      {
+        "Field": "LoverRecall_checkbox",
+        "Property": "Text",
+        "Original": "Recall with Wedding Ring"
+      },
+      {
+        "Field": "tabPage6",
+        "Property": "Text",
+        "Original": "Mentor"
+      },
+      {
+        "Field": "label29",
+        "Property": "Text",
+        "Original": "EXP to Mentor at End (%)"
+      },
+      {
+        "Field": "label25",
+        "Property": "Text",
+        "Original": "Mentee EXP Boost (With Mentor)"
+      },
+      {
+        "Field": "label26",
+        "Property": "Text",
+        "Original": "Mentor Damage Boost (With Mentee)"
+      },
+      {
+        "Field": "label27",
+        "Property": "Text",
+        "Original": "Mentor Length (Days)"
+      },
+      {
+        "Field": "label28",
+        "Property": "Text",
+        "Original": "Mentor Level Gap"
+      },
+      {
+        "Field": "MenteeSkillBoost_checkbox",
+        "Property": "Text",
+        "Original": "Mentee 2x Skill Speed (with Mentor)"
+      },
+      {
+        "Field": "tabPage7",
+        "Property": "Text",
+        "Original": "Gem"
+      },
+      {
+        "Field": "GemStatCheckBox",
+        "Property": "Text",
+        "Original": "Gem Stat Independent"
+      },
+      {
+        "Field": "tabPage8",
+        "Property": "Text",
+        "Original": "SpawnTick"
+      },
+      {
+        "Field": "lbltickmins",
+        "Property": "Text",
+        "Original": "in minutes"
+      },
+      {
+        "Field": "label32",
+        "Property": "Text",
+        "Original": "Default tickspeed:"
+      },
+      {
+        "Field": "label31",
+        "Property": "Text",
+        "Original": "Spawntick speed:"
+      },
+      {
+        "Field": "label30",
+        "Property": "Text",
+        "Original": "Users online:"
+      },
+      {
+        "Field": "btnSpawnTickRemove",
+        "Property": "Text",
+        "Original": "Remove"
+      },
+      {
+        "Field": "btnSpawnTickAdd",
+        "Property": "Text",
+        "Original": "Add"
+      },
+      {
+        "Field": "tabPage9",
+        "Property": "Text",
+        "Original": "Heroes"
+      },
+      {
+        "Field": "groupBox6",
+        "Property": "Text",
+        "Original": "Hero Seal Item"
+      },
+      {
+        "Field": "groupBox5",
+        "Property": "Text",
+        "Original": "NPC Commands"
+      },
+      {
+        "Field": "label40",
+        "Property": "Text",
+        "Original": "@SEALHERO - Store current hero in a Hero Seal Item."
+      },
+      {
+        "Field": "label39",
+        "Property": "Text",
+        "Original": "@MANAGEHERO - Open the hero management dialog."
+      },
+      {
+        "Field": "label38",
+        "Property": "Text",
+        "Original": "@REVIVEHERO - Revive the currently selected hero."
+      },
+      {
+        "Field": "label37",
+        "Property": "Text",
+        "Original": "@DELETEHERO - Delete the currently selected hero."
+      },
+      {
+        "Field": "label36",
+        "Property": "Text",
+        "Original": "@ADDHERO - Add a new hero companion to the player."
+      },
+      {
+        "Field": "groupBox4",
+        "Property": "Text",
+        "Original": "Settings"
+      },
+      {
+        "Field": "label35",
+        "Property": "Text",
+        "Original": "Maximum Heroes Per Player"
+      },
+      {
+        "Field": "label34",
+        "Property": "Text",
+        "Original": "Maximum Times a Hero can be Sealed"
+      },
+      {
+        "Field": "label33",
+        "Property": "Text",
+        "Original": "Minimum Player Level for Hero"
+      },
+      {
+        "Field": "groupBox3",
+        "Property": "Text",
+        "Original": "Hero Creation"
+      },
+      {
+        "Field": "AllowArcherHero_checkBox",
+        "Property": "Text",
+        "Original": "Allow Archer Hero"
+      },
+      {
+        "Field": "AllowAssassinHero_checkBox",
+        "Property": "Text",
+        "Original": "Allow Assassin Hero"
+      },
+      {
+        "Field": "AllowTaoistHero_checkBox",
+        "Property": "Text",
+        "Original": "Allow Taoist Hero"
+      },
+      {
+        "Field": "AllowWizardHero_checkBox",
+        "Property": "Text",
+        "Original": "Allow Wizard Hero"
+      },
+      {
+        "Field": "AllowWarriorHero_checkBox",
+        "Property": "Text",
+        "Original": "Allow Warrior Hero"
+      },
+      {
+        "Field": "AllowNewHero_checkBox",
+        "Property": "Text",
+        "Original": "Allow Creation of New Heroes"
+      }
+    ],
+    "MiningDetailForm": [
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Range:"
+      },
+      {
+        "Field": "DoneButton",
+        "Property": "Text",
+        "Original": "Done"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Mining"
+      }
+    ],
+    "RespawnsDetailForm": [
+      {
+        "Field": "label3",
+        "Property": "Text",
+        "Original": "Spread:"
+      },
+      {
+        "Field": "DoneButton",
+        "Property": "Text",
+        "Original": "Done"
+      },
+      {
+        "Field": "label4",
+        "Property": "Text",
+        "Original": "Delay:"
+      },
+      {
+        "Field": "label5",
+        "Property": "Text",
+        "Original": "Count:"
+      },
+      {
+        "Field": "label6",
+        "Property": "Text",
+        "Original": "(mins)"
+      },
+      {
+        "Field": "label7",
+        "Property": "Text",
+        "Original": "Route:"
+      },
+      {
+        "Field": "label8",
+        "Property": "Text",
+        "Original": "Dir:"
+      },
+      {
+        "Field": "label9",
+        "Property": "Text",
+        "Original": "RDelay:"
+      },
+      {
+        "Field": "label10",
+        "Property": "Text",
+        "Original": "(mins)"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Respawns"
+      }
+    ],
+    "MineEntry": [
+      {
+        "Field": "Details",
+        "Property": "Text",
+        "Original": "Details"
+      }
+    ],
+    "RespawnEntry": [],
+    "VForm": [
+      {
+        "Field": "EndFocus",
+        "Property": "Text",
+        "Original": "End Focus"
+      },
+      {
+        "Field": "SelectButton",
+        "Property": "Text",
+        "Original": "Select Region"
+      },
+      {
+        "Field": "AddButton",
+        "Property": "Text",
+        "Original": "Add Region"
+      },
+      {
+        "Field": "MoveButton",
+        "Property": "Text",
+        "Original": "Move Region"
+      },
+      {
+        "Field": "ResizeButton",
+        "Property": "Text",
+        "Original": "Resize Region"
+      },
+      {
+        "Field": "tabPage2",
+        "Property": "Text",
+        "Original": "Respawns"
+      },
+      {
+        "Field": "RespawnsRemoveSelected",
+        "Property": "Text",
+        "Original": "Remove Selected"
+      },
+      {
+        "Field": "ResapwnsHideRegion",
+        "Property": "Text",
+        "Original": "Hide Region"
+      },
+      {
+        "Field": "ResapwnsShowRegion",
+        "Property": "Text",
+        "Original": "Show Region"
+      },
+      {
+        "Field": "ResapwnsFocusRegion",
+        "Property": "Text",
+        "Original": "Focus Region"
+      },
+      {
+        "Field": "RespawnsSelectAll",
+        "Property": "Text",
+        "Original": "Select All"
+      },
+      {
+        "Field": "RespawnsSelectNone",
+        "Property": "Text",
+        "Original": "Select None"
+      },
+      {
+        "Field": "RespawnsInvertSelection",
+        "Property": "Text",
+        "Original": "Invert Selection"
+      },
+      {
+        "Field": "tabPage4",
+        "Property": "Text",
+        "Original": "Mining"
+      },
+      {
+        "Field": "MiningSelectAll",
+        "Property": "Text",
+        "Original": "Select All"
+      },
+      {
+        "Field": "MiningSelectNone",
+        "Property": "Text",
+        "Original": "Select None"
+      },
+      {
+        "Field": "MiningInvertSelection",
+        "Property": "Text",
+        "Original": "Invert Selection"
+      },
+      {
+        "Field": "MiningRemoveSelected",
+        "Property": "Text",
+        "Original": "Remove Selected"
+      },
+      {
+        "Field": "MiningHideRegion",
+        "Property": "Text",
+        "Original": "Hide Region"
+      },
+      {
+        "Field": "MiningShowRegion",
+        "Property": "Text",
+        "Original": "Show Region"
+      },
+      {
+        "Field": "MiningFocusRegion",
+        "Property": "Text",
+        "Original": "Focus Region"
+      },
+      {
+        "Field": "MapDetailsLabel",
+        "Property": "Text",
+        "Original": "Map Name: {0}   Width: {1}   Height: {2}"
+      },
+      {
+        "Field": "@root",
+        "Property": "Text",
+        "Original": "Visualizer"
+      }
+    ]
+  }
+}
