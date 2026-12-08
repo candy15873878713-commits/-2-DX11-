@@ -166,7 +166,7 @@ namespace Client.MirGraphics
                 RadarTexture = new Texture(2, 2, false);
 
                 DataRectangle stream = RadarTexture.LockRectangle(0, LockFlags.Discard);
-                using (Bitmap image = new Bitmap(2, 2, 8, PixelFormat.Format32bppArgb, stream.Data.DataPointer))
+                using (Bitmap image = new Bitmap(2, 2, stream.Pitch, PixelFormat.Format32bppArgb, stream.Data.DataPointer))
                 using (Graphics graphics = Graphics.FromImage(image))
                     graphics.Clear(Color.White);
                 RadarTexture.UnlockRectangle(0);
@@ -176,7 +176,7 @@ namespace Client.MirGraphics
                 PoisonDotBackground = new Texture(5, 5, false);
 
                 DataRectangle stream = PoisonDotBackground.LockRectangle(0, LockFlags.Discard);
-                using (Bitmap image = new Bitmap(5, 5, 20, PixelFormat.Format32bppArgb, stream.Data.DataPointer))
+                using (Bitmap image = new Bitmap(5, 5, stream.Pitch, PixelFormat.Format32bppArgb, stream.Data.DataPointer))
                 using (Graphics graphics = Graphics.FromImage(image))
                     graphics.Clear(Color.White);
                 PoisonDotBackground.UnlockRectangle(0);
@@ -202,7 +202,7 @@ namespace Client.MirGraphics
                 Texture light = new Texture(width, height, false);
 
                 DataRectangle stream = light.LockRectangle(0, LockFlags.Discard);
-                using (Bitmap image = new Bitmap(width, height, width * 4, PixelFormat.Format32bppArgb, stream.Data.DataPointer))
+                using (Bitmap image = new Bitmap(width, height, stream.Pitch, PixelFormat.Format32bppArgb, stream.Data.DataPointer))
                 {
                     using (Graphics graphics = Graphics.FromImage(image))
                     {
@@ -311,7 +311,15 @@ namespace Client.MirGraphics
         internal static void RestartSprites()
         {
             if (Native != null) Native.Sprites.Blend(Blend.SourceAlpha,Blend.InverseSourceAlpha,1);
-            else { Sprite.End(); Sprite.Begin(SpriteFlags.AlphaBlend); }
+            else
+            {
+                Sprite.Flush();
+                Sprite.End();
+                Sprite.Begin(SpriteFlags.AlphaBlend);
+                // D3DX Sprite 保存/恢复状态可能改变绘制目标；重新绑定实际目标。
+                Device.SetRenderTarget(0,CurrentSurface.Legacy);
+            }
+            Blending=false; BlendingRate=1; BlendingMode=BlendMode.NORMAL; Opacity=1;
         }
 
         internal static Stream Capture()

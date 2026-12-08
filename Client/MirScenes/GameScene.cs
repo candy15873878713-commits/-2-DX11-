@@ -10405,6 +10405,7 @@ namespace Client.MirScenes
         }
         internal void ResetServerWeather() { serverWeather=null; serverAmbient=ambientStart=null; }
         private int lastWeatherMode=-1, lastWeatherIntensity=-1, lastWeatherWind=-1;
+        private long nextWeatherRefresh;
         private Color? lastAmbient;
         public bool FloorValid, LightsValid;
         internal long FloorRedrawCount { get; private set; }
@@ -10533,9 +10534,11 @@ namespace Client.MirScenes
             // 天象随时间变化，即使人物静止也须更新地图纹理。
             int sky = GetWeatherMode();
             var ambient=GetWeatherAmbient();
+            // 静止时仅因天气造成的地图重绘最多约30次/秒；角色移动、战斗等仍按原逻辑刷新。
+            bool weatherTick=(sky>1 && Settings.WeatherIntensity>0 || XianWeatherEffects.TransitionActive) && CMain.Time>=nextWeatherRefresh;
+            if(weatherTick) nextWeatherRefresh=CMain.Time+33;
             if (sky != lastWeatherMode || Settings.WeatherIntensity != lastWeatherIntensity ||
-                Settings.WeatherWind != lastWeatherWind || ambient != lastAmbient || (sky > 1 && Settings.WeatherIntensity > 0) ||
-                XianWeatherEffects.TransitionActive)
+                Settings.WeatherWind != lastWeatherWind || ambient != lastAmbient || weatherTick)
                 TextureValid = false;
             lastWeatherMode=sky;
             lastWeatherIntensity=Settings.WeatherIntensity;
@@ -12386,6 +12389,7 @@ namespace Client.MirScenes
         public void UpdateWeather()
         {
             lastWeatherMode=-1;
+            nextWeatherRefresh=0;
             lastAmbient=null;
             TextureValid=false;
             XianWeatherEffects.ClearTransition();

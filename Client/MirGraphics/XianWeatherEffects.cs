@@ -11,6 +11,11 @@ internal static class XianWeatherEffects
     private static int currentMode=1, previousMode=1;
     private static long transitionStart;
     private static float opacity=1;
+    private const int MaxParticles=480;
+    private static readonly double[,] seeds=CreateSeeds();
+    private static float alphaScale;
+    internal static int LastSprites {get;private set;}
+    internal static double LastCpuMilliseconds {get;private set;}
     private static IReadOnlyList<Rectangle> screenRoofs=Array.Empty<Rectangle>();
     internal static void SetRoofs(IReadOnlyList<Rectangle> roofs) => screenRoofs=roofs ?? Array.Empty<Rectangle>();
     private const long FadeMs=1800;
@@ -27,14 +32,16 @@ internal static class XianWeatherEffects
     internal static void DrawScene(int mode)
     {
         // 关闭、室内屏蔽及零强度立即生效；其他天气之间交叉淡入淡出。
+        LastSprites=0; LastCpuMilliseconds=0;
         if(mode<=1 || Settings.WeatherIntensity==0) { ClearTransition(); return; }
+        long tick=System.Diagnostics.Stopwatch.GetTimestamp();
         if(mode!=currentMode) { previousMode=currentMode; currentMode=mode; transitionStart=CMain.Time; }
         float t=Math.Clamp((CMain.Time-transitionStart)/(float)FadeMs,0,1);
         try {
             if(previousMode!=currentMode && t<1) { opacity=1-t; Draw(previousMode); opacity=t; }
             else { previousMode=currentMode; opacity=1; }
             Draw(currentMode);
-        } finally { opacity=1; }
+        } finally { opacity=1; LastCpuMilliseconds=System.Diagnostics.Stopwatch.GetElapsedTime(tick).TotalMilliseconds; }
     }
 
     // 沿用服务端已有地图天气标志，不修改协议；明确的本地预览优先。
@@ -96,7 +103,15 @@ internal static class XianWeatherEffects
     }
 
     private static double Fraction(double value) => value-Math.Floor(value);
-    private static double Seed(int i,int channel) => Fraction(Math.Sin(i*12.9898+channel*78.233)*43758.5453);
+    private static double[,] CreateSeeds()
+    {
+        var table=new double[MaxParticles,6];
+        for(int i=0;i<MaxParticles;i++)
+            for(int channel=1;channel<=5;channel++)
+                table[i,channel]=Fraction(Math.Sin(i*12.9898+channel*78.233)*43758.5453);
+        return table;
+    }
+    private static double Seed(int i,int channel) => seeds[i,channel];
     private static void Sprite(SceneTexture t,double x,double y,Color color)
     {
         // 对程序化降水、花瓣及地面水纹做矩形避雨区域裁剪；不假定建筑贴图的透明轮廓。
@@ -106,7 +121,10 @@ internal static class XianWeatherEffects
             for(int i=0;i<screenRoofs.Count;i++)
                 if(screenRoofs[i].IntersectsWith(bounds)) return;
         }
-        DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),Color.FromArgb((int)(color.A*Math.Clamp(Settings.WeatherIntensity,0,100)/100f*opacity),color));
+        int alpha=(int)(color.A*alphaScale);
+        if(alpha<=0 || x+t.Width<=0 || y+t.Height<=0 || x>=Settings.ScreenWidth || y>=Settings.ScreenHeight) return;
+        DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),Color.FromArgb(alpha,color));
+        LastSprites++;
     }
 
     internal static void Draw(int mode)
@@ -115,7 +133,8 @@ internal static class XianWeatherEffects
         Ensure();
         int w=Settings.ScreenWidth,h=Settings.ScreenHeight;
         double time=CMain.Time/1000.0;
-        int count=Math.Clamp(w*h/12000,40,480);
+        int count=Math.Clamp((int)Math.Min((long)w*h/12000,MaxParticles),40,MaxParticles);
+        alphaScale=Math.Clamp(Settings.WeatherIntensity,0,100)/100f*opacity;
         count=Math.Max(1,count*Math.Clamp(Settings.WeatherIntensity,0,100)/100);
         double wind=Math.Clamp(Settings.WeatherWind,0,100)/30.0;
         bool wasBlend=DXManager.Blending;
@@ -167,19 +186,21 @@ internal static class XianWeatherEffects
                 if(mode is 4 or 8 or 9) x+=Math.Sin(time*.7+a*6.28)*12;
                 double y=Fraction(b+time*dy/(h+t.Height))*(h+t.Height)-t.Height;
                 Sprite(t,x,y,c);
-                // 雨滴下落的同时以柔和短周期显示水纹，不依赖原始天气图集。
-                if ((mode==3 || mode==6) && i%4==0)
+                }
+            // 水纹单独成批绘制，避免雨丝与水纹每四个粒子切换纹理。
+            if(mode==3 || mode==6)
+                for(int i=0;i<count;i+=4)
                 {
+                    double a=Seed(i,1),b=Seed(i,2);
                     double phase=Fraction(time*.8+a);
                     int alpha=(int)(70*Math.Sin(Math.PI*phase));
                     Sprite(ripple,a*w,b*h,Color.FromArgb(alpha,176,214,238));
                 }
-            }
         }
         finally
         {
-            DXManager.SetBlend(wasBlend,wasRate,wasMode);
             DXManager.SetOpacity(wasOpacity);
+            DXManager.SetBlend(wasBlend,wasRate,wasMode);
         }
     }
 }

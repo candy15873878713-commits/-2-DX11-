@@ -61,19 +61,21 @@ internal static class Program
                 begin();
                 for (int n=0;n<512;n++)
                     draw(new Vector3((n*17+i)%1024,(n*23)%768,0));
-                end(); present();
+                end();
+                // Discard 交换链只保证 Present 前的像素有效。
+                if (i==79 && frame!=null)
+                {
+                    using var capture=(Stream)dx.GetMethod("Capture",flags).Invoke(null,null);
+                    using var bitmap=new Bitmap(capture);
+                    if(bitmap.GetPixel(79,0).R<200 || bitmap.GetPixel(0,0).ToArgb()!=Color.DarkSlateBlue.ToArgb())
+                        throw new InvalidOperationException("场景截图与精灵位置不符");
+                }
+                present();
                 if (i>=20) times.Add(Stopwatch.GetElapsedTime(start).TotalMilliseconds);
             }
             string actual = frame?.GetProperty("Name",flags).GetValue(null)?.ToString() ?? "DX9";
             if (!actual.StartsWith(args[1],StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException($"请求 {args[1]}，实际 {actual}");
-            if (frame != null)
-            {
-                using var capture=(Stream)dx.GetMethod("Capture",flags).Invoke(null,null);
-                using var bitmap=new Bitmap(capture);
-                if(bitmap.GetPixel(79,0).R<200 || bitmap.GetPixel(0,0).ToArgb()!=Color.DarkSlateBlue.ToArgb())
-                    throw new InvalidOperationException("场景截图与精灵位置不符");
-            }
             times.Sort();
             Console.WriteLine($"PASS {actual}, {form.ClientSize.Width}x{form.ClientSize.Height}, 60 帧, p50={times[29]:F3} ms, p95={times[56]:F3} ms");
             if(frame!=null && Environment.GetEnvironmentVariable("CRYSTAL_WEATHER_CHECK")=="1")

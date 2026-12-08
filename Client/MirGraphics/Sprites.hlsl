@@ -8,7 +8,7 @@ Texture2D image : register(t0);
 SamplerState nearest : register(s0);
 float4 PS(Pixel p) : SV_Target { float4 c=image.Sample(nearest,p.uv)*p.color; clip(c.a-0.5/255); return c; }
 float4 Grey(Pixel p) : SV_Target {
-    float4 c=image.Sample(nearest,p.uv);
+    float4 c=image.Sample(nearest,p.uv)*p.color;
     clip(c.a-0.5/255);
     return float4(dot(c.rgb,float3(.3,.59,.11)).xxx,c.a);
 }

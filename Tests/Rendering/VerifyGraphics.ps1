@@ -1,5 +1,6 @@
 param([string]$GameDirectory = "")
 $ErrorActionPreference = "Stop"
+if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw "Install .NET 8 SDK first" }
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "../..")).Path
 function Invoke-Dotnet {
     & dotnet @args
@@ -16,6 +17,8 @@ try {
     $env:CRYSTAL_WEATHER_CHECK="1"
     Invoke-Dotnet $Test $Client DX9 Linear 1024 768
     Invoke-Dotnet $Test $Client DX11 Linear 1024 768
+    Invoke-Dotnet $Test $Client DX11 FSR 1920 1080
+    Invoke-Dotnet $Test $Client DX11 CAS 1920 1080
     Invoke-Dotnet $Test $Client --offscreen Warp
     Invoke-Dotnet $Test $Client --weather-audio
     Invoke-Dotnet $Test $Client --weather-profile
@@ -26,6 +29,7 @@ try {
         try {
             Invoke-Dotnet $Test $Client DX9 Linear 1024 768 map 1024
             Invoke-Dotnet $Test $Client DX11 Linear 1024 768 map 1024
+            Invoke-Dotnet $Test $Client DX11 FSR 2560 1440 map 2560
         } finally { Pop-Location }
     }
 } finally { Remove-Item Env:CRYSTAL_WEATHER_CHECK -ErrorAction SilentlyContinue; Pop-Location }
