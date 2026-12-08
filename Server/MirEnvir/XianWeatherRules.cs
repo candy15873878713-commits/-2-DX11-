@@ -1,5 +1,6 @@
 using System.Drawing;
 using System.Text.Json;
+using System.Collections.Concurrent;
 using S=ServerPackets;
 
 namespace Server.MirEnvir
@@ -21,6 +22,17 @@ namespace Server.MirEnvir
             public Dictionary<string,Profile> Maps {get;set;}=new();
         }
         private static readonly Lazy<Config> config=new(Load);
+        private static readonly ConcurrentDictionary<int,int> overrides=new();
+        // GM 临时覆盖仅允许显式启用的地图，重启后恢复自动规则。
+        internal static bool TryOverride(string fileName,int mapIndex,int mode)
+        {
+            var c=config.Value;
+            if(!c.Enabled || !c.Maps.TryGetValue(Path.GetFileNameWithoutExtension(fileName)??"",out var p) || p==null) return false;
+            if(mode==-1) { overrides.TryRemove(mapIndex,out _); return true; }
+            if(mode<1 || mode>9 || (p.Indoor && mode!=1)) return false;
+            overrides[mapIndex]=mode;
+            return true;
+        }
         private static Config Load()
         {
             try
@@ -40,6 +52,7 @@ namespace Server.MirEnvir
             var c=config.Value;
             if(!c.Enabled || !c.Maps.TryGetValue(Path.GetFileNameWithoutExtension(fileName)??"",out var p) || p==null) return false;
             state=Evaluate(p,mapIndex,utc);
+            if(!p.Indoor && overrides.TryGetValue(mapIndex,out int mode)) state.Mode=(byte)mode;
             return true;
         }
         internal static S.XianWeatherState Evaluate(Profile p,int mapIndex,DateTime utc)

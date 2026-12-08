@@ -11,16 +11,18 @@ internal static class XianWeatherEffects
     private static int currentMode=1, previousMode=1;
     private static long transitionStart;
     private static float opacity=1;
+    private static IReadOnlyList<Rectangle> screenRoofs=Array.Empty<Rectangle>();
+    internal static void SetRoofs(IReadOnlyList<Rectangle> roofs) => screenRoofs=roofs ?? Array.Empty<Rectangle>();
     private const long FadeMs=1800;
     internal static bool TransitionActive => currentMode!=previousMode;
     internal static void ClearTransition() { currentMode=previousMode=1; opacity=1; }
     internal static int ResolveForMap(WeatherSetting weather,string fileName,int? serverMode=null)
     {
         int profile=WeatherProfiles.Resolve(fileName,DateTime.UtcNow);
-        if(profile==1 || Settings.XianWeather==1 || serverMode==1) return 1;
+        if(WeatherProfiles.IsIndoor(fileName) || Settings.XianWeather==1 || serverMode==1) return 1;
         if(Settings.XianWeather>1) return Settings.XianWeather; // 明确选择的本地预览
         if(serverMode.HasValue) return serverMode.Value==0 ? Resolve(weather) : serverMode.Value;
-        return profile>1 ? profile : Resolve(weather);
+        return profile>0 ? profile : Resolve(weather);
     }
     internal static void DrawScene(int mode)
     {
@@ -96,7 +98,16 @@ internal static class XianWeatherEffects
     private static double Fraction(double value) => value-Math.Floor(value);
     private static double Seed(int i,int channel) => Fraction(Math.Sin(i*12.9898+channel*78.233)*43758.5453);
     private static void Sprite(SceneTexture t,double x,double y,Color color)
-        => DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),Color.FromArgb((int)(color.A*Math.Clamp(Settings.WeatherIntensity,0,100)/100f*opacity),color));
+    {
+        // 对程序化降水、花瓣及地面水纹做矩形避雨区域裁剪；不假定建筑贴图的透明轮廓。
+        if(t==rain || t==snow || t==petal || t==ripple)
+        {
+            var bounds=new Rectangle((int)Math.Floor(x),(int)Math.Floor(y),t.Width,t.Height);
+            for(int i=0;i<screenRoofs.Count;i++)
+                if(screenRoofs[i].IntersectsWith(bounds)) return;
+        }
+        DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),Color.FromArgb((int)(color.A*Math.Clamp(Settings.WeatherIntensity,0,100)/100f*opacity),color));
+    }
 
     internal static void Draw(int mode)
     {

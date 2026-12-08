@@ -10377,6 +10377,23 @@ namespace Client.MirScenes
             }
         }
         private int GetWeatherMode() => XianWeatherEffects.ResolveForMap(Weather,FileName,serverWeather);
+        private string roofMap;
+        private IReadOnlyList<Rectangle> roofTiles=Array.Empty<Rectangle>();
+        private readonly List<Rectangle> screenRoofs=new();
+        private void DrawXianWeather(int sky)
+        {
+            if(roofMap!=FileName) { roofMap=FileName; roofTiles=WeatherProfiles.Roofs(FileName); }
+            screenRoofs.Clear();
+            foreach(var r in roofTiles)
+            {
+                Point origin=ToMouseLocation(r.Location);
+                var bounds=new Rectangle(origin.X,origin.Y,r.Width*CellWidth,r.Height*CellHeight);
+                if(bounds.IntersectsWith(new Rectangle(0,0,Settings.ScreenWidth,Settings.ScreenHeight))) screenRoofs.Add(bounds);
+            }
+            XianWeatherEffects.SetRoofs(screenRoofs);
+            try { XianWeatherEffects.DrawScene(sky); }
+            finally { XianWeatherEffects.SetRoofs(null); }
+        }
         private Color? GetWeatherAmbient()
         {
             if(!serverWeather.HasValue) return WeatherProfiles.Ambient(FileName,DateTime.UtcNow);
@@ -10387,7 +10404,7 @@ namespace Client.MirScenes
             return Color.FromArgb(Mix(a.R,b.R),Mix(a.G,b.G),Mix(a.B,b.B));
         }
         internal void ResetServerWeather() { serverWeather=null; serverAmbient=ambientStart=null; }
-        private int lastWeatherMode=-1, lastWeatherIntensity=-1;
+        private int lastWeatherMode=-1, lastWeatherIntensity=-1, lastWeatherWind=-1;
         private Color? lastAmbient;
         public bool FloorValid, LightsValid;
         internal long FloorRedrawCount { get; private set; }
@@ -10517,11 +10534,12 @@ namespace Client.MirScenes
             int sky = GetWeatherMode();
             var ambient=GetWeatherAmbient();
             if (sky != lastWeatherMode || Settings.WeatherIntensity != lastWeatherIntensity ||
-                ambient != lastAmbient || (sky > 1 && Settings.WeatherIntensity > 0) ||
+                Settings.WeatherWind != lastWeatherWind || ambient != lastAmbient || (sky > 1 && Settings.WeatherIntensity > 0) ||
                 XianWeatherEffects.TransitionActive)
                 TextureValid = false;
             lastWeatherMode=sky;
             lastWeatherIntensity=Settings.WeatherIntensity;
+            lastWeatherWind=Settings.WeatherWind;
             lastAmbient=ambient;
             SoundManager.SetWeatherAmbience(sky);
             Processdoors();
@@ -10673,7 +10691,7 @@ namespace Client.MirScenes
                 foreach (ParticleEngine engine in GameScene.Scene.ParticleEngines)
                     engine.Draw();
             }
-            XianWeatherEffects.DrawScene(sky);
+            DrawXianWeather(sky);
 
             //Render Death, 
 

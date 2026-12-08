@@ -2573,6 +2573,26 @@ namespace Client.MirScenes.Dialogs
                 PressedIndex = 362,
             };
             CloseButton.Click += (o, e) => Hide();
+            // 保留原面板，在标题右侧增加独立天象入口。
+            var weatherButton=new MirButton
+            {
+                Parent=this, AutoSize=false, Size=new Size(76,19),
+                Location=new Point(Math.Max(0,Size.Width-110),4),
+                DrawImage=false, Sound=SoundList.ButtonA,
+                Hint=chineseOptions?"实时调整仙侠天气，不需要重启":"Adjust weather without restarting"
+            };
+            new MirLabel
+            {
+                Parent=weatherButton, Size=weatherButton.Size, NotControl=true, OutLine=false,
+                Text=chineseOptions?"天象设置":"Weather", BackColour=Color.FromArgb(42,35,32),
+                ForeColour=Color.Goldenrod, Border=true,
+                DrawFormat=TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter
+            };
+            weatherButton.Click+=(o,e)=>{
+                using var dialog=new LiveWeatherOptions();
+                dialog.ShowDialog(Program.Form);
+                GameScene.Scene?.Redraw();
+            };
 
             //tilde option
             SkillModeOn = new MirButton

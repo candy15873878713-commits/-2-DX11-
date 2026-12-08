@@ -2176,6 +2176,23 @@ namespace Server.MirObjects
 
                 switch (parts[0].ToUpper())
                 {
+                    case "XIANWEATHER":
+                        // 必须具有正式 GM 权限；测试服普通玩家也不能修改地图天气。
+                        if(!IsGM || CurrentMap==null) return;
+                        int skyMode=-2;
+                        if(parts.Length==2)
+                        {
+                            if(parts[1].Equals("auto",StringComparison.OrdinalIgnoreCase)) skyMode=-1;
+                            else if(int.TryParse(parts[1],out int parsed)) skyMode=parsed;
+                        }
+                        if(!XianWeatherRules.TryOverride(CurrentMap.Info.FileName,CurrentMap.Info.Index,skyMode))
+                        {
+                            ReceiveChat("用法：@XIANWEATHER auto 或 1-9；需启用本地图天象规则，室内仅允许关闭。",ChatType.Hint);
+                            return;
+                        }
+                        MessageQueue.Enqueue($"GM {Name} changed map {CurrentMap.Info.Index} weather to {skyMode}");
+                        ReceiveChat("天象已设置，地图同步周期最多3秒。",ChatType.Hint);
+                        return;
                     case "LOGIN":
                         GMLogin = true;
                         ReceiveChat(GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.EnterGmPassword), ChatType.Hint);

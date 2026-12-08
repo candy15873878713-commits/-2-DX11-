@@ -31,6 +31,10 @@ internal static class WeatherProfileCheck
                 throw new InvalidOperationException("昼夜颜色跳变");
             previous=next;
         }
+        var roofs=type.GetMethod("EvaluateRoofs",flags);
+        Set("Roofs",new int[][]{new[]{10,20,4,5},new[]{1,2,-1,4},new[]{1,2,3}});
+        var valid=(IReadOnlyList<Rectangle>)roofs.Invoke(null,[p]);
+        if(valid.Count!=1 || valid[0]!=new Rectangle(10,20,4,5)) throw new InvalidOperationException("屋顶区域校验失败");
         Set("DayNight",false);
         if(Light(zero)!=null)throw new InvalidOperationException("默认光照未恢复");
         Console.WriteLine("PASS 地图天气周期、室内屏蔽及连续昼夜插值");

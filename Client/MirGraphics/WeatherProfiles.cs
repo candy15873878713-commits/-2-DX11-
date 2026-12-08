@@ -13,6 +13,8 @@ internal static class WeatherProfiles
         public int Minutes {get;set;} = 20;
         public bool DayNight {get;set;}
         public int DayMinutes {get;set;} = 120;
+        // 每项 [地图格X,地图格Y,宽,高]，仅显式配置的避雨区域生效。
+        public int[][] Roofs {get;set;} = Array.Empty<int[]>();
     }
     private static Dictionary<string,Profile> profiles;
     private static void Load()
@@ -49,6 +51,17 @@ internal static class WeatherProfiles
         long slice=utc.Ticks/TimeSpan.TicksPerMinute/Math.Clamp(p.Minutes,1,1440);
         int mode=p.Cycle[(int)(slice%p.Cycle.Length)];
         return mode>=1 && mode<=9 ? mode : 0;
+    }
+    internal static bool IsIndoor(string fileName) => Find(fileName)?.Indoor==true;
+    internal static IReadOnlyList<Rectangle> Roofs(string fileName) => EvaluateRoofs(Find(fileName));
+    internal static IReadOnlyList<Rectangle> EvaluateRoofs(Profile p)
+    {
+        var result=new List<Rectangle>();
+        if(p?.Roofs==null) return result;
+        foreach(var r in p.Roofs.Take(256))
+            if(r?.Length==4 && r[0]>=0 && r[1]>=0 && r[0]<=100000 && r[1]<=100000 && r[2]>0 && r[3]>0 && r[2]<=10000 && r[3]<=10000)
+                result.Add(new Rectangle(r[0],r[1],r[2],r[3]));
+        return result;
     }
     internal static Color? Ambient(string fileName,DateTime utc) => EvaluateAmbient(Find(fileName),utc);
     internal static Color? EvaluateAmbient(Profile p,DateTime utc)
