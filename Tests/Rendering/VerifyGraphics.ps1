@@ -17,6 +17,7 @@ try {
     Invoke-Dotnet $Test $Client DX11 Linear 1024 768
     Invoke-Dotnet $Test $Client --offscreen Warp
     Invoke-Dotnet $Test $Client --weather-audio
+    Invoke-Dotnet $Test $Client --weather-profile
     if ($GameDirectory) {
         $GameDirectory=(Resolve-Path $GameDirectory).Path
         Push-Location $GameDirectory

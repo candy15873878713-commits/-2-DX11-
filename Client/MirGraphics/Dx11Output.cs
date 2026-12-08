@@ -70,6 +70,7 @@ internal sealed class Dx11Output : IFrameOutput
         if (size.Width <= 0 || size.Height <= 0) return;
         Sprites.Flush();
         if (windowSize != size) Resize(size);
+        // 后处理不继承精灵的混合状态；下一帧重新绑定场景管线。
         context.OMSetBlendState(null);
         Sprites.InvalidateBindings();
         filters.Render(Main.View,output,size);

@@ -24,7 +24,7 @@ internal static class XianWeatherEffects
     internal static void DrawScene(int mode)
     {
         // 关闭、室内屏蔽及零强度立即生效；其他天气之间交叉淡入淡出。
-        if(mode==1 || Settings.WeatherIntensity==0) { ClearTransition(); return; }
+        if(mode<=1 || Settings.WeatherIntensity==0) { ClearTransition(); return; }
         if(mode!=currentMode) { previousMode=currentMode; currentMode=mode; transitionStart=CMain.Time; }
         float t=Math.Clamp((CMain.Time-transitionStart)/(float)FadeMs,0,1);
         try {

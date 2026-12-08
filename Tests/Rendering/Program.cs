@@ -17,6 +17,7 @@ internal static class Program
             return File.Exists(file) ? context.LoadFromAssemblyPath(file) : null;
         };
         var assembly = Assembly.LoadFrom(assemblyPath);
+        if (args[1] == "--weather-profile") return WeatherProfileCheck.Run(assembly);
         if (args[1] == "--weather-audio") return WeatherAudioCheck.Run(assembly);
         if (args[1] == "--launcher") return LauncherCheck.Run(assembly, args[2]);
         if (args[1] == "--offscreen") return FilterCheck.Run(assembly, args[2]);

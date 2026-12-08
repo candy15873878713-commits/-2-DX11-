@@ -10357,6 +10357,8 @@ namespace Client.MirScenes
         public byte MapDarkLight;
         public long LightningTime, FireTime;
         public WeatherSetting Weather = WeatherSetting.None;
+        private int lastWeatherMode=-1, lastWeatherIntensity=-1;
+        private Color? lastAmbient;
         public bool FloorValid, LightsValid;
         internal long FloorRedrawCount { get; private set; }
         private Point floorOrigin;
@@ -10483,8 +10485,14 @@ namespace Client.MirScenes
             MapTexturePrefetch.Expire();
             // 天象随时间变化，即使人物静止也须更新地图纹理。
             int sky = XianWeatherEffects.ResolveForMap(Weather, FileName);
-            if (sky > 1 && Settings.WeatherIntensity > 0 || XianWeatherEffects.TransitionActive)
+            var ambient=WeatherProfiles.Ambient(FileName,DateTime.UtcNow);
+            if (sky != lastWeatherMode || Settings.WeatherIntensity != lastWeatherIntensity ||
+                ambient != lastAmbient || (sky > 1 && Settings.WeatherIntensity > 0) ||
+                XianWeatherEffects.TransitionActive)
                 TextureValid = false;
+            lastWeatherMode=sky;
+            lastWeatherIntensity=Settings.WeatherIntensity;
+            lastAmbient=ambient;
             SoundManager.SetWeatherAmbience(sky);
             Processdoors();
             User.Process();
@@ -10641,9 +10649,11 @@ namespace Client.MirScenes
 
             LightSetting setting = Lights == LightSetting.Normal ? GameScene.Scene.Lights : Lights;
 
-            if (setting != LightSetting.Day || GameScene.User.Poison.HasFlag(PoisonType.Blindness))
+            // 仅显式配置的室外地图覆盖环境色，原有角色灯光与失明效果仍保留。
+            var ambient=WeatherProfiles.Ambient(FileName,DateTime.UtcNow);
+            if (setting != LightSetting.Day || ambient.HasValue || GameScene.User.Poison.HasFlag(PoisonType.Blindness))
             {
-                DrawLights(setting);
+                DrawLights(setting,ambient);
             }
 
             if (Settings.DropView || GameScene.DropViewTime > CMain.Time)
@@ -11072,7 +11082,7 @@ namespace Client.MirScenes
             return light;
         }
 
-        private void DrawLights(LightSetting setting)
+        private void DrawLights(LightSetting setting, Color? ambient = null)
         {
             if (DXManager.Lights == null || DXManager.Lights.Count == 0) return;
 
@@ -11122,6 +11132,7 @@ namespace Client.MirScenes
                     break;
             }
 
+            if (ambient.HasValue) darkness=ambient.Value;
             if (MapObject.User.Poison.HasFlag(PoisonType.Blindness))
             {
                 darkness = GetBlindLight(darkness);
@@ -12326,6 +12337,10 @@ namespace Client.MirScenes
 
         public void UpdateWeather()
         {
+            lastWeatherMode=-1;
+            lastAmbient=null;
+            TextureValid=false;
+            XianWeatherEffects.ClearTransition();
             for (int i = GameScene.Scene.ParticleEngines.Count - 1; i >= 0; i--)
                 GameScene.Scene.ParticleEngines[i].Dispose();
 

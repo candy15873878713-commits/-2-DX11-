@@ -256,6 +256,7 @@ namespace Client.MirGraphics
             if (Native != null)
             {
                 Native.Sprites.Target(Native.Main);
+                CurrentSurface = MainSurface;
                 Native.Sprites.Blend(Blend.SourceAlpha,Blend.InverseSourceAlpha,1);
             }
             else { Device.BeginScene(); Sprite.Begin(SpriteFlags.AlphaBlend); }
@@ -298,7 +299,13 @@ namespace Client.MirGraphics
         internal static void SetBlendFactors(Blend src,Blend dst)
         {
             if (Native != null) Native.Sprites.Blend(src,dst,BlendingRate);
-            else {Device.SetRenderState(RenderState.SourceBlend,src); Device.SetRenderState(RenderState.DestinationBlend,dst);}
+            else
+            {
+                // 先提交旧混合模式的精灵，避免改变尚未绘制的阴影/光照。
+                Sprite.Flush();
+                Device.SetRenderState(RenderState.SourceBlend,src);
+                Device.SetRenderState(RenderState.DestinationBlend,dst);
+            }
         }
 
         internal static void RestartSprites()
@@ -329,6 +336,8 @@ namespace Client.MirGraphics
 
         public static void SetSurface(Surface surface)
         {
+            if (surface == null || surface.Disposed)
+                throw new ArgumentException("渲染目标无效",nameof(surface));
             if (CurrentSurface == surface)
                 return;
 
