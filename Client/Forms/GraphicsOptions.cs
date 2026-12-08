@@ -82,12 +82,19 @@ internal sealed class GraphicsOptions : Form
         }
         var intensity=Percent(T("仙侠天气强度（0为关闭）","Weather intensity (0 = off)"),Settings.WeatherIntensity);
         var wind=Percent(T("仙侠天气风力","Weather wind"),Settings.WeatherWind);
+        int audioRow=layout.RowCount++;
+        layout.Controls.Add(new Label {Text=T("天气环境声音","Weather ambience"),AutoSize=true,Anchor=AnchorStyles.Left},0,audioRow);
+        var audio=new CheckBox {Checked=Settings.WeatherAudio,AutoSize=true};
+        layout.Controls.Add(audio,1,audioRow);
+        var audioVolume=Percent(T("天气音量","Weather volume"),Settings.WeatherAudioVolume);
+        audio.CheckedChanged+=(_,_)=>audioVolume.Enabled=audio.Checked;
+        audioVolume.Enabled=audio.Checked;
         var reset=new Button { Text=T("恢复原版图形","Restore classic graphics"), AutoSize=true };
         layout.Controls.Add(reset,1,layout.RowCount++);
         reset.Click += (_,_) => {
             renderer.SelectedIndex=0; filter.SelectedIndex=0; strength.Value=0;
             particles.SelectedIndex=0; weather.SelectedIndex=0;
-            intensity.Value=65; wind.Value=30;
+            intensity.Value=65; wind.Value=30; audio.Checked=false; audioVolume.Value=35;
         };
         // 更新与当前启动目录共享配置，用户可直接指定自己的整合版补丁服务器。
         int patchRow = layout.RowCount++;
@@ -115,6 +122,8 @@ internal sealed class GraphicsOptions : Form
             Settings.XianWeather = weather.SelectedIndex;
             Settings.WeatherIntensity = (int)intensity.Value;
             Settings.WeatherWind = (int)wind.Value;
+            Settings.WeatherAudio = audio.Checked;
+            Settings.WeatherAudioVolume = (int)audioVolume.Value;
             Settings.Resolution = widths[resolution.SelectedIndex];
             Settings.FullScreen = mode.SelectedIndex==0;
             Settings.Borderless = mode.SelectedIndex==1;

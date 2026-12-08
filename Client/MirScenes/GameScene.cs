@@ -10189,6 +10189,8 @@ namespace Client.MirScenes
         {
             if (disposing)
             {
+                SoundManager.SetWeatherAmbience(1);
+                XianWeatherEffects.ClearTransition();
                 Scene = null;
                 User = null;
 
@@ -10480,8 +10482,10 @@ namespace Client.MirScenes
         {
             MapTexturePrefetch.Expire();
             // 天象随时间变化，即使人物静止也须更新地图纹理。
-            if (XianWeatherEffects.Resolve(Weather) > 1 && Settings.WeatherIntensity > 0)
+            int sky = XianWeatherEffects.ResolveForMap(Weather, FileName);
+            if (sky > 1 && Settings.WeatherIntensity > 0 || XianWeatherEffects.TransitionActive)
                 TextureValid = false;
+            SoundManager.SetWeatherAmbience(sky);
             Processdoors();
             User.Process();
             for (int i = ObjectsList.Count - 1; i >= 0; i--)
@@ -10625,14 +10629,13 @@ namespace Client.MirScenes
             DrawObjects();
 
             //render weather
-            int sky = XianWeatherEffects.Resolve(Weather);
+            int sky = XianWeatherEffects.ResolveForMap(Weather, FileName);
             if (sky == 0)
             {
                 foreach (ParticleEngine engine in GameScene.Scene.ParticleEngines)
                     engine.Draw();
             }
-            else if (sky > 1)
-                XianWeatherEffects.Draw(sky);
+            XianWeatherEffects.DrawScene(sky);
 
             //Render Death, 
 

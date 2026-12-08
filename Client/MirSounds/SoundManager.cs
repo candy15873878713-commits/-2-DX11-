@@ -15,6 +15,7 @@ namespace Client.MirSounds
         private static WaveOutEvent _OneShots;
         private static MixingSampleProvider mixer;
         private static VolumeSampleProvider _effectsVolume;
+        private static WeatherAmbience weatherAmbience;
 
         // Keep audio buffers short enough for responsive UI and gameplay sounds.
         internal const int OutputLatency = 60;
@@ -76,11 +77,19 @@ namespace Client.MirSounds
             };
             mixer = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(sampleRate, channelCount));
             mixer.ReadFully = true;
+            weatherAmbience = new WeatherAmbience();
+            mixer.AddMixerInput(weatherAmbience);
             // Scale samples independently; WaveOut volume is shared with music outputs.
             _effectsVolume = new VolumeSampleProvider(mixer) { Volume = ScaleVolume(_vol) };
             _OneShots.Init(_effectsVolume);
             _OneShots.Volume = 1.0f;
             _OneShots.Play();
+        }
+
+        internal static void SetWeatherAmbience(int mode)
+        {
+            int gain = Settings.WeatherAudio ? Settings.WeatherAudioVolume * Math.Clamp(Settings.WeatherIntensity,0,100) / 100 : 0;
+            weatherAmbience?.Set(mode,gain);
         }
 
         public static void PlaySound(int index, bool loop = false, int delay = 0)
@@ -236,7 +245,9 @@ namespace Client.MirSounds
 
         public static void Dispose()
         {
+            weatherAmbience?.Set(1,0);
             _OneShots?.Dispose();
+            weatherAmbience = null;
             _music?.Dispose();
 
             foreach (var sound in _loopingSounds.Values) { sound.Stop(); }

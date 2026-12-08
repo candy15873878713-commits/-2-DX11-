@@ -165,6 +165,8 @@ namespace Client
         internal static int XianWeather;
         internal static int SharpenStrength = 50;
         internal static int WeatherIntensity = 65, WeatherWind = 30;
+        internal static bool WeatherAudio = true;
+        internal static int WeatherAudioVolume = 35;
         // 新安装默认中文；已有配置中的语言选择优先。
         public static string Language = "Chinese";
         internal static bool IsChinese => string.Equals(Language, "Chinese", StringComparison.OrdinalIgnoreCase);
@@ -223,6 +225,8 @@ namespace Client
             SharpenStrength = Math.Clamp(Reader.ReadInt32("Graphics", "SharpenStrength", 50), 0, 100);
             WeatherIntensity = Math.Clamp(Reader.ReadInt32("Graphics", "WeatherIntensity", 65), 0, 100);
             WeatherWind = Math.Clamp(Reader.ReadInt32("Graphics", "WeatherWind", 30), 0, 100);
+            WeatherAudio = Reader.ReadBoolean("Graphics", "WeatherAudio", true);
+            WeatherAudioVolume = Math.Clamp(Reader.ReadInt32("Graphics", "WeatherAudioVolume", 35), 0, 100);
             Renderer = Reader.ReadString("Graphics", "Renderer", Renderer);
             Filter = Reader.ReadString("Graphics", "Filter", Filter);
             AdapterName = Reader.ReadString("Graphics", "Adapter", AdapterName);
@@ -358,6 +362,8 @@ namespace Client
             Reader.Write("Graphics", "SharpenStrength", SharpenStrength);
             Reader.Write("Graphics", "WeatherIntensity", WeatherIntensity);
             Reader.Write("Graphics", "WeatherWind", WeatherWind);
+            Reader.Write("Graphics", "WeatherAudio", WeatherAudio);
+            Reader.Write("Graphics", "WeatherAudioVolume", WeatherAudioVolume);
             Reader.Write("Graphics", "Renderer", Renderer);
             Reader.Write("Graphics", "Filter", Filter);
             Reader.Write("Graphics", "Adapter", AdapterName);

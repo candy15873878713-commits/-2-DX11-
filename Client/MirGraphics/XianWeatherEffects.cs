@@ -8,6 +8,31 @@ namespace Client.MirGraphics;
 internal static class XianWeatherEffects
 {
     private static SceneTexture glow, rain, mist, petal, snow, ray, ripple;
+    private static int currentMode=1, previousMode=1;
+    private static long transitionStart;
+    private static float opacity=1;
+    private const long FadeMs=1800;
+    internal static bool TransitionActive => currentMode!=previousMode;
+    internal static void ClearTransition() { currentMode=previousMode=1; opacity=1; }
+    internal static int ResolveForMap(WeatherSetting weather,string fileName)
+    {
+        int profile=WeatherProfiles.Resolve(fileName,DateTime.UtcNow);
+        if(profile==1 || Settings.XianWeather==1) return 1;
+        if(Settings.XianWeather>1) return Settings.XianWeather;
+        return profile>1 ? profile : Resolve(weather);
+    }
+    internal static void DrawScene(int mode)
+    {
+        // 关闭、室内屏蔽及零强度立即生效；其他天气之间交叉淡入淡出。
+        if(mode==1 || Settings.WeatherIntensity==0) { ClearTransition(); return; }
+        if(mode!=currentMode) { previousMode=currentMode; currentMode=mode; transitionStart=CMain.Time; }
+        float t=Math.Clamp((CMain.Time-transitionStart)/(float)FadeMs,0,1);
+        try {
+            if(previousMode!=currentMode && t<1) { opacity=1-t; Draw(previousMode); opacity=t; }
+            else { previousMode=currentMode; opacity=1; }
+            Draw(currentMode);
+        } finally { opacity=1; }
+    }
 
     // 沿用服务端已有地图天气标志，不修改协议；明确的本地预览优先。
     internal static int Resolve(WeatherSetting weather)
@@ -70,11 +95,11 @@ internal static class XianWeatherEffects
     private static double Fraction(double value) => value-Math.Floor(value);
     private static double Seed(int i,int channel) => Fraction(Math.Sin(i*12.9898+channel*78.233)*43758.5453);
     private static void Sprite(SceneTexture t,double x,double y,Color color)
-        => DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),Color.FromArgb((int)(color.A*Math.Clamp(Settings.WeatherIntensity,0,100)/100f),color));
+        => DXManager.Draw(t,null,new Vector3((float)x,(float)y,0),Color.FromArgb((int)(color.A*Math.Clamp(Settings.WeatherIntensity,0,100)/100f*opacity),color));
 
     internal static void Draw(int mode)
     {
-        if (mode<2 || mode>9 || Settings.WeatherIntensity<=0 || Settings.ScreenWidth<=0 || Settings.ScreenHeight<=0) return;
+        if (mode<2 || mode>9 || opacity<=0 || Settings.WeatherIntensity<=0 || Settings.ScreenWidth<=0 || Settings.ScreenHeight<=0) return;
         Ensure();
         int w=Settings.ScreenWidth,h=Settings.ScreenHeight;
         double time=CMain.Time/1000.0;
