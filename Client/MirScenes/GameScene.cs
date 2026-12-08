@@ -1347,6 +1347,10 @@ namespace Client.MirScenes
                 case (short)ServerPacketIds.KeepAlive:
                     KeepAlive((S.KeepAlive)p);
                     break;
+                case (short)ServerPacketIds.XianWeatherState:
+                    var sky=(S.XianWeatherState)p;
+                    if(MapControl!=null && MapControl.Index==sky.MapIndex) MapControl.ApplyServerWeather(sky);
+                    break;
                 case (short)ServerPacketIds.MapInformation: //MapInfo
                     MapInformation((S.MapInformation)p);
                     break;
@@ -3964,6 +3968,7 @@ namespace Client.MirScenes
                 MapControl.ResetMap();
             else
             {
+                MapControl.ResetServerWeather();
                 MapControl.Index = p.MapIndex;
                 MapControl.FileName = Path.Combine(Settings.MapPath, p.FileName + ".map");
                 MapControl.Title = p.Title;
@@ -10357,6 +10362,31 @@ namespace Client.MirScenes
         public byte MapDarkLight;
         public long LightningTime, FireTime;
         public WeatherSetting Weather = WeatherSetting.None;
+        private int? serverWeather;
+        private Color? serverAmbient, ambientStart;
+        private long ambientStartTime;
+        internal void ApplyServerWeather(S.XianWeatherState sky)
+        {
+            if (sky.MapIndex!=Index || sky.Mode>9) return;
+            Color? next=sky.HasAmbient ? Color.FromArgb(sky.AmbientArgb) : null;
+            if(serverWeather!=sky.Mode || serverAmbient!=next)
+            {
+                ambientStart=GetWeatherAmbient(); ambientStartTime=CMain.Time;
+                serverWeather=sky.Mode; serverAmbient=next;
+                TextureValid=false;
+            }
+        }
+        private int GetWeatherMode() => XianWeatherEffects.ResolveForMap(Weather,FileName,serverWeather);
+        private Color? GetWeatherAmbient()
+        {
+            if(!serverWeather.HasValue) return WeatherProfiles.Ambient(FileName,DateTime.UtcNow);
+            if(!serverAmbient.HasValue || !ambientStart.HasValue) return serverAmbient;
+            double t=Math.Clamp((CMain.Time-ambientStartTime)/3000.0,0,1);
+            var a=ambientStart.Value; var b=serverAmbient.Value;
+            int Mix(int x,int y)=>(int)Math.Round(x+(y-x)*t);
+            return Color.FromArgb(Mix(a.R,b.R),Mix(a.G,b.G),Mix(a.B,b.B));
+        }
+        internal void ResetServerWeather() { serverWeather=null; serverAmbient=ambientStart=null; }
         private int lastWeatherMode=-1, lastWeatherIntensity=-1;
         private Color? lastAmbient;
         public bool FloorValid, LightsValid;
@@ -10484,8 +10514,8 @@ namespace Client.MirScenes
         {
             MapTexturePrefetch.Expire();
             // 天象随时间变化，即使人物静止也须更新地图纹理。
-            int sky = XianWeatherEffects.ResolveForMap(Weather, FileName);
-            var ambient=WeatherProfiles.Ambient(FileName,DateTime.UtcNow);
+            int sky = GetWeatherMode();
+            var ambient=GetWeatherAmbient();
             if (sky != lastWeatherMode || Settings.WeatherIntensity != lastWeatherIntensity ||
                 ambient != lastAmbient || (sky > 1 && Settings.WeatherIntensity > 0) ||
                 XianWeatherEffects.TransitionActive)
@@ -10637,7 +10667,7 @@ namespace Client.MirScenes
             DrawObjects();
 
             //render weather
-            int sky = XianWeatherEffects.ResolveForMap(Weather, FileName);
+            int sky = GetWeatherMode();
             if (sky == 0)
             {
                 foreach (ParticleEngine engine in GameScene.Scene.ParticleEngines)
@@ -10650,7 +10680,7 @@ namespace Client.MirScenes
             LightSetting setting = Lights == LightSetting.Normal ? GameScene.Scene.Lights : Lights;
 
             // 仅显式配置的室外地图覆盖环境色，原有角色灯光与失明效果仍保留。
-            var ambient=WeatherProfiles.Ambient(FileName,DateTime.UtcNow);
+            var ambient=GetWeatherAmbient();
             if (setting != LightSetting.Day || ambient.HasValue || GameScene.User.Poison.HasFlag(PoisonType.Blindness))
             {
                 DrawLights(setting,ambient);

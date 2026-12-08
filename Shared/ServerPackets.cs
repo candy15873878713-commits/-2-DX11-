@@ -466,6 +466,24 @@ namespace ServerPackets
         }
 
     }
+    // 追加新编号，不改变既有包的布局和编号。仅升级后的服务器启用。
+    public sealed class XianWeatherState : Packet
+    {
+        public override short Index => (short)ServerPacketIds.XianWeatherState;
+        public int MapIndex;
+        public byte Mode;
+        public int AmbientArgb;
+        public bool HasAmbient;
+        protected override void ReadPacket(BinaryReader reader)
+        {
+            MapIndex=reader.ReadInt32(); Mode=reader.ReadByte(); HasAmbient=reader.ReadBoolean(); AmbientArgb=reader.ReadInt32();
+            if(Mode>9) throw new InvalidDataException("Invalid weather mode");
+        }
+        protected override void WritePacket(BinaryWriter writer)
+        {
+            writer.Write(MapIndex); writer.Write(Mode); writer.Write(HasAmbient); writer.Write(AmbientArgb);
+        }
+    }
     public sealed class MapInformation : Packet
     {
         public override short Index

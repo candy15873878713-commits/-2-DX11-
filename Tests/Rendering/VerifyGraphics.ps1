@@ -6,6 +6,7 @@ function Invoke-Dotnet {
     if ($LASTEXITCODE -ne 0) { throw "dotnet failed: $LASTEXITCODE" }
 }
 Invoke-Dotnet build (Join-Path $Root "Client/Client.csproj") -c Release
+Invoke-Dotnet build (Join-Path $Root "Server.MirForms/Server.csproj") -c Release
 Invoke-Dotnet build (Join-Path $Root "Tests/Rendering/Rendering.csproj") -c Release
 $Client = Join-Path $Root "Build/Client/Release/Client.dll"
 $Test = Join-Path $Root "Tests/Rendering/bin/Release/net8.0-windows7.0/Rendering.dll"
@@ -18,6 +19,7 @@ try {
     Invoke-Dotnet $Test $Client --offscreen Warp
     Invoke-Dotnet $Test $Client --weather-audio
     Invoke-Dotnet $Test $Client --weather-profile
+    Invoke-Dotnet $Test $Client --weather-packet
     if ($GameDirectory) {
         $GameDirectory=(Resolve-Path $GameDirectory).Path
         Push-Location $GameDirectory

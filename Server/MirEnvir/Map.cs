@@ -29,6 +29,7 @@ namespace Server.MirEnvir
         public List<Door> Doors = new List<Door>();
         public MineSpot[,] Mine;
         public long LightningTime, FireTime;
+        private long nextXianWeather;
         public int MonsterCount;
 
         public List<NPCObject> NPCs = new List<NPCObject>();
@@ -652,6 +653,13 @@ namespace Server.MirEnvir
 
         public void Process()
         {
+            // 地图线程内统一分发，避免按角色分别计算天气；每三秒补发给新加入玩家。
+            if (Players.Count>0 && Envir.Time>=nextXianWeather)
+            {
+                nextXianWeather=Envir.Time+3000;
+                if (XianWeatherRules.TryState(Info.FileName,Info.Index,DateTime.UtcNow,out var sky))
+                    for(int i=Players.Count-1;i>=0;i--) Players[i].Enqueue(sky);
+            }
             ProcessRespawns();
 
             for (int i = 0; i < Doors.Count; i++)

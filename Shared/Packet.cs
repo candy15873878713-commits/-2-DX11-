@@ -448,6 +448,8 @@ public abstract class Packet
                 return new S.StartGameDelay();
             case (short)ServerPacketIds.MapInformation:
                 return new S.MapInformation();
+            case (short)ServerPacketIds.XianWeatherState:
+                return new S.XianWeatherState();
             case (short)ServerPacketIds.NewMapInfo:
                 return new S.NewMapInfo();
             case (short)ServerPacketIds.WorldMapSetup:

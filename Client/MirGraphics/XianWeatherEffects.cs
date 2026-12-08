@@ -14,11 +14,12 @@ internal static class XianWeatherEffects
     private const long FadeMs=1800;
     internal static bool TransitionActive => currentMode!=previousMode;
     internal static void ClearTransition() { currentMode=previousMode=1; opacity=1; }
-    internal static int ResolveForMap(WeatherSetting weather,string fileName)
+    internal static int ResolveForMap(WeatherSetting weather,string fileName,int? serverMode=null)
     {
         int profile=WeatherProfiles.Resolve(fileName,DateTime.UtcNow);
-        if(profile==1 || Settings.XianWeather==1) return 1;
-        if(Settings.XianWeather>1) return Settings.XianWeather;
+        if(profile==1 || Settings.XianWeather==1 || serverMode==1) return 1;
+        if(Settings.XianWeather>1) return Settings.XianWeather; // 明确选择的本地预览
+        if(serverMode.HasValue) return serverMode.Value==0 ? Resolve(weather) : serverMode.Value;
         return profile>1 ? profile : Resolve(weather);
     }
     internal static void DrawScene(int mode)
