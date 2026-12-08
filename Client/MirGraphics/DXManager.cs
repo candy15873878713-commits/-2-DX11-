@@ -259,7 +259,13 @@ namespace Client.MirGraphics
                 CurrentSurface = MainSurface;
                 Native.Sprites.Blend(Blend.SourceAlpha,Blend.InverseSourceAlpha,1);
             }
-            else { Device.BeginScene(); Sprite.Begin(SpriteFlags.AlphaBlend); }
+            else
+            {
+                Device.BeginScene();
+                Sprite.Begin(SpriteFlags.AlphaBlend);
+                Device.SetRenderTarget(0,MainSurface.Legacy);
+                CurrentSurface=MainSurface;
+            }
             // 每帧恢复逻辑状态和精灵变换，防止上帧阴影/光效污染下一帧。
             Opacity = 1F;
             Blending = false;

@@ -17,6 +17,7 @@ internal sealed class Dx11Filters : IDisposable
     private ID3D11VertexShader vertex;
     private ID3D11PixelShader filter, sharpen;
     private ID3D11SamplerState sampler;
+    private ID3D11RasterizerState raster;
     private ID3D11Buffer constants;
 
     internal Dx11Filters(ID3D11Device device, ID3D11DeviceContext context, string algorithm)
@@ -46,6 +47,7 @@ internal sealed class Dx11Filters : IDisposable
             if (algorithm == "FSR") sharpen = device.CreatePixelShader(Compile(shader,"Sharpen","ps_5_0").Span);
             if (algorithm == "CAS") sharpen = device.CreatePixelShader(Compile(shader,"Adaptive","ps_5_0").Span);
             sampler = device.CreateSamplerState(SamplerDescription.LinearClamp);
+            raster = device.CreateRasterizerState(RasterizerDescription.CullNone);
             constants = device.CreateBuffer(16, BindFlags.ConstantBuffer);
         }
         catch { Dispose(); throw; }
@@ -64,6 +66,10 @@ internal sealed class Dx11Filters : IDisposable
     internal void Render(ID3D11ShaderResourceView inputView, ID3D11RenderTargetView output, Size size)
     {
         if (size != windowSize) Resize(size);
+        // 后处理不依赖场景精灵的光栅化、混合和顶点输入状态。
+        context.RSSetState(raster);
+        context.OMSetBlendState(null);
+        context.IASetInputLayout(null);
         context.IASetPrimitiveTopology(PrimitiveTopology.TriangleList);
         context.VSSetShader(vertex);
         context.PSSetSampler(0,sampler);
@@ -101,6 +107,6 @@ internal sealed class Dx11Filters : IDisposable
     public void Dispose()
     {
         intermediateView?.Dispose(); intermediate?.Dispose();
-        constants?.Dispose(); sampler?.Dispose(); sharpen?.Dispose(); filter?.Dispose(); vertex?.Dispose();
+        constants?.Dispose(); raster?.Dispose(); sampler?.Dispose(); sharpen?.Dispose(); filter?.Dispose(); vertex?.Dispose();
     }
 }

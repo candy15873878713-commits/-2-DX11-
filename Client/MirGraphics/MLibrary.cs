@@ -892,7 +892,8 @@ namespace Client.MirGraphics
         public long CleanTime;
         public Size TrueSize;
 
-        public unsafe byte* Data;
+        // 独立保存透明度，不再在 DX9 解锁后读取失效的显存指针。
+        private byte[] hitAlpha;
 
         public MImage(BinaryReader reader)
         {
@@ -925,12 +926,12 @@ namespace Client.MirGraphics
             {
                 Image = new Texture(Width, Height, false);
                 if (prepared != null) reader.BaseStream.Seek(Length, SeekOrigin.Current);
-                Data = Upload(Image, prepared == null ? reader.ReadBytes(Length) : null, prepared, out pixelPitch);
+                hitAlpha = Upload(Image, prepared == null ? reader.ReadBytes(Length) : null, prepared, true);
                 if (HasMask && MaskWidth > 0 && MaskHeight > 0 && MaskLength > 0)
                 {
                     reader.BaseStream.Seek(12, SeekOrigin.Current);
                     MaskImage = new Texture(MaskWidth, MaskHeight, false);
-                    Upload(MaskImage, reader.ReadBytes(MaskLength), null, out _);
+                    Upload(MaskImage, reader.ReadBytes(MaskLength), null, false);
                 }
             }
             catch
@@ -962,7 +963,7 @@ namespace Client.MirGraphics
             TextureValid = false;
             Image = null;
             MaskImage = null;
-            Data = null;
+            hitAlpha = null;
         }
 
         public unsafe bool VisiblePixel(Point p)
@@ -970,20 +971,7 @@ namespace Client.MirGraphics
             if (p.X < 0 || p.Y < 0 || p.X >= Width || p.Y >= Height)
                 return false;
 
-            bool result = false;
-            if (Data != null)
-            {
-                int x = p.X;
-                int y = p.Y;
-                
-                int index = (y * pixelPitch) + (x << 2) + 3;
-                
-                byte col = Data[index];
-
-                if (col == 0) return false;
-                else return true;
-            }
-            return result;
+            return hitAlpha != null && hitAlpha[p.Y * Width + p.X] != 0;
         }
 
         public Size GetTrueSize()
@@ -1088,10 +1076,8 @@ namespace Client.MirGraphics
             }
         }
 
-        private int pixelPitch;
-
         // 兼容紧密排列及宽高补齐到四像素的旧图集；显存行距独立于文件行距。
-        private static unsafe byte* Upload(Texture texture, byte[] compressed, byte[] prepared, out int pitch)
+        private static unsafe byte[] Upload(Texture texture, byte[] compressed, byte[] prepared, bool keepAlpha)
         {
             int row = checked(texture.Width * 4);
             int bytes = checked(row * texture.Height);
@@ -1103,7 +1089,7 @@ namespace Client.MirGraphics
             var locked = texture.LockRectangle(0, LockFlags.Discard);
             using var target = locked.Data;
             var address = (byte*)target.DataPointer;
-            pitch = locked.Pitch;
+            int pitch = locked.Pitch;
             try
             {
                 using var gzip = prepared == null ? new GZipStream(new MemoryStream(compressed, false), CompressionMode.Decompress) : null;
@@ -1140,7 +1126,13 @@ namespace Client.MirGraphics
                     }
                     if (gzip.ReadByte() != -1) throw new InvalidDataException("图块数据超出声明尺寸");
                 }
-                return address;
+                if(!keepAlpha) return null;
+                // 每像素仅保留一个字节；在锁定有效期内按真实行距提取。
+                var alpha=new byte[checked(texture.Width*texture.Height)];
+                for(int y=0;y<texture.Height;y++)
+                    for(int x=0;x<texture.Width;x++)
+                        alpha[y*texture.Width+x]=address[y*pitch+x*4+3];
+                return alpha;
             }
             finally { texture.UnlockRectangle(0); }
         }

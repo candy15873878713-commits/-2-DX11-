@@ -15,6 +15,7 @@ if (!(Test-Path $Client) -or !(Test-Path $Test)) { throw "Build outputs not foun
 Push-Location (Split-Path $Client)
 try {
     $env:CRYSTAL_WEATHER_CHECK="1"
+    # 测试失败立即停止，禁止部署；各后端独立进程。
     Invoke-Dotnet $Test $Client DX9 Linear 1024 768
     Invoke-Dotnet $Test $Client DX11 Linear 1024 768
     Invoke-Dotnet $Test $Client DX11 FSR 1920 1080
